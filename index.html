@@ -14,10 +14,10 @@
 <link rel="apple-touch-icon" href="bilder/logo-192.png">
 <link rel="preload" href="schrift/bebas-neue.woff2" as="font" type="font/woff2" crossorigin>
 <script>document.documentElement.classList.add('js');</script>
-<link rel="stylesheet" href="styles.css?v=30">
+<link rel="stylesheet" href="buehne.css?v=31">
 <script>
 /* Testphase: zeigt das Gerät eine ältere Fassung als der Server, lädt die Seite einmal frisch nach */
-(function(){var hier=30;try{fetch('version.json?'+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){
+(function(){var hier=31;try{fetch('version.json?'+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){
 if(d.version>hier&&!/[?&]neu=/.test(location.search)){location.replace(location.pathname+'?neu='+d.version+location.hash)}}).catch(function(){})}catch(e){}})();
 </script>
 </head>
@@ -49,11 +49,12 @@ if(d.version>hier&&!/[?&]neu=/.test(location.search)){location.replace(location.
 <main id="top">
 
   <section class="hero" aria-labelledby="hero-title">
+    <div class="stage-fx" aria-hidden="true"><b class="beam"></b><b class="beam"></b><b class="beam"></b><b class="beam"></b><b class="beam"></b><span class="pool"></span><div class="traverse"><i></i><i></i><i></i><i></i><i></i></div></div>
     <div class="wrap hero-grid">
       <div>
-        <p class="eyebrow">Stepptanz · Hergiswil</p>
-        <h1 id="hero-title">Entdecke deine Leidenschaft fürs <span class="hl">Stepptanzen!</span></h1>
-        <p class="lead">Kurse für Kinder ab 9 Jahren und für Erwachsene, dazu die Showgruppe Toe &amp; Heel für deinen nächsten Anlass.</p>
+        <p class="eyebrow" data-t="kopf_zeile">Stepptanz · Hergiswil</p>
+        <h1 id="hero-title" data-t="kopf_titel">Entdecke deine Leidenschaft fürs <span class="hl">Stepptanzen!</span></h1>
+        <p class="lead" data-t="kopf_text">Kurse für Kinder ab 9 Jahren und für Erwachsene, dazu die Showgruppe Toe &amp; Heel für deinen nächsten Anlass.</p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="#kontakt" data-anliegen="schnuppern">Schnupperstunde anfragen</a>
           <a class="btn btn-ghost" href="#kontakt" data-anliegen="show">Show buchen</a>
@@ -80,8 +81,8 @@ if(d.version>hier&&!/[?&]neu=/.test(location.search)){location.replace(location.
   <section class="angebot" id="angebot" aria-labelledby="angebot-title">
     <div class="wrap">
       <span class="kicker reveal">Kurse</span>
-      <h2 class="sec-title reveal" id="angebot-title">Wo du<br>mitmachen kannst</h2>
-      <p class="lead reveal">Alle Kurse finden im Gymnastik-Saal (Loppersaal) in Hergiswil statt. Schnuppern ist nach Absprache jederzeit möglich.</p>
+      <h2 class="sec-title reveal" id="angebot-title" data-t="kurse_titel">Wo du<br>mitmachen kannst</h2>
+      <p class="lead reveal" data-t="kurse_text">Alle Kurse finden im Gymnastik-Saal (Loppersaal) in Hergiswil statt. Schnuppern ist nach Absprache jederzeit möglich.</p>
 
       <div class="cards">
         <article class="course reveal" style="--c:var(--tomato)">
@@ -125,15 +126,15 @@ if(d.version>hier&&!/[?&]neu=/.test(location.search)){location.replace(location.
         <div class="info with-pic reveal">
           <div class="thumb"><img src="bilder/b02.jpg" alt="Kinder beim Ferienpass Nidwalden auf der Bühne" loading="lazy" width="858" height="858"></div>
           <div>
-            <h3>Ferienpass Nidwalden</h3>
-            <p>Kinderstepptanz ist auch wieder im August-Programm 2027 geplant.</p>
+            <h3 data-t="ferienpass_titel">Ferienpass Nidwalden</h3>
+            <p data-t="ferienpass_text">Kinderstepptanz ist auch wieder im August-Programm 2027 geplant.</p>
             <p><a href="https://www.instagram.com/p/DNa0UZsqsZz/" target="_blank" rel="noopener noreferrer">Ferienpass 2025 auf Instagram</a> · <a href="https://www.nidwaldnerzeitung.ch/zentralschweiz/nidwalden/video-der-ferienpass-nidwalden-besucht-das-dog-turnier-ld.2328941" target="_blank" rel="noopener noreferrer">Nidwaldner Zeitung 2022</a></p>
           </div>
         </div>
         <div class="info red reveal">
           <div>
             <h3>Trainingsort</h3>
-            <p>Gymnastik-Saal (Loppersaal) Hergiswil</p>
+            <p data-t="ort_text">Gymnastik-Saal (Loppersaal) Hergiswil</p>
             <p><a href="https://goo.gl/maps/7X8U7tuj1H1A2qbY9" target="_blank" rel="noopener noreferrer">Lageplan öffnen</a></p>
           </div>
         </div>
@@ -142,6 +143,7 @@ if(d.version>hier&&!/[?&]neu=/.test(location.search)){location.replace(location.
   </section>
 
   <section class="showgruppe" id="showgruppe" aria-labelledby="showgruppe-title">
+    <div class="stage-fx" aria-hidden="true"><b class="beam"></b><b class="beam"></b><b class="beam"></b><b class="beam"></b><b class="beam"></b><span class="pool"></span><div class="traverse"><i></i><i></i><i></i><i></i><i></i></div></div>
     <div class="wrap split">
       <div class="reveal">
         <div class="arch">
@@ -150,16 +152,16 @@ if(d.version>hier&&!/[?&]neu=/.test(location.search)){location.replace(location.
       </div>
       <div class="reveal">
         <span class="kicker">Showgruppe</span>
-        <h2 class="sec-title" id="showgruppe-title">Eure Show,<br>euer Anlass</h2>
-        <p class="lead">Unsere Showgruppe besteht aus 5–6 Hobby-Stepptänzerinnen. Wir stellen eine speziell auf Ihre Bedürfnisse zugeschnittene Show zusammen.</p>
-        <ul class="occasions" aria-label="Anlässe">
+        <h2 class="sec-title" id="showgruppe-title" data-t="show_titel">Eure Show,<br>euer Anlass</h2>
+        <p class="lead" data-t="show_text">Unsere Showgruppe besteht aus 5–6 Hobby-Stepptänzerinnen. Wir stellen eine speziell auf Ihre Bedürfnisse zugeschnittene Show zusammen.</p>
+        <ul class="occasions" aria-label="Anlässe" data-tl="show_anlaesse">
           <li>Firmenessen</li>
           <li>Vereinsanlass</li>
           <li>GV</li>
           <li>Geburtstag</li>
           <li>Hochzeit</li>
         </ul>
-        <ul class="facts">
+        <ul class="facts" data-tl="show_punkte">
           <li><svg class="star" aria-hidden="true"><use href="#star"/></svg><span>Shows zwischen 10 und 30 Minuten</span></li>
           <li><svg class="star" aria-hidden="true"><use href="#star"/></svg><span>Bunte Vielfalt an Outfits</span></li>
           <li><svg class="star" aria-hidden="true"><use href="#star"/></svg><span>Viel Abwechslung: Boogie-Woogie, Charleston, Klassik, Ländler, Irish und vieles mehr</span></li>
@@ -179,7 +181,7 @@ if(d.version>hier&&!/[?&]neu=/.test(location.search)){location.replace(location.
       <div class="txt reveal">
         <span class="kicker">Kursleitung</span>
         <h2 class="name" id="kurs-title">Nicole Ruckstuhl</h2>
-        <p class="lead">Stepptanz begleitet Nicole seit ihrem 10. Lebensjahr. Seit 2008 unterrichtet sie im Verein Toe &amp; Heel.</p>
+        <p class="lead" data-t="leitung_text">Stepptanz begleitet Nicole seit ihrem 10. Lebensjahr. Seit 2008 unterrichtet sie im Verein Toe &amp; Heel.</p>
         <ul class="career">
           <li><svg class="star" aria-hidden="true"><use href="#star"/></svg><div><strong>Weltmeisterschaft</strong><small>2. Rang Formation, 2002 und 2003</small></div></li>
           <li><svg class="star" aria-hidden="true"><use href="#star"/></svg><div><strong>Schweizer Meisterschaft</strong><small>1. Rang Formation, 2000 und 2004</small></div></li>
@@ -226,7 +228,7 @@ if(d.version>hier&&!/[?&]neu=/.test(location.search)){location.replace(location.
         </details>
 
         <blockquote class="quote">
-          <p>«Die Faszination von Tanz, Rhythmus, Musik, Showelementen und die Gemeinschaft mit Gleichgesinnten – der Stepptanz begleitet mich seit meinem 10. Lebensjahr.»</p>
+          <p data-t="leitung_zitat">«Die Faszination von Tanz, Rhythmus, Musik, Showelementen und die Gemeinschaft mit Gleichgesinnten – der Stepptanz begleitet mich seit meinem 10. Lebensjahr.»</p>
           <cite>– Nicole Ruckstuhl</cite>
         </blockquote>
       </div>
@@ -234,10 +236,11 @@ if(d.version>hier&&!/[?&]neu=/.test(location.search)){location.replace(location.
   </section>
 
   <section class="galerie" id="galerie" aria-labelledby="galerie-title">
+    <div class="stage-fx" aria-hidden="true"><b class="beam"></b><b class="beam"></b><b class="beam"></b><b class="beam"></b><b class="beam"></b><span class="pool"></span><div class="traverse"><i></i><i></i><i></i><i></i><i></i></div></div>
     <div class="wrap">
       <div class="gallery-intro reveal">
         <span class="kicker">Galerie</span>
-        <h2 class="sec-title" id="galerie-title">Momente<br>auf der Bühne</h2>
+        <h2 class="sec-title" id="galerie-title" data-t="galerie_titel">Momente<br>auf der Bühne</h2>
         <h3>Stepptanz-Show 2025</h3>
         <p>Am 4. April 2025 fand unsere Stepptanzshow im Loppersaal Hergiswil statt. Die Show war ein voller Erfolg! Das Publikum war begeistert von unserem abwechslungsreichen und unterhaltsamen Tanzprogramm und die Tänzerinnen präsentierten sich mit viel Leidenschaft und Energie.</p>
         <p class="credit">Fotos: Martin Ziegler PHOTO</p>
@@ -277,14 +280,14 @@ if(d.version>hier&&!/[?&]neu=/.test(location.search)){location.replace(location.
   <section class="medien" id="medien" aria-labelledby="medien-title">
     <div class="wrap">
       <span class="kicker reveal">Medien</span>
-      <h2 class="sec-title reveal" id="medien-title">In den<br>Medien</h2>
+      <h2 class="sec-title reveal" id="medien-title" data-t="medien_titel">In den<br>Medien</h2>
 
       <article class="feature reveal">
         <div class="pic"><img src="bilder/b06.jpg" alt="Training mit dem Team von Tele 1 im Gymnastik-Saal" loading="lazy" width="1200" height="1600"></div>
         <div class="body">
-          <p class="date">Tele 1 · 16. Februar 2025</p>
-          <h3>Unterwegs in Hergiswil</h3>
-          <p>Damian Betschart und sein Team haben uns im Rahmen der Sendung «Unterwegs in Hergiswil» bei einem Training besucht. Machen Sie sich selber ein Bild, wie gut sich Damian beim Stepptanzen geschlagen hat.</p>
+          <p class="date" data-t="tv_zeile">Tele 1 · 16. Februar 2025</p>
+          <h3 data-t="tv_titel">Unterwegs in Hergiswil</h3>
+          <p data-t="tv_text">Damian Betschart und sein Team haben uns im Rahmen der Sendung «Unterwegs in Hergiswil» bei einem Training besucht. Machen Sie sich selber ein Bild, wie gut sich Damian beim Stepptanzen geschlagen hat.</p>
           <a class="btn btn-primary" href="https://www.tele1.ch/unterwegs/unterwegs-in-hergiswil-159736079" target="_blank" rel="noopener noreferrer">Sendung ansehen</a>
         </div>
       </article>
@@ -313,11 +316,12 @@ if(d.version>hier&&!/[?&]neu=/.test(location.search)){location.replace(location.
   </section>
 
   <section class="kontakt" id="kontakt" aria-labelledby="kontakt-title">
+    <div class="stage-fx" aria-hidden="true"><b class="beam"></b><b class="beam"></b><b class="beam"></b><b class="beam"></b><b class="beam"></b><span class="pool"></span><div class="traverse"><i></i><i></i><i></i><i></i><i></i></div></div>
     <div class="wrap contact">
       <div class="reveal">
         <span class="kicker">Kontakt</span>
-        <h2 class="sec-title" id="kontakt-title">Komm vorbei<br>und schnuppere</h2>
-        <p class="lead">Ob Kurs, Schnuppern oder eine Show für Ihren Anlass: Wir freuen uns auf Ihre Kontaktaufnahme.</p>
+        <h2 class="sec-title" id="kontakt-title" data-t="kontakt_titel">Komm vorbei<br>und schnuppere</h2>
+        <p class="lead" data-t="kontakt_text">Ob Kurs, Schnuppern oder eine Show für Ihren Anlass: Wir freuen uns auf Ihre Kontaktaufnahme.</p>
         <ul class="contact-list">
           <li>
             <a href="tel:+41787408779">
@@ -377,7 +381,7 @@ if(d.version>hier&&!/[?&]neu=/.test(location.search)){location.replace(location.
       <img src="bilder/logo.png" alt="Logo Toe &amp; Heel Hergiswil" loading="lazy" width="132" height="132">
       <div>
         <a class="logo" translate="no" href="#top">Toe <span>&amp;</span> Heel</a>
-        <p style="margin:6px 0 0"><small>Stepptanz in Hergiswil</small><small class="stand">Fassung 30</small></p>
+        <p style="margin:6px 0 0"><small>Stepptanz in Hergiswil</small><small class="stand">Fassung 31</small></p>
       </div>
     </div>
     <ul>
@@ -401,6 +405,6 @@ if(d.version>hier&&!/[?&]neu=/.test(location.search)){location.replace(location.
   </div>
 </dialog>
 
-<script src="script.js?v=30" defer></script>
+<script src="script.js?v=31" defer></script>
 </body>
 </html>

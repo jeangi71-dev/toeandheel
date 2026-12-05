@@ -1,3 +1,7 @@
 .claude/
 # Playwright CLI output (may contain credentials)
 .playwright-cli/
+
+# Bearbeitung: Passwort-Prüfwert, Startcode und Sicherungen gehören nie ins Projekt
+bearbeiten/daten/*
+!bearbeiten/daten/.htaccess

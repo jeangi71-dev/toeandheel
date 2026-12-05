@@ -1,0 +1,6 @@
+# Bearbeitungsseite nicht in Suchmaschinen und nie aus dem Zwischenspeicher.
+<IfModule mod_headers.c>
+  Header set X-Robots-Tag "noindex, nofollow"
+  Header set X-Frame-Options "DENY"
+  Header set Cache-Control "no-cache"
+</IfModule>

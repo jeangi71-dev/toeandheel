@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Website bearbeiten – Toe &amp; Heel</title>
+<link rel="icon" href="../bilder/logo-64.png">
+<link rel="stylesheet" href="bearbeiten.css?v=1">
+</head>
+<body>
+<header class="kopf">
+  <img src="../bilder/logo-192.png" alt="" width="44" height="44">
+  <div class="kopf-titel"><strong>Toe &amp; Heel</strong><span>Website bearbeiten</span></div>
+  <nav class="kopf-knoepfe" id="kopf-knoepfe" hidden>
+    <a class="knopf leise" href="../" target="_blank" rel="noopener">Website ansehen</a>
+    <button class="knopf leise" type="button" id="k-passwort">Passwort</button>
+    <button class="knopf leise" type="button" id="k-abmelden">Abmelden</button>
+  </nav>
+</header>
+
+<main id="buehne" class="inhalt" aria-live="polite">
+  <p class="warten">Einen Moment …</p>
+</main>
+
+<div class="speicherleiste" id="speicherleiste" hidden>
+  <p id="speicher-stand">Alles gespeichert</p>
+  <button class="knopf haupt" type="button" id="k-speichern" disabled>Speichern</button>
+</div>
+
+<div class="meldung" id="meldung" role="status" hidden></div>
+
+<dialog id="pw-fenster" class="fenster">
+  <form method="dialog" id="pw-form">
+    <h2>Passwort ändern</h2>
+    <label>Bisheriges Passwort<input type="password" id="pw-alt" autocomplete="current-password" required></label>
+    <label>Neues Passwort (mindestens 10 Zeichen)<input type="password" id="pw-neu" autocomplete="new-password" minlength="10" required></label>
+    <label>Neues Passwort wiederholen<input type="password" id="pw-neu2" autocomplete="new-password" minlength="10" required></label>
+    <p class="fehler" id="pw-fehler" hidden></p>
+    <div class="reihe">
+      <button class="knopf leise" type="button" id="pw-zu">Abbrechen</button>
+      <button class="knopf haupt" type="submit">Ändern</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="bearbeiten.js?v=1"></script>
+</body>
+</html>

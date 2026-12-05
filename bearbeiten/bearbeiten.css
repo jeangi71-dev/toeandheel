@@ -1,0 +1,106 @@
+/* Bearbeitungsseite Toe & Heel – ruhig und gut lesbar, in den Farben der Website (Aubergine, Champagner-Gold). */
+@font-face{font-family:"Bebas Neue";src:url(../schrift/bebas-neue.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Archivo";src:url(../schrift/archivo.woff2) format("woff2");font-weight:400 800;font-display:swap}
+:root{--nacht:#1B1026;--pflaume:#2E1B45;--violett:#6D4BD8;--gold:#E8C583;--gold-tief:#8A6418;--grund:#F6F2FA;--karte:#fff;--tinte:#241A2E;--grau:#6B6177;--linie:#E2DAEC;--rot:#B3261E;--gruen:#1F7A4D}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--grund);color:var(--tinte);font-family:"Archivo",system-ui,sans-serif;font-size:17px;line-height:1.5;padding-bottom:96px}
+h1,h2,h3{margin:0;line-height:1.15}
+h2{font-family:"Bebas Neue","Archivo",sans-serif;font-weight:400;font-size:34px;letter-spacing:.03em}
+h3{font-size:19px}
+button,input,textarea,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--violett);outline-offset:2px}
+[hidden]{display:none!important}
+
+.kopf{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:12px;padding:10px 16px;background:linear-gradient(100deg,var(--nacht),var(--pflaume));color:#fff}
+.kopf img{border-radius:50%;flex:none}
+.kopf-titel{display:flex;flex-direction:column;line-height:1.15;min-width:0}
+.kopf-titel strong{font-family:"Bebas Neue",sans-serif;font-weight:400;font-size:26px;letter-spacing:.04em;color:var(--gold)}
+.kopf-titel span{font-size:14px;opacity:.85}
+.kopf-knoepfe{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.kopf .knopf.leise{background:rgba(255,255,255,.12);color:#fff;border-color:transparent;min-height:40px;padding:6px 14px;font-size:15px}
+
+.inhalt{max-width:980px;margin:0 auto;padding:20px 16px}
+.warten{text-align:center;color:var(--grau);padding:60px 0}
+
+.knopf{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 20px;border-radius:12px;border:2px solid var(--linie);background:#fff;font-weight:700;cursor:pointer;text-decoration:none;color:var(--tinte)}
+.knopf:hover{border-color:var(--violett)}
+.knopf.haupt{background:var(--violett);border-color:var(--violett);color:#fff}
+.knopf.haupt:hover{filter:brightness(1.08)}
+.knopf.haupt:disabled{background:#B9B0C6;border-color:#B9B0C6;cursor:default;filter:none}
+.knopf.klein{min-height:40px;padding:6px 12px;font-size:15px}
+.knopf.weg{color:var(--rot)}
+.knopf.symbol{min-height:40px;min-width:40px;padding:4px 8px;font-size:18px}
+.knopf:disabled{opacity:.45;cursor:default}
+
+/* Anmelden */
+.tor{max-width:440px;margin:6vh auto 0;background:var(--karte);border-radius:20px;padding:28px 24px;box-shadow:0 12px 40px rgba(27,16,38,.12)}
+.tor h2{margin-bottom:6px}
+.tor p{margin:0 0 16px;color:var(--grau)}
+label{display:block;font-weight:700;font-size:15px;margin:0 0 14px}
+label small{display:block;font-weight:400;color:var(--grau);margin-top:2px}
+input[type=text],input[type=password],input[type=url],textarea{display:block;width:100%;margin-top:6px;padding:11px 12px;border:2px solid var(--linie);border-radius:10px;background:#fff;font-weight:400;font-size:17px}
+textarea{resize:vertical;min-height:52px;line-height:1.45}
+input:focus,textarea:focus{border-color:var(--violett);outline:none}
+.fehler{color:var(--rot);font-weight:700;margin:0 0 14px}
+.tor .knopf{width:100%}
+
+/* Reiter */
+.reiter{display:flex;gap:6px;overflow-x:auto;margin:0 -16px 18px;padding:0 16px 4px;scrollbar-width:none}
+.reiter::-webkit-scrollbar{display:none}
+.reiter button{flex:none;min-height:46px;padding:8px 18px;border-radius:999px;border:2px solid var(--linie);background:#fff;font-weight:700;cursor:pointer}
+.reiter button[aria-selected=true]{background:var(--nacht);border-color:var(--nacht);color:var(--gold)}
+.einleitung{color:var(--grau);margin:0 0 18px}
+
+.karte{background:var(--karte);border-radius:16px;padding:18px;margin:0 0 16px;border:1px solid var(--linie)}
+.karte-kopf{display:flex;align-items:center;gap:10px;margin:0 0 14px}
+.karte-kopf h3{flex:1;min-width:0;overflow-wrap:anywhere}
+.karte-kopf .knopf{flex:none}
+.felder{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}
+.felder .breit{grid-column:1/-1}
+@media (max-width:640px){.felder{grid-template-columns:1fr}}
+.reihe{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.reihe.rechts{justify-content:flex-end}
+.dazu{width:100%;border-style:dashed;background:transparent;margin-bottom:8px}
+
+/* Foto bei Kursen */
+.bildfeld{display:flex;gap:14px;align-items:center;margin:0 0 14px}
+.bildfeld img,.bildfeld .leer{width:96px;height:96px;border-radius:12px;object-fit:cover;background:#EEE8F5;flex:none;display:grid;place-items:center;color:var(--grau);font-size:13px;text-align:center}
+.bildfeld > div{flex:1;min-width:0}
+
+/* Fotos der Galerie */
+.fotos{list-style:none;margin:0 0 14px;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.fotos li{background:#F6F2FA;border-radius:12px;padding:8px;display:flex;flex-direction:column;gap:6px}
+.fotos img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px;background:#E2DAEC}
+.fotos input{margin:0;padding:7px 8px;font-size:14px;border-width:1px}
+.fotos .reihe{gap:4px;justify-content:space-between}
+.fotos .knopf.symbol{min-height:36px;min-width:36px;border-width:1px;font-size:16px}
+.gruppe-titel{font-family:"Bebas Neue",sans-serif;font-weight:400;font-size:24px;letter-spacing:.04em;margin:26px 0 10px;color:var(--pflaume)}
+.gruppe-titel:first-of-type{margin-top:6px}
+.tipp{background:#FFF7E3;border:1px solid #F0DDAE;border-radius:12px;padding:10px 14px;font-size:15px;margin:0 0 18px}
+
+.speicherleiste{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;align-items:center;gap:14px;justify-content:space-between;padding:12px max(16px,calc((100vw - 948px)/2));padding-bottom:calc(12px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--linie);box-shadow:0 -6px 24px rgba(27,16,38,.08)}
+.speicherleiste p{margin:0;font-weight:700;color:var(--gruen)}
+.speicherleiste.offen p{color:var(--gold-tief)}
+.speicherleiste .knopf{min-width:150px}
+
+.meldung{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);z-index:40;max-width:min(92vw,520px);background:var(--nacht);color:#fff;padding:12px 18px;border-radius:12px;font-weight:700;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.meldung.schlecht{background:var(--rot)}
+
+.fenster{border:0;border-radius:18px;padding:24px;width:min(92vw,440px);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.fenster::backdrop{background:rgba(27,16,38,.55)}
+.fenster h2{margin-bottom:14px}
+.fenster .reihe{justify-content:flex-end}
+
+/* Handy: Knöpfe der Kopfzeile in eine eigene Zeile, Kartentitel über die ganze Breite */
+.karte-kopf h3{overflow-wrap:break-word}
+.kopf-titel strong{white-space:nowrap}
+@media (max-width:640px){
+  .kopf{flex-wrap:wrap;row-gap:8px}
+  .kopf-knoepfe{width:100%;margin:0;justify-content:space-between;flex-wrap:nowrap}
+  .kopf .knopf.leise{flex:1;padding:6px 8px;font-size:14px;white-space:nowrap}
+  .karte-kopf{flex-wrap:wrap}
+  .karte-kopf h3{flex-basis:100%}
+  .karte{padding:14px}
+  .speicherleiste .knopf{min-width:130px}
+}

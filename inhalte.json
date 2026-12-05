@@ -142,5 +142,28 @@
       "datum": "20. März 2025",
       "adresse": "medien/blitz-2025-03-20.jpg"
     }
-  ]
+  ],
+  "texte": {
+    "kopf_zeile": "Stepptanz · Hergiswil",
+    "kopf_titel": "Entdecke deine Leidenschaft fürs *Stepptanzen!*",
+    "kopf_text": "Kurse für Kinder ab 9 Jahren und für Erwachsene, dazu die Showgruppe Toe & Heel für deinen nächsten Anlass.",
+    "kurse_titel": "Wo du\nmitmachen kannst",
+    "kurse_text": "Alle Kurse finden im Gymnastik-Saal (Loppersaal) in Hergiswil statt. Schnuppern ist nach Absprache jederzeit möglich.",
+    "ferienpass_titel": "Ferienpass Nidwalden",
+    "ferienpass_text": "Kinderstepptanz ist auch wieder im August-Programm 2027 geplant.",
+    "ort_text": "Gymnastik-Saal (Loppersaal) Hergiswil",
+    "show_titel": "Eure Show,\neuer Anlass",
+    "show_text": "Unsere Showgruppe besteht aus 5–6 Hobby-Stepptänzerinnen. Wir stellen eine speziell auf Ihre Bedürfnisse zugeschnittene Show zusammen.",
+    "show_anlaesse": "Firmenessen\nVereinsanlass\nGV\nGeburtstag\nHochzeit",
+    "show_punkte": "Shows zwischen 10 und 30 Minuten\nBunte Vielfalt an Outfits\nViel Abwechslung: Boogie-Woogie, Charleston, Klassik, Ländler, Irish und vieles mehr",
+    "leitung_text": "Stepptanz begleitet Nicole seit ihrem 10. Lebensjahr. Seit 2008 unterrichtet sie im Verein Toe & Heel.",
+    "leitung_zitat": "«Die Faszination von Tanz, Rhythmus, Musik, Showelementen und die Gemeinschaft mit Gleichgesinnten – der Stepptanz begleitet mich seit meinem 10. Lebensjahr.»",
+    "galerie_titel": "Momente\nauf der Bühne",
+    "medien_titel": "In den\nMedien",
+    "tv_zeile": "Tele 1 · 16. Februar 2025",
+    "tv_titel": "Unterwegs in Hergiswil",
+    "tv_text": "Damian Betschart und sein Team haben uns im Rahmen der Sendung «Unterwegs in Hergiswil» bei einem Training besucht. Machen Sie sich selber ein Bild, wie gut sich Damian beim Stepptanzen geschlagen hat.",
+    "kontakt_titel": "Komm vorbei\nund schnuppere",
+    "kontakt_text": "Ob Kurs, Schnuppern oder eine Show für Ihren Anlass: Wir freuen uns auf Ihre Kontaktaufnahme."
+  }
 }

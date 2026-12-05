@@ -316,9 +316,33 @@
     });
   }
 
+  // Freie Texte: Stellen mit data-t="schlüssel" (ein Text) und data-tl="schlüssel" (Liste, eine Zeile pro Punkt).
+  // Zeilenumbruch im Text = neue Zeile, *Wort* = hervorgehoben. Leere Angaben lassen den festen Text stehen.
+  function sicher(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+  function texte(t) {
+    if (!t) return;
+    Array.prototype.forEach.call(document.querySelectorAll('[data-t]'), function (e) {
+      var w = t[e.getAttribute('data-t')];
+      if (typeof w !== 'string' || !w.trim()) return;
+      e.innerHTML = sicher(w.trim()).replace(/\*([^*\n]+)\*/g, '<span class="hl">$1</span>').replace(/\r?\n/g, '<br>');
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-tl]'), function (ul) {
+      var w = t[ul.getAttribute('data-tl')], muster = ul.querySelector('li');
+      if (typeof w !== 'string' || !muster) return;
+      var zeilen = w.split(/\r?\n/).map(function (z) { return z.trim(); }).filter(Boolean);
+      if (!zeilen.length) return;
+      ul.textContent = '';
+      zeilen.forEach(function (z) {
+        var li = muster.cloneNode(true), ziel = li.querySelector('span') || li;
+        ziel.textContent = z; ul.appendChild(li);
+      });
+    });
+  }
+
   fetch('inhalte.json', { cache: 'no-cache' })
     .then(function (r) { if (!r.ok) throw new Error('nicht geladen'); return r.json(); })
     .then(function (d) {
+      try { texte(d.texte); } catch (e) {}
       try { kurse(d.kurse); } catch (e) {}
       try { galerie(d.galerie); } catch (e) {}
       try { medien(d.medien); } catch (e) {}
