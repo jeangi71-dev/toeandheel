@@ -1263,3 +1263,6 @@ body{background:#300003}
 /* ===== Ueberarbeitung 25 (06.12.2026): Herzen farbiger (Rosa, sanftes Gold, Champagner, Pfirsich, wenig Weiss) –
    der weisse Schein ist schwächer, damit die Farben durchkommen. ===== */
 .seitenlicht svg{filter:drop-shadow(0 0 2px rgba(255,240,220,.5)) drop-shadow(0 0 9px rgba(255,200,170,.55))}
+
+/* ===== Ueberarbeitung 26 (06.12.2026): Strahl schwenkt etwas schneller (15 statt 22 Sekunden pro Richtung). ===== */
+.seitenlicht .arm{animation-duration:15s}
