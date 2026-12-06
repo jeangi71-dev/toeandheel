@@ -179,3 +179,5 @@
 - Decke über den Strahlern (v71, 06.12.2026, Variante 3 «schlicht dunkel»): Kein gelber Strich mehr unter der Kopfleiste (.site-head border-bottom 0). Im Hero eine dunkle Bühnendecke (.hero .stage-fx::before, 70 px, am Handy 46 px) mit feinen Seilen; die fünf Strahler hängen an einer dünnen schwarzen Stange (.hero .traverse top 50 px, Handy 26 px). buehne.css Block 29. Abgelehnt: Samtblende (gerade, Bögen, Girlanden, mit Goldkante/Fransen/Quasten), Alu-Traverse, Sternenhimmel, Stangen in die Tiefe, Bühnenportal.
 
 - Strahler-Stange höher (v72, 06.12.2026, Variante 3): .hero .traverse top 14 px (Handy 6 px), Strahler scale .82 – damit sie «Stepptanz · Hergiswil» nicht berühren. buehne.css Block 30.
+
+- Kopfleiste weich auslaufend (21.11/06.12.2026, v73/v74): .site-head::after 18 px Verlauf statt harter Kante; dunkles Deckenfeld 50 px (Handy 36), Strahler-Stange top 10 px (Handy 6), Hero padding-top clamp(96px,12.5vh,120px). Why: beim Scrollen schnitt die Kante hart ab, Text wirkte nicht mittig.

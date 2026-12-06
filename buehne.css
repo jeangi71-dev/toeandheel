@@ -1323,3 +1323,14 @@ footer .rampe span::after{content:'';position:absolute;left:-57px;width:160px;bo
 .hero .traverse{top:14px}
 .hero .traverse i{scale:.82;transform-origin:50% 0}
 @media (max-width:699px){ .hero .traverse{top:6px} }
+
+/* ===== Ueberarbeitung 31 (06.12.2026): Kopfleiste läuft unten weich aus (kein harter Schnitt beim Scrollen);
+   dunkles Deckenfeld und Strahler-Stange sitzen höher, der Hero-Text rückt etwas nach oben. ===== */
+.site-head::after{content:"";position:absolute;left:0;right:0;top:100%;height:18px;pointer-events:none;
+  background:linear-gradient(180deg,#300003,rgba(48,0,3,.55) 45%,rgba(48,0,3,0))}
+.hero .stage-fx::before{height:50px}
+.hero .traverse{top:2px}
+.hero{padding-top:clamp(96px,12.5vh,120px)}
+@media (max-width:699px){ .hero .stage-fx::before{height:36px} .hero .traverse{top:0} }
+.hero .traverse{top:10px}
+@media (max-width:699px){ .hero .traverse{top:6px} }
