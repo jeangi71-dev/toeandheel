@@ -145,3 +145,6 @@
 - Sender, Titel und Datum kommen aus den bearbeitbaren Texten (`tv_zeile` vor bzw. nach «·», `tv_titel`). Sie passen sich also an, wenn Nicole die Texte ändert. Das Bild selbst bleibt austauschbar (`tv_bild`).
 - Aufbau: script.js `sendebild()` (`.tv-fx`), Stil: buehne.css «Ueberarbeitung 20». Am Handy ist der Balken kleiner. Bei «Bewegung reduzieren» steht alles still.
 - Gewählt von Jeangi: Variante C «Sendebild ohne Gerät», statt Röhren- oder Flachbildfernseher.
+
+## Kontaktformular: «Show buchen» vorgewählt (Version 57, 06.12.2026)
+- Im Feld «Anliegen» steht «Show buchen» zuoberst und ist vorgewählt, danach «Schnuppern» und «Kurs». Die Knöpfe «Schnupperstunde anfragen» und «Show buchen» wählen das passende Anliegen weiterhin selbst vor (script.js). Wunsch von Jeangi.
