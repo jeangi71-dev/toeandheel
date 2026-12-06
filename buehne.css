@@ -1250,3 +1250,7 @@ body{background:#300003}
 /* ===== Ueberarbeitung 22 (06.12.2026): Herzen-Strahl etwas breiter (Variante A) – Kegel 56 statt 40 Grad,
    Herzen in script.js seitenlicht breiter gestreut (0.42) und mehr (42, Handy 20). ===== */
 .seitenlicht .kegel{opacity:.32;background:conic-gradient(from 152deg at 50% 0,transparent 0,rgba(255,214,196,.25) 8.4deg,rgba(255,232,214,.75) 18.5deg,rgba(255,246,232,.9) 28deg,rgba(255,232,214,.75) 37.5deg,rgba(255,214,196,.25) 47.6deg,transparent 56deg)}
+
+/* ===== Ueberarbeitung 23 (06.12.2026): Herzen-Strahl ruhiger – Kegel heller, damit man das Licht sieht;
+   Herzen in script.js seitenlicht im Kegel, meist klein, nach unten schwächer. ===== */
+.seitenlicht .kegel{opacity:.44}

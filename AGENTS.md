@@ -164,3 +164,6 @@
 
 ## Herzen-Strahl breiter (v61, 06.12.2026)
 - Variante A gewählt: Kegel 56 statt 40 Grad (buehne.css «Ueberarbeitung 22»), Herzen in seitenlicht() breiter gestreut (y * 0.42 statt 0.3), mehr Herzen (PC 42 statt 26, Handy 20 statt 12), Strahl-Länge 640. B (72°, 60 Herzen) und C (90°, 85 Herzen) waren zu viel.
+
+## Herzen-Strahl ruhiger (v62/v63, 06.12.2026)
+- Wunsch: v61 wirkte unruhig. Jetzt: Kegel heller (opacity .44, «Ueberarbeitung 23»), Herzen bleiben im Kegel und häufen sich zur Mitte (zwei Zufallszahlen addiert, Streuung 0.36), meist klein (11–18 px), nur jedes sechste gross (20–28 px), weiter weg von der Lampe schwächer, etwas langsamer. PC 36, Handy 20 Herzen.
