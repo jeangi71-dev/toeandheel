@@ -68,3 +68,8 @@
 - Bedienung: Text anklicken und tippen (Einfügen wird zu reinem Text, Auswahl → Knopf «gelb» = `*…*`); Foto anklicken = Fenster (gross, «Was ist zu sehen?», nach vorne/hinten, anderes Foto, löschen); Fotos mit der Maus ziehen (auch in ein anderes Album); Laufband anklicken = Fenster; Kurse ◀ ▶ ✕ und «＋ Kurs hinzufügen», Alben ▲ ▼ löschen, «＋ Neues Album», «＋ Fotos hinzufügen» (mehrere), «＋ Bericht hinzufügen». Rückgängig merkt bis 60 Schritte.
 - Berichte ohne Medium und Titel erscheinen öffentlich nicht; ohne Link sind sie kein Link (kein «Zum Bericht»).
 - Testen am Laptop: Probe-Server, der api.php nachahmt (stand/laden/speichern/hochladen), auf einer Kopie des Projekts – nie gegen die echte inhalte.json testen.
+
+## Stand 06.12.2026 – Übergabe an Nicole verschoben auf Februar 2027
+- Nicole hat ein eigenes Infomaniak-Konto (Organisation «Toe&Heel Hergiswil»). Dort ist noch nichts bestellt.
+- Das Webhosting in Jean-Claudes Konto ist noch in der Gratis-Testphase und lässt sich deshalb nicht übertragen («Produkte in der Testphase können nicht übertragen werden»). Ein neues Webhosting für toeandheel.ch in Nicoles Konto lehnt der Shop ab, solange Name und Hosting bei Jean-Claude liegen.
+- Entscheid: Jean-Claude bezahlt im Dezember das erste Jahr (automatische Verlängerung, Twint). Nach seinen Ferien im Februar 2027 werden Webhosting und Name toeandheel.ch per «Produktübertragung» an Nicoles Konto übertragen – ohne Umzug der Dateien. scharz-service.ch und dummkopf.ch bleiben bei Jean-Claude.
