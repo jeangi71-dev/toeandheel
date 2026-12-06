@@ -138,3 +138,4 @@
 ## Galerie-Strahler am Rohr (Version 54, 06.12.2026)
 - Der Galerie-Strahler hängt jetzt an einem schwarzen Rohr, das von oben aus der Decke kommt und nach oben weich ausblendet. Am Strahler sitzt eine kleine Schelle. Der Strahler ist 1,5-mal so gross und strahlt höher nach links (68° statt 48°). Am Handy steht er bei 30°, ist kleiner (0,7) und sitzt etwas tiefer, damit das Rohr sichtbar bleibt. Rohr und Schelle baut script.js `seitenlicht()` (`.rohr`, `.schelle`), der Stil steht in buehne.css «Ueberarbeitung 18». Die Lage steuern `--sl-x` und `--sl-y`.
 - Why: Jeangi fand, der Strahler hänge «in der Luft». Gewählt hat er Variante B «Rohr von oben» statt Wandarm oder Traverse.
+- Version 55 (06.12.2026): Das Rohr ist nur noch etwa halb so lang (100 px, am Handy 72 px, `--sl-rohr`) und blendet oben weich aus, statt bis zur Decke zu reichen. Stil: buehne.css «Ueberarbeitung 19». Gewählt von Jeangi: Variante B «halb so lang».

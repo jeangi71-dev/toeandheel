@@ -1211,3 +1211,8 @@ body{background:#300003}
   .seitenlicht .rohr{width:9px;left:calc(var(--sl-x) - 4.5px)}
   .seitenlicht .schelle{top:calc(var(--sl-y) - 22px);width:16px;height:12px;left:calc(var(--sl-x) - 8px)}
 }
+
+/* ===== Ueberarbeitung 19 (06.12.2026): Rohr des Galerie-Strahlers etwa halb so lang (Wunsch: Variante B), oben weich ausgeblendet. ===== */
+.seitenlicht .rohr{--sl-rohr:100px;top:calc(var(--sl-y) - var(--sl-rohr));height:var(--sl-rohr);
+  -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 40%);mask-image:linear-gradient(180deg,transparent 0,#000 40%)}
+@media (max-width:699px){ .seitenlicht .rohr{--sl-rohr:72px} }
