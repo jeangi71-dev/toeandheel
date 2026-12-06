@@ -1246,7 +1246,3 @@ body{background:#300003}
    Warmer Verlauf Creme -> Gold, feiner goldener Rand; Eingabefelder hell-creme mit goldenem Rand. ===== */
 .angebot .course,form.kform{background:linear-gradient(170deg,#FFF6E4 0%,#F6E3BC 100%);box-shadow:0 0 0 1px rgba(232,197,131,.9),0 24px 44px -24px rgba(0,0,0,.65)}
 .kform input,.kform select,.kform textarea{background:#FFFBF2;border-color:#E2C28A}
-
-/* ===== Ueberarbeitung 22: Herzfalter (script.js herzfalter) =====
-   Zwei Herzen treiben im Lichtkegel zusammen und werden zum Falter. Liegt über dem Inhalt, unter der Kopfleiste. */
-.herzfalter{position:absolute;left:0;top:0;width:100%;height:1px;overflow:visible;pointer-events:none;z-index:40}
