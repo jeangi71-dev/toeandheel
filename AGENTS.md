@@ -93,3 +93,6 @@
 ## Stand 06.12.2026 – Form pro Foto (Fassung 42)
 - In jedem Foto-Fenster der Seiten-Ansicht (Galerie, Kursfoto, feste Fotos) gibt es «Form des Fotos»: «⌒ Rundbogen oben» oder «▢ Eckig». Gespeichert als `form` ('bogen'/'eckig', leer = wie vorgesehen) bei Galerie-Fotos und Kursen bzw. `texte.<bildschlüssel>_form`. script.js setzt am Rahmen die Klasse form-bogen/form-eckig, CSS in buehne.css «Ueberarbeitung 7». Ohne Wahl gilt die alte Regel (Galerie: jedes 5. Foto ab dem ersten mit Bogen; Titel/Showgruppe/Kursleitung mit Bogen).
 - Bearbeitung: [data-ed] setzt keine eigene Eckenrundung mehr (die runde Plakette «Ab 9 Jahren» war in der Bearbeitung eckig).
+
+## Stand 06.12.2026 – Sterne blinzeln (Fassung 43)
+- Wunsch: Sterne sollen sichtbar blinzeln «wie echt». script.js `sterne()` legt in Showgruppe, Galerie und Kontakt je 18–70 einzelne Sterne (.sternenhimmel .stern, Anzahl nach Fläche) mit Zufallsort, Grösse, warmer/weisser Farbe, eigenem Takt (2,4–6,6 s) und Start; ca. jeder 6. ist ein «Glitzer»-Stern mit feinem Kreuz. CSS «Ueberarbeitung 8»: kurz hell aufblitzen, dann wieder schwach. Der alte, ruhige Sternenhimmel (Pseudo-Elemente) bleibt darunter. Bei «Bewegung reduzieren» stehen die Sterne still.

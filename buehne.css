@@ -1083,3 +1083,25 @@ body{background:#300003}
 .gallery li.form-eckig button{border-radius:16px}
 .hero-visual .arch.form-eckig,.split .arch.form-eckig,.teacher .arch.form-eckig{border-radius:24px}
 .thumb.form-bogen,.feature .pic.form-bogen,.course .pic.form-bogen{border-radius:999px 999px 14px 14px;overflow:hidden}
+
+/* ===== Ueberarbeitung 8 (06.12.2026): Sterne blinzeln sichtbar – Wunsch: «wie echt».
+   script.js legt einzelne Sterne (.sternenhimmel .stern) in Showgruppe, Galerie und Kontakt; jeder hat eigenen Takt (--d) und Start (--v),
+   blitzt kurz auf und wird wieder schwach. Groessere «Glitzer»-Sterne zeigen dabei ein feines Kreuz. ===== */
+.sternenhimmel{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0;
+  -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 20%,#000 76%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 20%,#000 76%,transparent 100%)}
+.galerie .sternenhimmel,.kontakt .sternenhimmel{
+  -webkit-mask-image:linear-gradient(180deg,transparent 0,transparent 22%,#000 38%,#000 70%,transparent 96%);mask-image:linear-gradient(180deg,transparent 0,transparent 22%,#000 38%,#000 70%,transparent 96%)}
+.stern{position:absolute;width:var(--g);height:var(--g);margin:calc(var(--g) * -.5) 0 0 calc(var(--g) * -.5);border-radius:50%;
+  background:rgb(var(--f));box-shadow:0 0 calc(var(--g) * 2.5) calc(var(--g) * .6) rgba(var(--f),.55);
+  opacity:.18;animation:stern-blinzeln var(--d) ease-in-out var(--v) infinite;will-change:opacity,transform}
+.stern.glitzer::before,.stern.glitzer::after{content:"";position:absolute;left:50%;top:50%;width:calc(var(--g) * 6);height:1px;margin:-.5px 0 0 calc(var(--g) * -3);
+  background:linear-gradient(90deg,transparent,rgba(var(--f),.9),transparent)}
+.stern.glitzer::after{transform:rotate(90deg)}
+@keyframes stern-blinzeln{
+  0%,100%{opacity:.16;transform:scale(.6)}
+  40%{opacity:.3;transform:scale(.8)}
+  50%{opacity:1;transform:scale(1.25)}
+  58%{opacity:.45;transform:scale(.9)}
+  72%{opacity:.22;transform:scale(.7)}
+}
+@media (prefers-reduced-motion:reduce){ .stern{animation:none;opacity:.55;transform:none} }
