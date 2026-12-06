@@ -1154,3 +1154,7 @@ body{background:#300003}
 /* ===== Ueberarbeitung 14 (06.12.2026): Laufband haelt unter der Maus nicht mehr an, sondern laeuft langsam weiter (Wunsch).
    Das Abbremsen macht script.js (laufbandLangsam, Tempo 0.25); «Bewegung reduzieren» haelt es weiterhin ganz an. ===== */
 .marquee:hover .track,.marquee:active .track{animation-play-state:running}
+
+/* ===== Ueberarbeitung 15 (06.12.2026): mehr Luft zwischen Scheinwerfern und «Stepptanz · Hergiswil» (Variante B, +44 px).
+   Die Zeile klebte seit den groesseren Strahlern (Ueberarbeitung 12) fast an den Torblenden. ===== */
+.hero{padding-top:clamp(108px,14vh,136px)}

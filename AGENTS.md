@@ -123,3 +123,6 @@
 ## Laufband bremst statt anzuhalten (Version 50, 06.12.2026)
 - Unter Maus oder Finger hält das Laufband nicht mehr an. Es bremst in etwa 0,45 s weich auf ein Viertel des Tempos ab und beschleunigt beim Verlassen wieder: `laufbandTempo` in script.js über `updatePlaybackRate`, buehne.css «Ueberarbeitung 14». Mit «Bewegung reduzieren» steht es weiterhin still.
 - Why: Jeangi störte das Anhalten. Gewählt hat er «langsamer» statt «immer weiter» oder «so lassen».
+
+## Mehr Luft unter den Strahlern (Version 51, 06.12.2026)
+- Der Kopf hat oben `padding-top: clamp(108px, 14vh, 136px)` (vorher 64–92 px), buehne.css «Ueberarbeitung 15». So hängen die Strahler frei über «Stepptanz · Hergiswil». Variante B (+44 px), gewählt von Jeangi. Am Handy (375×812) bleiben die Knöpfe ohne Scrollen sichtbar.
