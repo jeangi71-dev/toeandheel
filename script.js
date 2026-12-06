@@ -615,6 +615,27 @@
   }
   try { seitenlicht(); } catch (e) {}
 
+  // Medien: das Tele-1-Bild sieht aus wie ein Fernsehbild (Bildzeilen, Rauschen, Senderzeichen, Namensbalken unten).
+  // Sender, Titel und Datum kommen aus den bearbeitbaren Texten (tv_zeile, tv_titel). Stil: buehne.css «Ueberarbeitung 20».
+  function sendebild() {
+    var f = document.querySelector('.medien .feature'), pic = f && f.querySelector('.pic');
+    if (!pic || pic.querySelector('.tv-fx')) return;
+    var fx = document.createElement('div');
+    fx.className = 'tv-fx'; fx.setAttribute('aria-hidden', 'true');
+    fx.innerHTML = '<div class="tv-zeilen"></div><div class="tv-rausch"></div><div class="tv-rand"></div>' +
+      '<div class="tv-sender"></div><div class="tv-marke">Sendung</div><div class="tv-balken"><b></b><small></small></div>';
+    pic.appendChild(fx);
+    function fuellen() {
+      var zeile = (f.querySelector('.date') || {}).textContent || '', teile = zeile.split('·');
+      fx.querySelector('.tv-sender').textContent = (teile[0] || '').trim();
+      fx.querySelector('b').textContent = ((f.querySelector('h3') || {}).textContent || '').trim();
+      fx.querySelector('small').textContent = (teile.slice(1).join('·') || '').trim();
+    }
+    fuellen();
+    if (window.MutationObserver) new MutationObserver(fuellen).observe(f.querySelector('.body'), { childList: true, subtree: true, characterData: true });
+  }
+  try { sendebild(); } catch (e) {}
+
   // In der Bearbeitungsansicht (Seite steckt im Rahmen von admin/) zeichnet admin/seite.js mit seinen eigenen Daten
   if (window.parent !== window && /[?&]bearbeiten\b/.test(location.search)) {
     window.toeZeichnen = alles;
