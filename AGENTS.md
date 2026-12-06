@@ -170,3 +170,4 @@
 - v64: Kegel 70 Grad mit breitem hellem Kern und weiter nach unten sichtbar («Ueberarbeitung 24»), weil die unteren Herzen ausserhalb des Lichts lagen.
 - v66: Herzen farbiger – Farben Rosa #FFB3C8, sanftes Gold #FFD98F, Weiss, kräftiges Rosa #FF8FB0, Champagner #FFE3A6, Pfirsich #FFC2A6 (FARBEN in seitenlicht, k % 6); weisser Schein schwächer («Ueberarbeitung 25»), damit die Farben durchkommen. Gold nur sanft, nicht fest golden (Wunsch).
 - v67: Strahl schwenkt etwas schneller, 15 statt 22 Sekunden pro Richtung («Ueberarbeitung 26»). Wunsch: «ein bisschen, nicht zu schnell».
+- v68: Herzen werden mit Abstand zur Lampe grösser (Faktor 0,7 bei der Lampe bis 1,3 am Ende, wie in echt), dafür nach unten nur noch leicht schwächer (−30 %).

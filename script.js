@@ -607,8 +607,9 @@
     for (var k = 0; k < anzahl; k++) {
       var r1 = zufall(), r2 = zufall(), r3 = zufall(), r4 = zufall();
       var y = 110 + (k + r1 * .8) / anzahl * 640;
-      var gross = k % 6 === 2, g = Math.round(gross ? 20 + r3 * 8 : 11 + r3 * 7);
-      var hell = (1 - .45 * (y - 110) / 640) * (gross ? 1 : .9);
+      var weit = (y - 110) / 640, gross = k % 6 === 2;   // v68: weiter weg von der Lampe grösser (wie in echt)
+      var g = Math.round((gross ? 20 + r3 * 8 : 11 + r3 * 7) * (.7 + .6 * weit));
+      var hell = (1 - .3 * weit) * (gross ? 1 : .9);
       h += '<i style="left:' + Math.round((r2 + r4 - 1) * y * .36) + 'px;top:' + Math.round(y) + 'px;--d:' + (8 + r1 * 4).toFixed(2) + 's;--v:' + (-k * 1.2 * 26 / anzahl).toFixed(1) + 's">' +
         '<svg viewBox="0 0 24 24" width="' + g + '" height="' + g + '" style="opacity:' + hell.toFixed(2) + '"><path d="' + HERZ + '" fill="' + FARBEN[k % 6] + '"/></svg></i>';
     }
