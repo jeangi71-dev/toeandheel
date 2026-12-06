@@ -1366,3 +1366,7 @@ html.gescrollt .site-head::after{opacity:1}
 .hero-star.glitzer-d{left:88%;top:4%;width:12px;height:12px;animation-duration:3.8s;animation-delay:-.6s}
 @keyframes hero-glitzer{0%,100%{opacity:.55;transform:scale(.82) rotate(0)}45%{opacity:.7;transform:scale(.9) rotate(0)}55%{opacity:1;transform:scale(1.15) rotate(15deg);filter:drop-shadow(0 0 5px rgba(255,235,180,1)) drop-shadow(0 0 14px rgba(255,190,90,.85))}70%{opacity:.75;transform:scale(.95) rotate(8deg)}}
 @media (prefers-reduced-motion:reduce){ .hero-star{animation:none;opacity:.85} }
+/* 40 (v83): Glitzer-Sterne ganz ausserhalb des Fotos (Bogen = Halbkreis oben) */
+.hero-star.glitzer-b{left:95%;top:22%}
+.hero-star.glitzer-c{left:-5%}
+@media (max-width:699px){ .hero-star.glitzer-c{left:3%;top:16%} }
