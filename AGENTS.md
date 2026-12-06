@@ -96,3 +96,6 @@
 
 ## Stand 06.12.2026 – Sterne blinzeln (Fassung 43)
 - Wunsch: Sterne sollen sichtbar blinzeln «wie echt». script.js `sterne()` legt in Showgruppe, Galerie und Kontakt je 18–70 einzelne Sterne (.sternenhimmel .stern, Anzahl nach Fläche) mit Zufallsort, Grösse, warmer/weisser Farbe, eigenem Takt (2,4–6,6 s) und Start; ca. jeder 6. ist ein «Glitzer»-Stern mit feinem Kreuz. CSS «Ueberarbeitung 8»: kurz hell aufblitzen, dann wieder schwach. Der alte, ruhige Sternenhimmel (Pseudo-Elemente) bleibt darunter. Bei «Bewegung reduzieren» stehen die Sterne still.
+
+## Stand 06.12.2026 – Galerie-Fotos mit Goldrand (Fassung 44)
+- Wunsch: Galerie-Fotos hatten kaum Schatten. Gewählt Variante «A – Feiner Goldrand»: 1,5 px Goldlinie (--amber) und weicher dunkler Schatten nach unten. CSS «Ueberarbeitung 9» am Ende von buehne.css.
