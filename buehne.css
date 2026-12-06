@@ -1385,3 +1385,12 @@ footer .rampe::before{content:'';position:absolute;left:0;right:0;top:-46px;heig
 .hero-visual .s3{left:91%;top:6%;--g:2.6px;--d:3.9s;--v:-.7s;--f:255,214,160}
 .hero-visual .s4{left:-3%;top:72%;--g:2.8px;--d:6.4s;--v:-3.3s;--f:255,255,255}
 @media (max-width:699px){ .hero-visual .s4{left:4%;top:17%} .hero-visual .s2{left:95%} }
+/* 43 (v87): Sterne am Bogen ruhig – kein Aufblitzen, kein Groesserwerden; sie glimmen nur langsam heller und dunkler (8–12 s), Kreuz bleibt fein und still */
+.hero-visual .bogen-stern{animation:bogen-glimmen var(--d) ease-in-out var(--v) infinite;opacity:.7;transform:none}
+.hero-visual .s1{--d:9.5s}
+.hero-visual .s2{--d:12s}
+.hero-visual .s3{--d:8s}
+.hero-visual .s4{--d:10.5s}
+.hero-visual .bogen-stern.glitzer::before,.hero-visual .bogen-stern.glitzer::after{opacity:.55}
+@keyframes bogen-glimmen{0%,100%{opacity:.45}50%{opacity:.95}}
+@media (prefers-reduced-motion:reduce){ .hero-visual .bogen-stern{animation:none;opacity:.75} }
