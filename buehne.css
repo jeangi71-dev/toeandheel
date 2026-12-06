@@ -1462,3 +1462,7 @@ footer .rampe::before{content:'';position:absolute;left:0;right:0;top:-46px;heig
 .hero .beam:nth-of-type(5),.hero .traverse i:nth-child(5){--c:#FFCB7A}
 .hero .stage-fx .beam:nth-of-type(2){opacity:.55}
 @media (max-width:699px){ .hero .beam:nth-of-type(3),.hero .traverse i:nth-child(3){--c:#E9C27E} }
+
+/* ===== Ueberarbeitung 53 (06.12.2026): Strahler ganz rechts kraeftigeres Blau statt Honig (Wunsch: Vorschau 3) – die zwei rechten waren gleichfarbig. ===== */
+.hero .beam:nth-of-type(5),.hero .traverse i:nth-child(5){--c:#7FB2FF}
+.hero .stage-fx .beam:nth-of-type(5){opacity:.6}
