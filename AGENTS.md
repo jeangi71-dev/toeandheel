@@ -79,3 +79,4 @@
 - Wunsch von Nicole: Hintergrund im Rot des Logos statt Violett, aber nicht grell. Gewählt: Variante «B – Weinrot» (dunkel, ruhig). Umgesetzt als Block «Ueberarbeitung 5» am Ende von buehne.css: nur Hintergründe (Abschnitte, Kopf, Fuss, Laufband, Medien-Kasten, Textseiten, --stage-Variablen). Scheinwerfer, Fotos, Schrift, Knöpfe unverändert.
 - Die Farben entstanden per Farbton-Verschiebung der bisherigen Violett-Töne Richtung Logo-Rot (Farbton ca. 4°, Sättigung etwas gesenkt). Bei weiteren Farbwünschen diesen Block anpassen, nicht die älteren Überarbeitungen.
 - Fassung 36: Auf Wunsch «mehr Rot» gilt jetzt Variante C (Farbton ca. 358°, Sättigung ×1,3, gleich dunkel). Erzeugt mit der Farbton-Verschiebung aus den Violett-Tönen; Block «Ueberarbeitung 5» am Ende von buehne.css.
+- Fassung 37: nochmals «mehr Rot» – jetzt Variante D (Farbton ca. 356°, Sättigung ×1,6, gleich dunkel).
