@@ -1478,3 +1478,8 @@ footer .rampe::before{content:'';position:absolute;left:0;right:0;top:-46px;heig
   .hero .stage-fx .beam:nth-of-type(5){opacity:.34}
   .hero-visual .arch::after{opacity:.4}
 }
+
+/* ===== Ueberarbeitung 55 (06.12.2026): Seite am Handy seitlich fest (Wunsch: «wackelt seitwaerts»).
+   Lichtkegel, Laufband und Lichtflaechen ragten ca. 33 px ueber den rechten Rand; body overflow-x:hidden reicht am Handy nicht.
+   overflow-x:clip schneidet ab, ohne einen eigenen Scrollbereich zu bilden (Kopfleiste bleibt sticky). ===== */
+@supports (overflow:clip){ html,body{overflow-x:clip} }
