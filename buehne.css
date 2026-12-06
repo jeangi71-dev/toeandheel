@@ -1246,3 +1246,7 @@ body{background:#300003}
    Warmer Verlauf Creme -> Gold, feiner goldener Rand; Eingabefelder hell-creme mit goldenem Rand. ===== */
 .angebot .course,form.kform{background:linear-gradient(170deg,#FFF6E4 0%,#F6E3BC 100%);box-shadow:0 0 0 1px rgba(232,197,131,.9),0 24px 44px -24px rgba(0,0,0,.65)}
 .kform input,.kform select,.kform textarea{background:#FFFBF2;border-color:#E2C28A}
+
+/* ===== Ueberarbeitung 22 (06.12.2026): Herzen-Strahl etwas breiter (Variante A) – Kegel 56 statt 40 Grad,
+   Herzen in script.js seitenlicht breiter gestreut (0.42) und mehr (42, Handy 20). ===== */
+.seitenlicht .kegel{opacity:.32;background:conic-gradient(from 152deg at 50% 0,transparent 0,rgba(255,214,196,.25) 8.4deg,rgba(255,232,214,.75) 18.5deg,rgba(255,246,232,.9) 28deg,rgba(255,232,214,.75) 37.5deg,rgba(255,214,196,.25) 47.6deg,transparent 56deg)}

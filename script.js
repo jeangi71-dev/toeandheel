@@ -600,12 +600,12 @@
     if (!sec || sec.querySelector(':scope > .seitenlicht')) return;
     var HERZ = 'M12 21s-7-4.4-9.5-9C.8 8.6 2.6 4.5 6.5 4.5c2.2 0 3.6 1.3 4.5 2.6.9-1.3 2.3-2.6 4.5-2.6 3.9 0 5.7 4.1 4 7.5C19 16.6 12 21 12 21z';
     var FARBEN = ['#FFC7D6', '#FFE7C2', '#FFFFFF', '#FF9FBA'];
-    var anzahl = innerWidth < 700 ? 12 : 26, z = 7, h = '';
+    var anzahl = innerWidth < 700 ? 20 : 42, z = 7, h = '';   // v61: breiterer Strahl, mehr Herzen (Variante A)
     function zufall() { z = (z * 9301 + 49297) % 233280; return z / 233280; }
     for (var k = 0; k < anzahl; k++) {
       var r1 = zufall(), r2 = zufall(), r3 = zufall();
-      var y = 110 + (k + r1 * .8) / anzahl * 620, g = Math.round(12 + r3 * 20);
-      h += '<i style="left:' + Math.round((r2 * 2 - 1) * y * .3) + 'px;top:' + Math.round(y) + 'px;--d:' + (7 + r1 * 4).toFixed(2) + 's;--v:' + (-k * 1.2).toFixed(1) + 's">' +
+      var y = 110 + (k + r1 * .8) / anzahl * 640, g = Math.round(12 + r3 * 20);
+      h += '<i style="left:' + Math.round((r2 * 2 - 1) * y * .42) + 'px;top:' + Math.round(y) + 'px;--d:' + (7 + r1 * 4).toFixed(2) + 's;--v:' + (-k * 1.2 * 26 / anzahl).toFixed(1) + 's">' +
         '<svg viewBox="0 0 24 24" width="' + g + '" height="' + g + '"><path d="' + HERZ + '" fill="' + FARBEN[k % 4] + '"/></svg></i>';
     }
     var box = document.createElement('div');

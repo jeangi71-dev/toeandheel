@@ -161,3 +161,6 @@
 - Abgelehnt: Seifenblasen-Herz, Traumherzen quer über die Seite, Falter mit normalen Flügelformen, zu «offizielles» symmetrisches Zusammentreffen.
 
 - Ebenfalls abgelehnt (06.12.2026): Steppspuren beim Scrollen und Scheinwerfer, der die Galerie-Fotos absucht (als Vorschau gezeigt). Applaus-Knopf, lebende Fotos und Vorhang-Überschriften wurden nicht gewählt.
+
+## Herzen-Strahl breiter (v61, 06.12.2026)
+- Variante A gewählt: Kegel 56 statt 40 Grad (buehne.css «Ueberarbeitung 22»), Herzen in seitenlicht() breiter gestreut (y * 0.42 statt 0.3), mehr Herzen (PC 42 statt 26, Handy 20 statt 12), Strahl-Länge 640. B (72°, 60 Herzen) und C (90°, 85 Herzen) waren zu viel.
