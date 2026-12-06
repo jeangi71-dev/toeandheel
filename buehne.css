@@ -1317,3 +1317,9 @@ footer .rampe span::after{content:'';position:absolute;left:-57px;width:160px;bo
   box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 5px 10px rgba(0,0,0,.55)}
 .hero .traverse i{top:9px}
 @media (max-width:699px){ .hero .stage-fx::before{height:46px} .hero .traverse{top:26px} }
+
+/* ===== Ueberarbeitung 30 (06.12.2026): Strahler-Stange höher ins dunkle Feld, Strahler etwas kleiner (Wunsch: Variante 3),
+   damit sie «Stepptanz · Hergiswil» nicht mehr berühren. ===== */
+.hero .traverse{top:14px}
+.hero .traverse i{scale:.82;transform-origin:50% 0}
+@media (max-width:699px){ .hero .traverse{top:6px} }

@@ -177,3 +177,5 @@
 - Bühne verbessert (v70, 06.12.2026, Variante 2): In jeder Fusszeile (index, impressum, datenschutz) stehen <div class="boden"> (schmaler Holzboden in Perspektive über der Kante) und <div class="rampe"> mit 9 Lampen (Metallgehäuse, eigener Atem-Takt per --p; am Handy nur 5). Stile buehne.css Block 28; die Punkt-Lämpchen aus Block 27 (footer::after) sind abgeschaltet. Nicht gewählt: nur Lampen (1), zusätzlich warmes Licht auf Kontakt/Logo (3).
 
 - Decke über den Strahlern (v71, 06.12.2026, Variante 3 «schlicht dunkel»): Kein gelber Strich mehr unter der Kopfleiste (.site-head border-bottom 0). Im Hero eine dunkle Bühnendecke (.hero .stage-fx::before, 70 px, am Handy 46 px) mit feinen Seilen; die fünf Strahler hängen an einer dünnen schwarzen Stange (.hero .traverse top 50 px, Handy 26 px). buehne.css Block 29. Abgelehnt: Samtblende (gerade, Bögen, Girlanden, mit Goldkante/Fransen/Quasten), Alu-Traverse, Sternenhimmel, Stangen in die Tiefe, Bühnenportal.
+
+- Strahler-Stange höher (v72, 06.12.2026, Variante 3): .hero .traverse top 14 px (Handy 6 px), Strahler scale .82 – damit sie «Stepptanz · Hergiswil» nicht berühren. buehne.css Block 30.
