@@ -1520,3 +1520,9 @@ footer .rampe::before{content:'';position:absolute;left:0;right:0;top:-46px;heig
   .galerie::before,.galerie::after,.showgruppe::before,.showgruppe::after,.angebot::before,.angebot::after{animation:none}
   .galerie::after{mix-blend-mode:normal;opacity:.6}
 }
+
+/* 60 (v111): Kontaktformular sendet direkt – Rueckmeldung unter dem Knopf */
+.kform{position:relative}
+.kform.gesendet .hint{color:#1E7A45;font-weight:700}
+.kform.fehler .hint{color:#B3261E;font-weight:700}
+.kform button:disabled{opacity:.7;cursor:progress}

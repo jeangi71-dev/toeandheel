@@ -29,18 +29,41 @@
     });
   });
 
-  // Kontaktformular: öffnet das E-Mail-Programm mit fertigem Text
+  // Kontaktformular: schickt die Anfrage direkt über kontakt.php; klappt das nicht, öffnet sich das E-Mail-Programm
   var form = document.getElementById('kontakt-form');
   if (form) {
-    form.addEventListener('submit', function (e) {
-      e.preventDefault();
-      var f = new FormData(form);
+    var hinweis = form.querySelector('.hint');
+    var knopf = form.querySelector('button[type=submit]');
+    var knopfText = knopf ? knopf.textContent : '';
+    function perMailProgramm(f) {
       var betreff = 'Anfrage: ' + f.get('Anliegen');
       var text = 'Name: ' + f.get('Name') + '\n' +
         'Erreichbar unter: ' + f.get('Erreichbar unter') + '\n' +
         'Anliegen: ' + f.get('Anliegen') + '\n\n' + (f.get('Nachricht') || '');
-      window.location.href = 'mailto:toeandheel@gmx.ch?subject=' +
+      var mail = (document.querySelector('[data-t="kontakt_mail"]') || {}).textContent || 'toeandheel@gmx.ch';
+      window.location.href = 'mailto:' + mail.trim() + '?subject=' +
         encodeURIComponent(betreff) + '&body=' + encodeURIComponent(text);
+    }
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var f = new FormData(form);
+      if (knopf) { knopf.disabled = true; knopf.textContent = 'Wird gesendet …'; }
+      form.classList.remove('gesendet', 'fehler');
+      fetch('kontakt.php', { method: 'POST', body: f })
+        .then(function (r) { return r.json().catch(function () { return { ok: false }; }); })
+        .then(function (d) {
+          if (!d.ok) throw new Error(d.fehler || 'Fehler');
+          form.reset();
+          form.classList.add('gesendet');
+          if (hinweis) hinweis.textContent = 'Vielen Dank! Ihre Nachricht ist bei uns angekommen. Wir melden uns bald.';
+        })
+        .catch(function (err) {
+          form.classList.add('fehler');
+          if (hinweis) hinweis.textContent = (err && err.message && err.message !== 'Fehler' && !/fetch/i.test(err.message))
+            ? err.message : 'Senden hat nicht geklappt – Ihr E-Mail-Programm öffnet sich mit der fertigen Nachricht.';
+          if (!err || !/Bitte|Zu viele/.test(err.message || '')) perMailProgramm(f);
+        })
+        .then(function () { if (knopf) { knopf.disabled = false; knopf.textContent = knopfText; } });
     });
   }
 
