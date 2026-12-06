@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#13233F">
 <link rel="icon" type="image/png" href="bilder/logo-64.png">
 <link rel="apple-touch-icon" href="bilder/logo-192.png">
-<link rel="stylesheet" href="buehne.css?v=69">
+<link rel="stylesheet" href="buehne.css?v=70">
 <script>
 /* Testphase: zeigt das Gerät eine ältere Fassung als der Server, lädt die Seite einmal frisch nach */
 (function(){var hier=33;try{fetch('version.json?'+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){
@@ -55,6 +55,8 @@ if(d.version>hier&&!/[?&]neu=/.test(location.search)){location.replace(location.
   </div>
 </main>
 <footer>
+  <div class="boden" aria-hidden="true"></div>
+  <div class="rampe" aria-hidden="true"><span style="--p:0s"></span><span style="--p:-1.37s"></span><span style="--p:-2.74s"></span><span style="--p:-4.11s"></span><span style="--p:-0.48s"></span><span style="--p:-1.85s"></span><span style="--p:-3.22s"></span><span style="--p:-4.59s"></span><span style="--p:-0.96s"></span></div>
   <div class="wrap row">
     <div><a class="logo" translate="no" href="index.html">Toe <span>&amp;</span> Heel</a><p style="margin:6px 0 0"><small>Stepptanz in Hergiswil</small><small class="stand">Fassung 33</small></p></div>
     <ul>
@@ -64,6 +66,6 @@ if(d.version>hier&&!/[?&]neu=/.test(location.search)){location.replace(location.
     </ul>
   </div>
 </footer>
-<script src="script.js?v=69" defer></script>
+<script src="script.js?v=70" defer></script>
 </body>
 </html>

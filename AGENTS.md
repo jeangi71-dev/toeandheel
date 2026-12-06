@@ -173,3 +173,5 @@
 - v68: Herzen werden mit Abstand zur Lampe grösser (Faktor 0,7 bei der Lampe bis 1,3 am Ende, wie in echt), dafür nach unten nur noch leicht schwächer (−30 %).
 
 - Fusszeile als Bühne (v69, 06.12.2026): Oben strahlt der Scheinwerfer, unten liegt die Bühnenkante aus dunklem Holz mit kleinen Rampenlichtern, die sanft nach oben leuchten und atmen (buehne.css Block 27, footer::before/::after). Bewusst schlicht, nicht kitschig. Nicht gewählt: Holzboden mit Lichtfleck, nur Lichtfleck; Licht hinter dem Logo (Schein, Strahlenkranz, Spot, Glanz).
+
+- Bühne verbessert (v70, 06.12.2026, Variante 2): In jeder Fusszeile (index, impressum, datenschutz) stehen <div class="boden"> (schmaler Holzboden in Perspektive über der Kante) und <div class="rampe"> mit 9 Lampen (Metallgehäuse, eigener Atem-Takt per --p; am Handy nur 5). Stile buehne.css Block 28; die Punkt-Lämpchen aus Block 27 (footer::after) sind abgeschaltet. Nicht gewählt: nur Lampen (1), zusätzlich warmes Licht auf Kontakt/Logo (3).
