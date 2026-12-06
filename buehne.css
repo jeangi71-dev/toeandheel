@@ -1398,3 +1398,6 @@ footer .rampe::before{content:'';position:absolute;left:0;right:0;top:-46px;heig
 .hero-visual .s1{animation:bogen-atmen 14s ease-in-out -3s infinite}
 @keyframes bogen-atmen{0%,100%{opacity:.25;transform:scale(.12)}50%{opacity:.95;transform:scale(1)}}
 @media (prefers-reduced-motion:reduce){ .hero-visual .s1{animation:none;opacity:.75;transform:none} }
+/* 45 (v89): Lichtkegel haengt fest an der Lampe – gleicher Drehpunkt wie der Strahler (Aufhaengung oben, y = 5 px im Buehnenbereich),
+   Spitze des Kegels in der Linse (y = 40 px). Vorher drehte der Kegel um einen anderen Punkt und begann 7 px unter der Lampe. */
+.hero .stage-fx .beam,.hero .beam{top:40px;height:calc(100% - 40px);transform-origin:50% -35px}
