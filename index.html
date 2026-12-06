@@ -14,7 +14,7 @@
 <link rel="apple-touch-icon" href="bilder/logo-192.png">
 <link rel="preload" href="schrift/bebas-neue.woff2" as="font" type="font/woff2" crossorigin>
 <script>document.documentElement.classList.add('js');</script>
-<link rel="stylesheet" href="buehne.css?v=85">
+<link rel="stylesheet" href="buehne.css?v=86">
 <script>
 /* Testphase: zeigt das Gerät eine ältere Fassung als der Server, lädt die Seite einmal frisch nach */
 (function(){var hier=33;try{fetch('version.json?'+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){
@@ -65,10 +65,10 @@ if(d.version>hier&&!/[?&]neu=/.test(location.search)){location.replace(location.
         <div class="arch">
           <img data-bild="kopf_bild" src="bilder/b19.jpg" alt="Stepptänzerin von Toe &amp; Heel auf der Bühne" fetchpriority="high" width="1066" height="1600">
         </div>
-        <svg class="hero-star star" aria-hidden="true"><use href="#star"/></svg>
-        <svg class="hero-star star glitzer-b" aria-hidden="true"><use href="#star"/></svg>
-        <svg class="hero-star star glitzer-c" aria-hidden="true"><use href="#star"/></svg>
-        <svg class="hero-star star glitzer-d" aria-hidden="true"><use href="#star"/></svg>
+        <i class="stern glitzer bogen-stern s1" aria-hidden="true"></i>
+        <i class="stern glitzer bogen-stern s2" aria-hidden="true"></i>
+        <i class="stern bogen-stern s3" aria-hidden="true"></i>
+        <i class="stern bogen-stern s4" aria-hidden="true"></i>
         <div class="badge" aria-hidden="true" data-t="kopf_plakette">Ab 9<br>Jahren</div>
       </div>
     </div>
@@ -410,6 +410,6 @@ if(d.version>hier&&!/[?&]neu=/.test(location.search)){location.replace(location.
   </div>
 </dialog>
 
-<script src="script.js?v=85" defer></script>
+<script src="script.js?v=86" defer></script>
 </body>
 </html>

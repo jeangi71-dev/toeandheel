@@ -1378,3 +1378,10 @@ footer .rampe span::before{background:radial-gradient(9px 3px at 50% 1px,#fff6df
  box-shadow:inset 0 1px 0 rgba(255,220,180,.35),0 -2px 8px rgba(255,210,140,.45),0 2px 3px rgba(0,0,0,.6)}
 footer .rampe::before{content:'';position:absolute;left:0;right:0;top:-46px;height:72px;pointer-events:none;
  background:linear-gradient(180deg,rgba(255,200,130,0),rgba(255,200,130,.16) 55%,rgba(255,210,150,.24) 64%,rgba(255,200,130,.08) 80%,rgba(255,200,130,0));filter:blur(4px)}
+/* 42 (v86): Sterne am Bogen wie die Hintergrundsterne (.stern, blinzeln unregelmaessig), nur etwas groesser; nie im Foto. Ersetzt die SVG-Sterne aus Block 39/40. */
+.hero-visual .bogen-stern{z-index:3;--f:255,236,200}
+.hero-visual .s1{left:3%;top:6%;--g:6px;--d:5.7s;--v:-1.9s}
+.hero-visual .s2{left:97%;top:25%;--g:4.5px;--d:7.3s;--v:-4.6s;--f:255,255,255}
+.hero-visual .s3{left:91%;top:6%;--g:2.6px;--d:3.9s;--v:-.7s;--f:255,214,160}
+.hero-visual .s4{left:-3%;top:72%;--g:2.8px;--d:6.4s;--v:-3.3s;--f:255,255,255}
+@media (max-width:699px){ .hero-visual .s4{left:4%;top:17%} .hero-visual .s2{left:95%} }
