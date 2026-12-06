@@ -1340,3 +1340,8 @@ footer .rampe span::after{content:'';position:absolute;left:-57px;width:160px;bo
 /* 33 (v76): goldener Schein in der Mitte unter der Kopfleiste */
 .site-head::after{height:50px;background:radial-gradient(55% 100% at 50% 0,rgba(255,200,110,.5),rgba(255,180,80,.16) 45%,rgba(255,180,80,0) 78%),linear-gradient(180deg,rgba(48,0,3,.85),rgba(48,0,3,.4) 35%,rgba(48,0,3,.12) 70%,rgba(48,0,3,0))}
 @media (max-width:699px){ .site-head::after{height:36px;background:radial-gradient(70% 100% at 50% 0,rgba(255,200,110,.45),rgba(255,180,80,.14) 45%,rgba(255,180,80,0) 78%),linear-gradient(180deg,rgba(48,0,3,.85),rgba(48,0,3,.4) 35%,rgba(48,0,3,.12) 70%,rgba(48,0,3,0))} }
+/* 34 (v77): Goldschein gleichmaessig, schmal, schwach, nur beim Scrollen */
+.site-head::after{height:14px;opacity:0;transition:opacity .35s ease;background:linear-gradient(180deg,rgba(255,196,110,.26),rgba(255,186,96,.1) 45%,rgba(255,186,96,0)),linear-gradient(180deg,rgba(48,0,3,.6),rgba(48,0,3,0))}
+html.gescrollt .site-head::after{opacity:1}
+@media (max-width:699px){ .site-head::after{height:12px;background:linear-gradient(180deg,rgba(255,196,110,.26),rgba(255,186,96,.1) 45%,rgba(255,186,96,0)),linear-gradient(180deg,rgba(48,0,3,.6),rgba(48,0,3,0))} }
+@media (prefers-reduced-motion:reduce){ .site-head::after{transition:none} }

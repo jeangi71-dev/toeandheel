@@ -651,3 +651,11 @@
     .then(function (d) { alles(d, false); })
     .catch(function () {});
 })();
+
+/* Kopfleiste: Goldschein erst beim Scrollen (v77) */
+(function () {
+  var html = document.documentElement, an = null;
+  function pruefen() { var jetzt = window.scrollY > 6; if (jetzt !== an) { an = jetzt; html.classList.toggle('gescrollt', jetzt); } }
+  window.addEventListener('scroll', pruefen, { passive: true });
+  pruefen();
+})();
