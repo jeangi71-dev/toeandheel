@@ -137,6 +137,19 @@
   }
   function knopf(text, klasse, beiKlick) { return h('button', { klasse: 'knopf ' + (klasse || ''), type: 'button', onclick: beiKlick }, [text]); }
   function fertigKnopf() { return knopf('Fertig', 'haupt', schliessen); }
+  // Wahl der Form: Rundbogen oben oder eckig. 'standard' = Form, die das Foto ohne Wahl hat
+  function formWahl(jetzt, standard, setze) {
+    var wert = jetzt || standard, reihe = h('div', { klasse: 'formwahl' });
+    [['bogen', '⌒ Rundbogen oben'], ['eckig', '▢ Eckig']].forEach(function (o) {
+      var b = knopf(o[1], o[0] === wert ? 'gewaehlt' : '', function () {
+        merken(); setze(o[0]); geaendert(); zeichnen();
+        Array.prototype.forEach.call(reihe.children, function (x) { x.classList.toggle('gewaehlt', x === b); });
+      });
+      b.setAttribute('aria-pressed', o[0] === wert ? 'true' : 'false');
+      reihe.appendChild(b);
+    });
+    return h('div', { klasse: 'formfeld' }, ['Form des Fotos', reihe]);
+  }
   function bildVorschau(pfad) { return pfad ? h('img', { klasse: 'gross', src: '../' + pfad, alt: '' }) : h('div', { klasse: 'leer', text: 'Noch kein Foto' }); }
   function verschieben(liste, von, nach) {
     if (nach < 0 || nach >= liste.length) return;
@@ -149,6 +162,7 @@
     oeffneFenster('Foto ' + (n + 1) + ' von ' + album.fotos.length + (album.titel ? ' · ' + album.titel : ''), [
       bildVorschau(f.bild),
       eingabeFeld('Was ist zu sehen?', f.beschreibung, function (w) { f.beschreibung = w; }, { hilfe: 'Für Google und für Menschen, die das Bild nicht sehen können', platz: 'z. B. Tänzerinnen mit roten Schirmen' }),
+      formWahl(f.form, n % 5 === 0 ? 'bogen' : 'eckig', function (w) { f.form = w; }),
       h('div', { klasse: 'werkzeuge' }, [
         knopf('◀ Nach vorne', '', function () { if (n > 0) { verschieben(album.fotos, n, n - 1); geaendert(); fotoFenster(a, n - 1); } }),
         knopf('Nach hinten ▶', '', function () { if (n < album.fotos.length - 1) { verschieben(album.fotos, n, n + 1); geaendert(); fotoFenster(a, n + 1); } }),
@@ -173,6 +187,7 @@
     oeffneFenster('Foto zum Kurs' + (k.titel ? ' «' + k.titel + '»' : ''), [
       bildVorschau(k.bild),
       eingabeFeld('Was zeigt das Foto?', k.bildtext, function (w) { k.bildtext = w; }, { hilfe: 'Für Google und für Menschen, die das Bild nicht sehen können' }),
+      formWahl(k.form, 'eckig', function (w) { k.form = w; }),
       h('div', { klasse: 'werkzeuge' }, [knopf(k.bild ? 'Anderes Foto wählen' : 'Foto wählen', '', function () {
         waehlen('image/*', false, function (x) {
           hochladen(x[0]).then(function (p) { k.bild = p; geaendert(); kursbildFenster(i); }, function (e) { melden(fehlerText(e), true); });
@@ -312,6 +327,7 @@
     oeffneFenster('Foto ändern', [
       bildVorschau(jetzt),
       eingabeFeld('Was ist zu sehen?', d.texte[k + '_text'], function (w) { d.texte[k + '_text'] = w; }, { hilfe: 'Für Google und für Menschen, die das Bild nicht sehen können', platz: img ? img.getAttribute('data-ursprung-text') : '' }),
+      formWahl(d.texte[k + '_form'], img && img.closest('.arch') ? 'bogen' : 'eckig', function (w) { d.texte[k + '_form'] = w; }),
       h('div', { klasse: 'werkzeuge' }, [knopf('Anderes Foto wählen', '', function () {
         waehlen('image/*', false, function (x) {
           hochladen(x[0]).then(function (p) { d.texte[k] = p; geaendert(); bildFenster(k); melden('Foto ersetzt – jetzt noch speichern.'); }, function (e) { melden(fehlerText(e), true); });
@@ -419,7 +435,7 @@
   // ---------- Rahmen vorbereiten ----------
   var STIL = [
     '.reveal{opacity:1!important;transform:none!important;transition:none!important}',
-    '[data-ed]{outline:2px dashed rgba(255,214,120,.5);outline-offset:3px;border-radius:4px;cursor:text;min-width:2em;transition:outline-color .15s}',
+    '[data-ed]{outline:2px dashed rgba(255,214,120,.5);outline-offset:3px;cursor:text;min-width:2em;transition:outline-color .15s}',
     '[data-ed]:hover{outline-color:rgba(255,214,120,1)}',
     '[data-ed]:focus{outline:3px solid #E3337E;outline-offset:4px}',
     '[data-leer]:empty::before{content:attr(data-leer);opacity:.55;font-style:italic}',

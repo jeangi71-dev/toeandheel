@@ -75,6 +75,7 @@ function anmelden(): void { session_regenerate_id(true); $_SESSION['drin'] = tru
 
 // ---------- Inhalte prüfen: nur bekannte Felder, nur Text, nur erlaubte Dateipfade ----------
 function txt($w, int $max): string { $s = is_string($w) ? $w : (is_numeric($w) ? (string)$w : ''); $s = str_replace("\0", '', $s); $s = preg_replace('/\r\n?/', "\n", $s); return trim(mb_substr($s, 0, $max)); }
+function form($w): string { return in_array($w, ['bogen', 'eckig'], true) ? $w : ''; }
 function bildpfad($w): string { $s = txt($w, 200); return preg_match('~^bilder/[A-Za-z0-9][A-Za-z0-9._-]*\.(jpe?g|png|webp)$~i', $s) && strpos($s, '..') === false && is_file(WURZEL . '/' . $s) ? $s : ''; }
 function adresse($w): string {
   $s = txt($w, 600);
@@ -89,7 +90,7 @@ function inhaltePruefen(array $d): array {
   foreach (liste($d['kurse'] ?? null, 30) as $k) {
     if (!is_array($k)) continue;
     $e = ['gruppe' => txt($k['gruppe'] ?? '', 60), 'titel' => txt($k['titel'] ?? '', 120), 'stufe' => txt($k['stufe'] ?? '', 120), 'tag' => txt($k['tag'] ?? '', 80),
-          'zeit' => txt($k['zeit'] ?? '', 80), 'hinweis' => txt($k['hinweis'] ?? '', 300), 'bild' => bildpfad($k['bild'] ?? ''), 'bildtext' => txt($k['bildtext'] ?? '', 200)];
+          'zeit' => txt($k['zeit'] ?? '', 80), 'hinweis' => txt($k['hinweis'] ?? '', 300), 'bild' => bildpfad($k['bild'] ?? ''), 'bildtext' => txt($k['bildtext'] ?? '', 200), 'form' => form($k['form'] ?? '')];
     if ($e['titel'] === '') fehler('Bei einem Kurs fehlt der Titel.');
     $aus['kurse'][] = $e;
   }
@@ -99,7 +100,7 @@ function inhaltePruefen(array $d): array {
     foreach (liste($a['fotos'] ?? null, 200) as $f) {
       if (!is_array($f)) continue;
       $b = bildpfad($f['bild'] ?? ''); if ($b === '') continue;
-      $e['fotos'][] = ['bild' => $b, 'beschreibung' => txt($f['beschreibung'] ?? '', 200)];
+      $e['fotos'][] = ['bild' => $b, 'beschreibung' => txt($f['beschreibung'] ?? '', 200), 'form' => form($f['form'] ?? '')];
     }
     if ($e['titel'] === '' && !$e['fotos']) continue;
     $aus['galerie'][] = $e;

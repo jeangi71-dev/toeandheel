@@ -276,7 +276,7 @@
       var a = el('article', 'course'), p = 'kurse.' + i + '.'; a.style.setProperty('--c', farben[i % farben.length]);
       if (ed) a.setAttribute('data-kurs', i);
       if (k.bild || ed) {
-        var b = el('div', 'pic'); a.appendChild(b);
+        var b = el('div', 'pic'); a.appendChild(b); formSetzen(b, k.form);
         if (k.bild) { var im = el('img'); im.src = pfad(k.bild); im.alt = k.bildtext || ''; im.loading = 'lazy'; b.appendChild(im); }
         if (ed) b.setAttribute('data-kursbild', i);
       }
@@ -317,6 +317,7 @@
         if (!f || !f.bild) return;
         var li = el('li'), knopf = el('button'), im = el('img');
         if (ed) li.setAttribute('data-foto', i + '.' + n);
+        formSetzen(li, f.form);
         knopf.type = 'button'; knopf.setAttribute('data-full', pfad(f.bild));
         im.src = pfad(f.bild); im.alt = f.beschreibung || a.titel || 'Foto'; im.loading = 'lazy'; im.decoding = 'async';
         knopf.appendChild(im); li.appendChild(knopf); liste.appendChild(li);
@@ -375,6 +376,11 @@
     });
   }
   window.toeTabelleLesen = tabelleLesen;
+  // Form eines Fotos: 'bogen' = Rundbogen oben, 'eckig' = abgerundetes Rechteck, leer = wie vorgesehen
+  function formSetzen(rahmen, w) {
+    if (!rahmen) return;
+    rahmen.classList.toggle('form-bogen', w === 'bogen'); rahmen.classList.toggle('form-eckig', w === 'eckig');
+  }
   function sicher(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
   function texte(t) {
     if (!t) return;
@@ -411,6 +417,7 @@
       w = typeof w === 'string' && /^bilder\/[\w.\-]+$/.test(w.trim()) ? w.trim() : img.getAttribute('data-ursprung');
       if (img.getAttribute('src') !== w) { img.removeAttribute('width'); img.removeAttribute('height'); img.src = w; }
       img.alt = typeof b === 'string' && b.trim() ? b.trim() : img.getAttribute('data-ursprung-text');
+      formSetzen(img.closest('.arch') || img.parentNode, t[k + '_form']);
     });
     // Tabellen (data-tab="schlüssel"): eine Zeile pro Eintrag, «links | rechts» (Werdegang: Jahr | Text; Erfolge: Titel | Zusatz)
     Array.prototype.forEach.call(document.querySelectorAll('[data-tab]'), function (ort) {

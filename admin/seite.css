@@ -49,3 +49,6 @@ body{display:flex;flex-direction:column;font:15px/1.4 system-ui,-apple-system,"S
 .fenster .farbfeld:hover{transform:scale(1.08)}
 .fenster.farbe::backdrop{background:transparent}
 .fenster.farbe{margin:auto 16px 16px auto;max-width:400px}
+.fenster .formwahl{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.fenster .formwahl .knopf.gewaehlt{background:#E3337E;color:#fff;border-color:#E3337E}
+.fenster .formfeld{display:flex;flex-direction:column;gap:5px;font-weight:700;font-size:13.5px;color:#5f5878}
