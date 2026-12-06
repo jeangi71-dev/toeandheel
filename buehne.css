@@ -1394,3 +1394,7 @@ footer .rampe::before{content:'';position:absolute;left:0;right:0;top:-46px;heig
 .hero-visual .bogen-stern.glitzer::before,.hero-visual .bogen-stern.glitzer::after{opacity:.55}
 @keyframes bogen-glimmen{0%,100%{opacity:.45}50%{opacity:.95}}
 @media (prefers-reduced-motion:reduce){ .hero-visual .bogen-stern{animation:none;opacity:.75} }
+/* 44 (v88): Stern oben links (s1) wird ganz langsam fast unsichtbar klein und waechst wieder (14 s) */
+.hero-visual .s1{animation:bogen-atmen 14s ease-in-out -3s infinite}
+@keyframes bogen-atmen{0%,100%{opacity:.25;transform:scale(.12)}50%{opacity:.95;transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){ .hero-visual .s1{animation:none;opacity:.75;transform:none} }
