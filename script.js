@@ -536,7 +536,7 @@
     ['.showgruppe', '.galerie', '.kontakt'].forEach(function (sel) {
       var sec = document.querySelector(sel); if (!sec || sec.querySelector(':scope > .sternenhimmel')) return;
       var himmel = document.createElement('div'); himmel.className = 'sternenhimmel'; himmel.setAttribute('aria-hidden', 'true');
-      var anzahl = Math.min(70, Math.max(18, Math.round(sec.offsetWidth * sec.offsetHeight / 16000)));
+      var anzahl = Math.min(130, Math.max(18, Math.round(sec.offsetWidth * sec.offsetHeight / 16000)));
       for (var i = 0; i < anzahl; i++) {
         var s = document.createElement('i'), gross = Math.random() < 0.16;
         s.className = gross ? 'stern glitzer' : 'stern';

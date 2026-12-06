@@ -1121,3 +1121,13 @@ body{background:#300003}
 .hero .beam{transform-origin:50% -26px;animation:schwenken var(--dauer) ease-in-out var(--verzug) infinite alternate}
 .hero-visual .arch::after{transform-origin:50% calc(var(--oy,-140px) + 214px)}
 @media (prefers-reduced-motion:reduce){ .hero .traverse i,.hero .beam{animation:none!important} }
+
+/* ===== Ueberarbeitung 11 (06.12.2026): Sterne ueberall gleich sichtbar.
+   Galerie und Kontakt blendeten die Sterne bisher ausserhalb eines schmalen Mittelstreifens (38–70 %) aus; jetzt nur der helle Uebergang oben (ca. 130 px)
+   und ein weicher Rand unten. Dazu in script.js bis 130 statt 70 Sterne, damit hohe Bereiche gleich dicht sind. ===== */
+.galerie .sternenhimmel,.kontakt .sternenhimmel{
+  -webkit-mask-image:linear-gradient(180deg,transparent 0,transparent 150px,#000 320px,#000 90%,transparent 100%);
+  mask-image:linear-gradient(180deg,transparent 0,transparent 150px,#000 320px,#000 90%,transparent 100%)}
+.showgruppe .sternenhimmel{
+  -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 12%,#000 90%,transparent 100%);
+  mask-image:linear-gradient(180deg,transparent 0,#000 12%,#000 90%,transparent 100%)}

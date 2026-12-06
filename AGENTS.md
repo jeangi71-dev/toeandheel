@@ -103,3 +103,7 @@
 ## Scheinwerfer schwenken mit (Version 45, 06.12.2026)
 - Die Scheinwerfer an der Traverse (`.hero .traverse i`) kippen im gleichen Takt wie ihr Lichtkegel (`.hero .beam`). Beide nutzen `@keyframes schwenken` mit `--dauer`/`--verzug` je Nummer und drehen um die Halterung an der Traverse (Strahler `transform-origin:50% 26%`, Kegel `50% -26px`). Der Kegel im Foto dreht um denselben Punkt (`--oy + 214px`). buehne.css «Ueberarbeitung 10». Variante A «Mitschwenken», gewählt von Jeangi; B (auf der Schiene fahren) und C (Lichtshow) wurden verworfen.
 - Why: Bisher bewegte sich nur das Licht, die Strahler standen still, und das wirkte unnatürlich.
+
+## Sterne überall gleich (Version 46, 06.12.2026)
+- Sterne in Galerie und Kontakt sind jetzt fast über die ganze Höhe sichtbar. Ausgeblendet werden nur der helle Übergang oben (bis 150–320 px) und ein weicher Rand unten. Showgruppe zeigt sie von 12 bis 90 %. Neue Obergrenze 130 Sterne pro Bereich (ein Stern je 16 000 px²), so sind hohe Bereiche wie die Galerie gleich dicht. buehne.css «Ueberarbeitung 11».
+- Why: Weiter unten sah man die Sterne kaum funkeln. Grund war ein schmaler Maskenstreifen (38–70 %) und die alte Grenze von 70 Sternen.
