@@ -152,3 +152,9 @@
 ## Kurs-Kacheln und Kontaktformular in Champagner (Version 58, 06.12.2026)
 - Die drei Kurs-Kacheln (Angebot) und das Kontaktformular sind nicht mehr weiss, sondern haben einen warmen Verlauf von Creme zu Gold (#FFF6E4 → #F6E3BC) mit feinem goldenem Rand. Die Eingabefelder sind hell-creme (#FFFBF2) mit goldenem Rand. Stil: buehne.css «Ueberarbeitung 21». Die Farbwahl im Admin ändert diese Töne nicht, weil sie nur Rottöne umfärbt.
 - Gewählt von Jeangi: Variante A «Champagner», statt dunklem Bordeaux oder rotem Glas.
+
+## Herzfalter in der Galerie (v59, 06.12.2026)
+- `herzfalter()` in script.js, Stil buehne.css «Ueberarbeitung 22». Zwei Herzen treiben im Lichtkegel von zufälligen Seiten auf geschwungenen Wegen zusammen (eins etwas früher, klopfen leise), berühren sich mit den Spitzen (Funkeln), dazwischen wachsen Körper und Fühler: jedes Herz ist ein Flügel (Licht-Herzfalter, Vorschau-Variante E). Er schlägt zweimal schüchtern, schwirrt kurz und fliegt mit Herzchen-Spur weg, abwechselnd nach oben und nach unten über die Seite.
+- Farben zufällig: Licht, Rosa, Gold, Flieder, Himmelblau. Grösse: Massstab 0,6–1 je nach Fensterbreite (bewusst kleiner als in der Vorschau, Wunsch).
+- Erst wenn die Galerie im Bild ist (1,2 s danach), danach höchstens alle 25–40 s, nach Verlassen frühestens 15 s später wieder. Nicht bei «Bewegung reduzieren» und nicht in der Bearbeitungsansicht. Eigenes SVG (`.herzfalter`, z-index 40, unter der Kopfleiste) wird nach jedem Flug entfernt.
+- Abgelehnt: Seifenblasen-Herz, Traumherzen quer über die Seite, Falter mit normalen Flügelformen, zu «offizielles» symmetrisches Zusammentreffen.

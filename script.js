@@ -615,6 +615,186 @@
   }
   try { seitenlicht(); } catch (e) {}
 
+  // Galerie: Herzfalter. Zwei Herzen treiben im Licht zufällig zusammen, werden zu einem Falter (Körper und Fühler wachsen),
+  // er schwirrt kurz und fliegt mit Herzchen-Spur davon (mal nach oben, mal nach unten). Erst wenn die Galerie im Bild ist,
+  // danach selten (alle 25–40 s). Farben zufällig. Stil in buehne.css «Ueberarbeitung 22».
+  function herzfalter() {
+    var sec = document.querySelector('.galerie');
+    if (!sec || !window.IntersectionObserver || window.parent !== window) return;
+    if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var NS = 'http://www.w3.org/2000/svg';
+    var HERZ = 'M12 21s-7-4.4-9.5-9C.8 8.6 2.6 4.5 6.5 4.5c2.2 0 3.6 1.3 4.5 2.6.9-1.3 2.3-2.6 4.5-2.6 3.9 0 5.7 4.1 4 7.5C19 16.6 12 21 12 21z';
+    var FARBEN = [
+      { punkt: '#ffffff', grad: [['#ffffff', .95], ['#FFE6F0', .5], ['#FFB8D0', .28]], rand: '#ffffff', spur: '#ffffff' },
+      { punkt: '#FF8FB1', grad: [['#ffffff', .95], ['#FFB8CC', .7], ['#FF6F9A', .55]], rand: '#FFE0EA', spur: '#FFC7D6' },
+      { punkt: '#F0B850', grad: [['#FFFBEF', .95], ['#FFE2A0', .72], ['#F0B850', .55]], rand: '#FFF1D0', spur: '#FFE2A0' },
+      { punkt: '#B48CFF', grad: [['#ffffff', .95], ['#E3CCFF', .68], ['#B48CFF', .5]], rand: '#F3EAFF', spur: '#E3CCFF' },
+      { punkt: '#8CC8FF', grad: [['#ffffff', .95], ['#CDEBFF', .68], ['#8CC8FF', .5]], rand: '#EAF6FF', spur: '#CDEBFF' }
+    ];
+    var SC = 1.95, ROT = 84, DAUER = 11, T_TREFF = 2.1, T_SCHWIRR = 3.1, T_WEG = 5.8, T_FLUG = 4.4;
+    function mini(x, y, gr, farbe, op, rot) {
+      return '<path d="' + HERZ + '" transform="translate(' + (+x).toFixed(1) + ' ' + (+y).toFixed(1) + ') rotate(' + Math.round(rot || 0) + ') scale(' + (gr / 20).toFixed(3) + ') translate(-12 -12.8)" fill="' + farbe + '" opacity="' + op + '"/>';
+    }
+    var randPunkte = null;
+    function kante() {
+      if (randPunkte) return randPunkte;
+      var sv = document.createElementNS(NS, 'svg'), p = document.createElementNS(NS, 'path');
+      p.setAttribute('d', HERZ); sv.appendChild(p); sv.style.cssText = 'position:absolute;width:0;height:0';
+      document.body.appendChild(sv);
+      var L = p.getTotalLength(), alle = [], out = [];
+      for (var i = 0; i < 300; i++) { var q = p.getPointAtLength(L * i / 300); if (Math.hypot(q.x - 12, q.y - 21) > 6) alle.push(q); }
+      for (i = 0; i < 11; i++) { var r = alle[Math.round(i * (alle.length - 1) / 10)]; out.push([12 + (r.x - 12) * .9, 12 + (r.y - 12) * .9]); }
+      sv.remove();
+      return (randPunkte = out);
+    }
+    function fluegel(F) {
+      var h = '<path d="' + HERZ + '" fill="url(#hf-g)" stroke="' + F.rand + '" stroke-width="' + (.7 / SC).toFixed(3) + '" stroke-linejoin="round"/>' +
+        '<path d="' + HERZ + '" transform="translate(12 13.6) scale(.62) translate(-12 -13.6)" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="' + (.5 / SC / .62).toFixed(3) + '"/>';
+      kante().forEach(function (p, i) { h += mini(p[0], p[1], (i % 2 ? .85 : 1) * 3 / SC, '#ffffff', .9); });
+      h += mini(7.6, 10, 3.4 / SC, F.punkt, .85, -90) + mini(16.4, 10, 3.4 / SC, F.punkt, .85, -90);
+      return '<g class="hf-fl"><g transform="rotate(' + ROT + ') scale(' + SC + ') translate(-12 -20.3)">' + h + '</g></g>';
+    }
+    function klemme(x) { return x < 0 ? 0 : x > 1 ? 1 : x; }
+    function weich(x) { x = klemme(x); return x * x * (3 - 2 * x); }
+    function zurueck(x) { x = klemme(x); var c = 2.38; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); }
+    function cr(p, u) {
+      var n = p.length - 1, s = Math.min(Math.max(u, 0) * n, n - 1e-6), i = Math.floor(s), t = s - i;
+      var a = p[Math.max(i - 1, 0)], b = p[i], c = p[i + 1], d = p[Math.min(i + 2, n)];
+      function f(a, b, c, d) { return .5 * (2 * b + (-a + c) * t + (2 * a - 5 * b + 4 * c - d) * t * t + (-a + 3 * b - 3 * c + d) * t * t * t); }
+      return { x: f(a.x, b.x, c.x, d.x), y: f(a.y, b.y, c.y, d.y) };
+    }
+    function zz(a, b) { return a + Math.random() * (b - a); }
+
+    var laeuft = false, letztes = -1e9, timer = null, sichtbar = false, richtungHoch = Math.random() < .5;
+
+    function treffpunkt() {
+      // ein Herz im Lichtkegel, das gerade gut im Bild ist; sonst die Mitte des Kegels
+      var W = innerWidth, H = innerHeight, kand = [];
+      sec.querySelectorAll('.seitenlicht i').forEach(function (i) {
+        var r = i.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
+        if (r.width && x > 70 && x < W - 70 && y > H * .18 && y < H * .72) kand.push({ x: x, y: y, el: i });
+      });
+      if (kand.length) return kand[Math.floor(Math.random() * kand.length)];
+      var s = sec.getBoundingClientRect();
+      return { x: W * .6, y: Math.min(Math.max(s.top + 160, H * .3), H * .6) };
+    }
+
+    function starte() {
+      if (laeuft || !sichtbar) return;
+      if (document.hidden) { plane(4); return; }
+      laeuft = true;
+      var W = innerWidth, H = innerHeight, S = Math.min(1, Math.max(.6, W / 1400));
+      var tp = treffpunkt(), M = { x: tp.x + scrollX, y: tp.y + scrollY };
+      if (tp.el) tp.el.style.visibility = 'hidden';
+      var F = FARBEN[Math.floor(Math.random() * FARBEN.length)];
+      richtungHoch = !richtungHoch;
+      // Die zwei Herzen kommen von zufälligen Seiten auf geschwungenen Wegen, eins etwas früher
+      function anflugPlan() {
+        var w = zz(-1.2, 1.3), d = zz(70, 120);
+        return { x: Math.cos(w) * d, y: Math.sin(w) * d, cx: zz(-50, 60), cy: zz(-60, 50), rot: zz(-150, 40), spaet: zz(0, .55), ph: zz(0, 6) };
+      }
+      var A = [anflugPlan(), anflugPlan()];
+      var sw = { ax: zz(26, 40), ay: zz(12, 22), f: zz(.45, .62) };
+      function schwirr(t) {
+        var tau = Math.max(t - T_SCHWIRR, 0), r = weich(tau / .7);
+        return { x: M.x + S * r * sw.ax * Math.sin(2 * Math.PI * sw.f * tau),
+                 y: M.y + S * r * (sw.ay * Math.sin(4 * Math.PI * sw.f * tau + .6) - 10 * weich(tau / 1.2)) };
+      }
+      var P0 = schwirr(T_WEG), E = richtungHoch ? { x: zz(.15, .85) * W + scrollX, y: scrollY - 140 } : { x: zz(.1, .9) * W + scrollX, y: scrollY + H + 140 };
+      var dx = E.x - P0.x, dy = E.y - P0.y, L = Math.hypot(dx, dy), px = -dy / L, py = dx / L, pts = [P0];
+      for (var i = 1; i <= 4; i++) {
+        var f = i / 5, off = zz(-1, 1) * (i === 1 ? .06 : .14) * W, x = P0.x + dx * f + px * off;
+        pts.push({ x: Math.min(Math.max(x, scrollX + 30), scrollX + W - 30), y: P0.y + dy * f + py * off });
+      }
+      pts.push(E);
+      var seed = zz(0, 10);
+      function flugU(t) { var p = klemme((t - T_WEG) / T_FLUG), u = p < .2 ? p * p / .4 : p - .1; return u / .9; }
+      function pos(t) {
+        if (t <= T_WEG) return schwirr(t);
+        var q = cr(pts, flugU(t)); q.y += 2 * S * Math.sin(2 * Math.PI * 3.5 * t) * klemme((t - T_WEG) * 2); return q;
+      }
+      function winkel(t) {
+        if (t <= T_WEG) { var a = schwirr(t), b = schwirr(t + .02); return Math.max(-28, Math.min(28, (b.x - a.x) * 4 / S)); }
+        var u = Math.max(flugU(t), .002), c = cr(pts, u), d = cr(pts, u + .015);
+        var w = Math.atan2(d.y - c.y, d.x - c.x) * 180 / Math.PI + 90; if (w > 180) w -= 360;
+        return w * weich((t - T_WEG) / .7);
+      }
+
+      var pop = '';
+      for (i = 0; i < 9; i++) { var wi = i / 9 * Math.PI * 2 - Math.PI / 2; pop += mini(Math.cos(wi) * 16, Math.sin(wi) * 16, i % 2 ? 3.4 : 4.4, F.spur, 1, wi * 57.3 + 90); }
+      var svg = document.createElementNS(NS, 'svg');
+      svg.setAttribute('class', 'herzfalter'); svg.setAttribute('aria-hidden', 'true');
+      svg.innerHTML = '<defs><radialGradient id="hf-g" gradientUnits="userSpaceOnUse" cx="12" cy="20.3" r="19">' +
+        F.grad.map(function (x, j) { return '<stop offset="' + [0, .55, 1][j] + '" stop-color="' + x[0] + '" stop-opacity="' + x[1] + '"/>'; }).join('') +
+        '</radialGradient><radialGradient id="hf-b"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".4" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>' +
+        '<filter id="hf-l" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>' +
+        '<g class="hf-spur"></g><circle class="hf-blitz" r="34" fill="url(#hf-b)" opacity="0"/>' +
+        '<g class="hf-pop" opacity="0" filter="url(#hf-l)">' + pop + '</g>' +
+        '<g class="hf-falter" opacity="0" filter="url(#hf-l)"><g class="hf-r">' + fluegel(F) + '</g><g transform="scale(-1 1)"><g class="hf-l">' + fluegel(F) + '</g></g>' +
+        '<g class="hf-k"><path d="M-.6 -9.2 C -2.5 -15 -5.5 -19.5 -8 -22 M.6 -9.2 C 2.5 -15 5.5 -19.5 8 -22" fill="none" stroke="#FFF4E8" stroke-width=".6" stroke-linecap="round"/>' +
+        mini(-8, -22.3, 2.6, '#FFF4E8', 1) + mini(8, -22.3, 2.6, '#FFF4E8', 1) +
+        '<ellipse cx="0" cy="7" rx="1.4" ry="8" fill="#FFF4E8"/><ellipse cx="0" cy="-3" rx="1.9" ry="4" fill="#FFF4E8"/><circle cx="0" cy="-8" r="1.7" fill="#FFF4E8"/></g></g>';
+      document.body.appendChild(svg);
+      var el = { f: svg.querySelector('.hf-falter'), s: [svg.querySelector('.hf-r'), svg.querySelector('.hf-l')], fl: svg.querySelectorAll('.hf-fl'),
+        k: svg.querySelector('.hf-k'), pop: svg.querySelector('.hf-pop'), b: svg.querySelector('.hf-blitz'), spur: svg.querySelector('.hf-spur') };
+      el.b.setAttribute('cx', M.x); el.b.setAttribute('cy', M.y);
+
+      var t0 = null;
+      function bild(now) {
+        if (t0 === null) t0 = now;
+        var t = (now - t0) / 1000;
+        if (t > DAUER) { svg.remove(); if (tp.el) tp.el.style.visibility = ''; laeuft = false; letztes = Date.now(); plane(zz(25, 40)); return; }
+        // 1) Herzen treiben zusammen und klopfen leise
+        el.s.forEach(function (g, j) {
+          var a = A[j], e = weich((t - a.spaet) / (T_TREFF - a.spaet)), r = 1 - e;
+          var bx = r * r * a.x + 2 * r * e * a.cx, by = r * r * a.y + 2 * r * e * a.cy;
+          var wob = Math.sin(t * 2.7 + a.ph) * 7 * r, klopf = t < T_TREFF ? 1 + .07 * Math.max(0, Math.sin(2 * Math.PI * 1.3 * t + a.ph)) : 1;
+          g.setAttribute('transform', 'translate(' + (bx + wob * .5).toFixed(1) + ' ' + (by + wob).toFixed(1) + ') rotate(' + ((-ROT + a.rot) * Math.pow(r, .8)).toFixed(1) + ') scale(' + (klopf * (.78 + .22 * e)).toFixed(3) + ')');
+        });
+        // 2) Funkeln beim Treffen
+        var b = klemme((t - T_TREFF + .05) / .5), pp = klemme((t - T_TREFF) / .8);
+        el.b.setAttribute('opacity', (t < T_TREFF - .05 ? 0 : Math.sin(Math.PI * b) * .9).toFixed(3));
+        el.b.setAttribute('r', (34 * S).toFixed(1));
+        el.pop.setAttribute('opacity', (t < T_TREFF ? 0 : 1 - weich(pp)).toFixed(3));
+        el.pop.setAttribute('transform', 'translate(' + M.x + ' ' + M.y + ') scale(' + (S * (.4 + 1.8 * Math.sqrt(pp))).toFixed(3) + ')');
+        // 3) Körper und Fühler wachsen
+        el.k.setAttribute('transform', 'scale(' + Math.max(0, zurueck((t - T_TREFF) / .55)).toFixed(3) + ')');
+        el.k.setAttribute('opacity', t < T_TREFF ? 0 : 1);
+        var q = pos(t), u = flugU(t), gross = S * (richtungHoch ? 1 - .25 * u : 1 + .3 * u);
+        var op = t > DAUER - .9 ? 1 - weich((t - DAUER + .9) / .5) : weich(t / .5);
+        el.f.setAttribute('opacity', op.toFixed(3));
+        el.f.setAttribute('transform', 'translate(' + q.x.toFixed(1) + ' ' + q.y.toFixed(1) + ') rotate(' + (t < T_SCHWIRR ? 0 : winkel(t)).toFixed(1) + ') scale(' + gross.toFixed(3) + ')');
+        // 4) Flügel: zweimal schüchtern, dann schwirren und fliegen
+        var sx = 1;
+        if (t > T_TREFF + .35 && t <= T_SCHWIRR) sx = 1 - .75 * (.5 - .5 * Math.cos(2 * Math.PI * 2 * (t - T_TREFF - .35)));
+        else if (t > T_SCHWIRR) {
+          var gleit = t > T_WEG ? weich((Math.sin(t * 1.4 + seed) - .55) / .3) : 0;
+          sx = Math.max(.08, 1 - .88 * (1 - .8 * gleit) * (.5 - .5 * Math.cos(2 * Math.PI * 7 * (t - T_SCHWIRR))));
+        }
+        for (var j = 0; j < el.fl.length; j++) el.fl[j].setAttribute('transform', 'scale(' + sx.toFixed(3) + ' 1)');
+        // Herzchen-Spur
+        var h = '';
+        if (t > T_SCHWIRR + .3) for (var k = 1; k <= 12; k++) {
+          var tk = t - k * .06; if (tk < T_SCHWIRR + .3) break;
+          var pk = pos(tk), jx = Math.sin(k * 12.9898 + seed) * 4.5 * S, jy = Math.cos(k * 78.233 + seed) * 4.5 * S;
+          h += mini(pk.x + jx, pk.y + 8 * S + jy, (4.6 - k * .2) * S, F.spur, ((1 - k / 13) * .85 * op).toFixed(3), jx * 8);
+        }
+        el.spur.innerHTML = h;
+        requestAnimationFrame(bild);
+      }
+      requestAnimationFrame(bild);
+    }
+    function plane(sek) { clearTimeout(timer); timer = setTimeout(starte, sek * 1000); }
+    new IntersectionObserver(function (es) {
+      es.forEach(function (x) {
+        var war = sichtbar;
+        sichtbar = x.isIntersecting && x.intersectionRect.height >= Math.min(x.boundingClientRect.height * .3, innerHeight * .5);
+        if (sichtbar && !war && !laeuft && Date.now() - letztes > 15000) plane(1.2);
+      });
+    }, { threshold: [0, .1, .2, .3, .4, .5, .6] }).observe(sec);
+  }
+  try { herzfalter(); } catch (e) {}
+
   // Medien: das Tele-1-Bild sieht aus wie ein Fernsehbild (Bildzeilen, Rauschen, Senderzeichen, Namensbalken unten).
   // Sender, Titel und Datum kommen aus den bearbeitbaren Texten (tv_zeile, tv_titel). Stil: buehne.css «Ueberarbeitung 20».
   function sendebild() {
