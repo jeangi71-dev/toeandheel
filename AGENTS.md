@@ -130,3 +130,7 @@
 ## Kegel im Foto so breit wie der Strahl (Version 52, 06.12.2026)
 - `.hero-visual .arch::after` hat 58 statt 46 Grad (from 151deg, die Mitte bleibt senkrecht), kräftigere Ränder, `opacity:.72` und `mix-blend-mode:screen` wie die Kegel draussen. buehne.css «Ueberarbeitung 16».
 - Why: Bei gleichem Winkel wirkte der Kegel im Foto schmaler, weil die weichen Ränder auf dem dunklen Vorhang verschwanden.
+
+## Galerie: Seitenlicht mit Herzen (Version 53, 06.12.2026)
+- In «Momente auf der Bühne» hängt rechts ein Scheinwerfer (`strahler.svg`) und strahlt schräg nach links unten (48°). Das Licht ist schwach (opacity .3). Darin schweben 26 kleine Herzen in Rosé, Creme, Weiss und Pink nach unten und wiegen sich, am Handy sind es 12. Der Strahler neigt sich in 22 s langsam um ±9° auf und ab, die Herzen machen die Bewegung mit. Am Handy ist er steiler (22°) und kleiner, damit das Licht nicht quer durch den Text läuft. Aufbau: script.js `seitenlicht()`, Stil: buehne.css «Ueberarbeitung 17». Die Galerie-Inhalte (`.galerie > .wrap`) liegen darüber.
+- Gewählt von Jeangi: zuerst «schräg von rechts», dann Variante 3 «viele kleine Herzen», dazu der Wunsch, dass sich der Strahler langsam auf und ab bewegt.

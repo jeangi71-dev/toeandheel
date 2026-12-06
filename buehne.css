@@ -1172,3 +1172,23 @@ body{background:#300003}
     color-mix(in srgb,var(--fc,#FF7AB6) 38%,transparent) 51deg,
     transparent 58deg,transparent 360deg);
   opacity:.72;mix-blend-mode:screen}
+
+/* ===== Ueberarbeitung 17 (06.12.2026): Galerie – ein Scheinwerfer schraeg von rechts, schwaches Licht, viele kleine Herzen (Wunsch: Variante 3).
+   Der Strahler neigt sich ganz langsam auf und ab (sl-neigen), die Herzen im Licht machen die Bewegung mit, schweben im Strahl nach unten
+   und wiegen sich. Aufbau aus script.js (seitenlicht). ===== */
+.galerie > .wrap{position:relative;z-index:2}
+.seitenlicht{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:1}
+.seitenlicht .arm{position:absolute;left:97%;top:calc(var(--ueb) + 30px);width:0;height:0;transform:rotate(48deg);
+  animation:sl-neigen 22s ease-in-out infinite alternate}
+.seitenlicht .lampe{position:absolute;left:-27px;top:-27.5px;width:54px;height:59px;background:url(strahler.svg?v=47) center/contain no-repeat;filter:drop-shadow(0 6px 8px rgba(0,0,0,.5))}
+.seitenlicht .linse{position:absolute;left:-15px;top:13px;width:30px;height:9px;border-radius:50%;background:radial-gradient(ellipse,#fff,#FFE7C2 60%,transparent);box-shadow:0 0 18px 6px rgba(255,231,194,.7)}
+.seitenlicht .kegel{position:absolute;left:-600px;top:17px;width:1200px;height:1100px;mix-blend-mode:screen;opacity:.3;
+  background:conic-gradient(from 160deg at 50% 0,transparent 0,rgba(255,214,196,.25) 6deg,rgba(255,232,214,.75) 13deg,rgba(255,246,232,.9) 20deg,rgba(255,232,214,.75) 27deg,rgba(255,214,196,.25) 34deg,transparent 40deg);
+  -webkit-mask-image:linear-gradient(180deg,#000 0,rgba(0,0,0,.8) 40%,rgba(0,0,0,.3) 75%,transparent 100%);mask-image:linear-gradient(180deg,#000 0,rgba(0,0,0,.8) 40%,rgba(0,0,0,.3) 75%,transparent 100%)}
+.seitenlicht i{position:absolute;animation:sl-schweben var(--d) ease-in-out var(--v) infinite}
+.seitenlicht svg{display:block;filter:drop-shadow(0 0 4px rgba(255,240,220,1)) drop-shadow(0 0 12px rgba(255,190,210,.8));animation:sl-drehen calc(var(--d) * .6) ease-in-out infinite alternate}
+@keyframes sl-schweben{0%{opacity:0;transform:translateY(-30px)}20%{opacity:1}80%{opacity:.9}100%{opacity:0;transform:translateY(50px)}}
+@keyframes sl-drehen{from{transform:rotate(-20deg)}to{transform:rotate(20deg)}}
+@keyframes sl-neigen{from{rotate:-9deg}to{rotate:9deg}}
+@media (max-width:699px){ .seitenlicht .arm{top:calc(var(--ueb) - 6px);left:93%;transform:rotate(22deg) scale(.8)} }
+@media (prefers-reduced-motion:reduce){ .seitenlicht .arm,.seitenlicht i,.seitenlicht svg{animation:none!important} .seitenlicht i{opacity:.8} }
