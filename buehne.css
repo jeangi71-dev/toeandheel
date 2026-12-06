@@ -1266,3 +1266,17 @@ body{background:#300003}
 
 /* ===== Ueberarbeitung 26 (06.12.2026): Strahl schwenkt etwas schneller (15 statt 22 Sekunden pro Richtung). ===== */
 .seitenlicht .arm{animation-duration:15s}
+
+/* ===== Ueberarbeitung 27 (06.12.2026): Fusszeile = Bühne. Oben der Scheinwerfer, unten die Bühnenkante
+   aus dunklem Holz mit kleinen Rampenlichtern, die sanft nach oben leuchten und leicht atmen. ===== */
+footer{position:relative;isolation:isolate;background:linear-gradient(180deg,#2a0d06 0,#300003 30px,#300003)}
+footer>.wrap{position:relative;z-index:2}
+footer::before{content:'';position:absolute;left:0;right:0;top:0;height:16px;z-index:1;
+ background:linear-gradient(180deg,#8a5a3a 0,#5a3420 2px,#3a1c10 6px,#220a04 16px);box-shadow:0 6px 14px rgba(0,0,0,.45)}
+footer::after{content:'';position:absolute;left:0;right:0;top:-70px;height:84px;z-index:1;pointer-events:none;
+ background:radial-gradient(28px 70px at 50% 100%,rgba(255,206,140,.55),rgba(255,190,130,.18) 45%,transparent 75%) 0 0/160px 100% repeat-x,
+  radial-gradient(5px 4px at 50% 78px,#fff3d6 0,#ffcf8a 60%,transparent 100%) 0 0/160px 100% repeat-x;
+ animation:rampe-atmen 5s ease-in-out infinite}
+@keyframes rampe-atmen{0%,100%{opacity:.8}50%{opacity:1}}
+@media (max-width:700px){ footer::after{background-size:110px 100%,110px 100%} }
+@media (prefers-reduced-motion:reduce){ footer::after{animation:none} }

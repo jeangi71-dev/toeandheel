@@ -171,3 +171,5 @@
 - v66: Herzen farbiger – Farben Rosa #FFB3C8, sanftes Gold #FFD98F, Weiss, kräftiges Rosa #FF8FB0, Champagner #FFE3A6, Pfirsich #FFC2A6 (FARBEN in seitenlicht, k % 6); weisser Schein schwächer («Ueberarbeitung 25»), damit die Farben durchkommen. Gold nur sanft, nicht fest golden (Wunsch).
 - v67: Strahl schwenkt etwas schneller, 15 statt 22 Sekunden pro Richtung («Ueberarbeitung 26»). Wunsch: «ein bisschen, nicht zu schnell».
 - v68: Herzen werden mit Abstand zur Lampe grösser (Faktor 0,7 bei der Lampe bis 1,3 am Ende, wie in echt), dafür nach unten nur noch leicht schwächer (−30 %).
+
+- Fusszeile als Bühne (v69, 06.12.2026): Oben strahlt der Scheinwerfer, unten liegt die Bühnenkante aus dunklem Holz mit kleinen Rampenlichtern, die sanft nach oben leuchten und atmen (buehne.css Block 27, footer::before/::after). Bewusst schlicht, nicht kitschig. Nicht gewählt: Holzboden mit Lichtfleck, nur Lichtfleck; Licht hinter dem Logo (Schein, Strahlenkranz, Spot, Glanz).
