@@ -14,7 +14,7 @@
 <link rel="apple-touch-icon" href="bilder/logo-192.png">
 <link rel="preload" href="schrift/bebas-neue.woff2" as="font" type="font/woff2" crossorigin>
 <script>document.documentElement.classList.add('js');</script>
-<link rel="stylesheet" href="buehne.css?v=38">
+<link rel="stylesheet" href="buehne.css?v=39">
 <script>
 /* Testphase: zeigt das Gerät eine ältere Fassung als der Server, lädt die Seite einmal frisch nach */
 (function(){var hier=33;try{fetch('version.json?'+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){
@@ -35,12 +35,12 @@ if(d.version>hier&&!/[?&]neu=/.test(location.search)){location.replace(location.
     <label for="nav-check" class="burger" aria-label="Menü"><i></i><i></i><i></i></label>
     <nav class="main" aria-label="Hauptmenü">
       <ul>
-        <li><a href="#angebot">Angebot</a></li>
-        <li><a href="#showgruppe">Showgruppe</a></li>
-        <li><a href="#kursleitung">Kursleitung</a></li>
-        <li><a href="#galerie">Galerie</a></li>
-        <li><a href="#medien">Medien</a></li>
-        <li><a href="#kontakt">Kontakt</a></li>
+        <li><a href="#angebot" data-t="menue_angebot">Angebot</a></li>
+        <li><a href="#showgruppe" data-t="menue_show">Showgruppe</a></li>
+        <li><a href="#kursleitung" data-t="menue_leitung">Kursleitung</a></li>
+        <li><a href="#galerie" data-t="menue_galerie">Galerie</a></li>
+        <li><a href="#medien" data-t="menue_medien">Medien</a></li>
+        <li><a href="#kontakt" data-t="menue_kontakt">Kontakt</a></li>
       </ul>
     </nav>
   </div>
@@ -63,10 +63,10 @@ if(d.version>hier&&!/[?&]neu=/.test(location.search)){location.replace(location.
       <div class="hero-visual">
         <div class="sun" aria-hidden="true"></div>
         <div class="arch">
-          <img src="bilder/b19.jpg" alt="Stepptänzerin von Toe &amp; Heel auf der Bühne" fetchpriority="high" width="1066" height="1600">
+          <img data-bild="kopf_bild" src="bilder/b19.jpg" alt="Stepptänzerin von Toe &amp; Heel auf der Bühne" fetchpriority="high" width="1066" height="1600">
         </div>
         <svg class="hero-star star" aria-hidden="true"><use href="#star"/></svg>
-        <div class="badge" aria-hidden="true">Ab 9<br>Jahren</div>
+        <div class="badge" aria-hidden="true" data-t="kopf_plakette">Ab 9<br>Jahren</div>
       </div>
     </div>
   </section>
@@ -80,7 +80,7 @@ if(d.version>hier&&!/[?&]neu=/.test(location.search)){location.replace(location.
 
   <section class="angebot" id="angebot" aria-labelledby="angebot-title">
     <div class="wrap">
-      <span class="kicker reveal">Kurse</span>
+      <span class="kicker reveal" data-t="kurse_kicker">Kurse</span>
       <h2 class="sec-title reveal" id="angebot-title" data-t="kurse_titel">Wo du<br>mitmachen kannst</h2>
       <p class="lead reveal" data-t="kurse_text">Alle Kurse finden im Gymnastik-Saal (Loppersaal) in Hergiswil statt. Schnuppern ist nach Absprache jederzeit möglich.</p>
 
@@ -124,18 +124,18 @@ if(d.version>hier&&!/[?&]neu=/.test(location.search)){location.replace(location.
 
       <div class="info-row">
         <div class="info with-pic reveal">
-          <div class="thumb"><img src="bilder/b02.jpg" alt="Kinder beim Ferienpass Nidwalden auf der Bühne" loading="lazy" width="858" height="858"></div>
+          <div class="thumb"><img data-bild="ferienpass_bild" src="bilder/b02.jpg" alt="Kinder beim Ferienpass Nidwalden auf der Bühne" loading="lazy" width="858" height="858"></div>
           <div>
             <h3 data-t="ferienpass_titel">Ferienpass Nidwalden</h3>
             <p data-t="ferienpass_text">Kinderstepptanz ist auch wieder im August-Programm 2027 geplant.</p>
-            <p><a href="https://www.instagram.com/p/DNa0UZsqsZz/" target="_blank" rel="noopener noreferrer">Ferienpass 2025 auf Instagram</a> · <a href="https://www.nidwaldnerzeitung.ch/zentralschweiz/nidwalden/video-der-ferienpass-nidwalden-besucht-das-dog-turnier-ld.2328941" target="_blank" rel="noopener noreferrer">Nidwaldner Zeitung 2022</a></p>
+            <p><a href="https://www.instagram.com/p/DNa0UZsqsZz/" target="_blank" rel="noopener noreferrer" data-t="ferienpass_link1" data-link="ferienpass_link1_adresse">Ferienpass 2025 auf Instagram</a> · <a href="https://www.nidwaldnerzeitung.ch/zentralschweiz/nidwalden/video-der-ferienpass-nidwalden-besucht-das-dog-turnier-ld.2328941" target="_blank" rel="noopener noreferrer" data-t="ferienpass_link2" data-link="ferienpass_link2_adresse">Nidwaldner Zeitung 2022</a></p>
           </div>
         </div>
         <div class="info red reveal">
           <div>
-            <h3>Trainingsort</h3>
+            <h3 data-t="ort_titel">Trainingsort</h3>
             <p data-t="ort_text">Gymnastik-Saal (Loppersaal) Hergiswil</p>
-            <p><a href="https://goo.gl/maps/7X8U7tuj1H1A2qbY9" target="_blank" rel="noopener noreferrer">Lageplan öffnen</a></p>
+            <p><a href="https://goo.gl/maps/7X8U7tuj1H1A2qbY9" target="_blank" rel="noopener noreferrer" data-t="ort_link" data-link="ort_adresse">Lageplan öffnen</a></p>
           </div>
         </div>
       </div>
@@ -147,11 +147,11 @@ if(d.version>hier&&!/[?&]neu=/.test(location.search)){location.replace(location.
     <div class="wrap split">
       <div class="reveal">
         <div class="arch">
-          <img src="bilder/b04.jpg" alt="Stepptänzerin der Showgruppe mit rotem Glitzerhut und Fliege" loading="lazy" width="1116" height="1600">
+          <img data-bild="show_bild" src="bilder/b04.jpg" alt="Stepptänzerin der Showgruppe mit rotem Glitzerhut und Fliege" loading="lazy" width="1116" height="1600">
         </div>
       </div>
       <div class="reveal">
-        <span class="kicker">Showgruppe</span>
+        <span class="kicker" data-t="show_kicker">Showgruppe</span>
         <h2 class="sec-title" id="showgruppe-title" data-t="show_titel">Eure Show,<br>euer Anlass</h2>
         <p class="lead" data-t="show_text">Unsere Showgruppe besteht aus 5–6 Hobby-Stepptänzerinnen. Wir stellen eine speziell auf Ihre Bedürfnisse zugeschnittene Show zusammen.</p>
         <ul class="occasions" aria-label="Anlässe" data-tl="show_anlaesse">
@@ -175,14 +175,14 @@ if(d.version>hier&&!/[?&]neu=/.test(location.search)){location.replace(location.
     <div class="wrap teacher">
       <div class="reveal">
         <div class="arch">
-          <img src="bilder/b10.jpg" alt="Nicole Ruckstuhl beim Stepptanzen" loading="lazy" width="900" height="1600">
+          <img data-bild="leitung_bild" src="bilder/b10.jpg" alt="Nicole Ruckstuhl beim Stepptanzen" loading="lazy" width="900" height="1600">
         </div>
       </div>
       <div class="txt reveal">
-        <span class="kicker">Kursleitung</span>
-        <h2 class="name" id="kurs-title">Nicole Ruckstuhl</h2>
+        <span class="kicker" data-t="leitung_kicker">Kursleitung</span>
+        <h2 class="name" id="kurs-title" data-t="leitung_name">Nicole Ruckstuhl</h2>
         <p class="lead" data-t="leitung_text">Stepptanz begleitet Nicole seit ihrem 10. Lebensjahr. Seit 2008 unterrichtet sie im Verein Toe &amp; Heel.</p>
-        <ul class="career">
+        <ul class="career" data-tab="leitung_erfolge">
           <li><svg class="star" aria-hidden="true"><use href="#star"/></svg><div><strong>Weltmeisterschaft</strong><small>2. Rang Formation, 2002 und 2003</small></div></li>
           <li><svg class="star" aria-hidden="true"><use href="#star"/></svg><div><strong>Schweizer Meisterschaft</strong><small>1. Rang Formation, 2000 und 2004</small></div></li>
           <li><svg class="star" aria-hidden="true"><use href="#star"/></svg><div><strong>Internationaler Deutschlandpokal</strong><small>1. Rang Small Group, 2008</small></div></li>
@@ -190,10 +190,10 @@ if(d.version>hier&&!/[?&]neu=/.test(location.search)){location.replace(location.
         </ul>
 
         <details class="cv">
-          <summary>Ganzer Werdegang und alle Erfolge</summary>
+          <summary data-t="cv_knopf">Ganzer Werdegang und alle Erfolge</summary>
           <div class="cv-body">
-            <h3>Mein tänzerischer Werdegang</h3>
-            <dl>
+            <h3 data-t="cv_titel1">Mein tänzerischer Werdegang</h3>
+            <dl data-tab="cv_liste1">
               <dt>1990–1996</dt><dd>Stepp- und Ballettunterricht bei Robert Philippe Christen, Hergiswil</dd>
               <dt>1996–1997</dt><dd>Unterricht bei Fabrice Martin (Planet Dance), Lausanne</dd>
               <dt>1996–2001</dt><dd>Teilnahme an diversen «Irish-» sowie «American Tapdance»-Workshops</dd>
@@ -204,32 +204,32 @@ if(d.version>hier&&!/[?&]neu=/.test(location.search)){location.replace(location.
               <dt>2008–heute</dt><dd>Stepptanzlehrerin im Verein Toe &amp; Heel, Hergiswil</dd>
               <dt>2023–heute</dt><dd>Shuffle Dance Unterricht bei Dance Place, Sursee</dd>
             </dl>
-            <h3>Schweizer Meisterschaft</h3>
-            <dl>
+            <h3 data-t="cv_titel2">Schweizer Meisterschaft</h3>
+            <dl data-tab="cv_liste2">
               <dt>2000</dt><dd>1. Rang – Plauscher / Fun Formation Quickstep, Hergiswil</dd>
               <dt>2002</dt><dd>5. Rang – Elite Solo Damen</dd>
               <dt>2004</dt><dd>1. Rang – Formation absolutTAP, Bern</dd>
               <dt>2004</dt><dd>5. Rang – Small Group absolutTAP, Bern</dd>
               <dt>2006</dt><dd>2. Rang – Formation absolutTAP, Bern</dd>
             </dl>
-            <h3>Internationaler Deutschlandpokal</h3>
-            <dl>
+            <h3 data-t="cv_titel3">Internationaler Deutschlandpokal</h3>
+            <dl data-tab="cv_liste3">
               <dt>2008</dt><dd>1. Rang – Small Group Flying Taps, Root</dd>
             </dl>
-            <h3>Weltmeisterschaft</h3>
-            <dl>
+            <h3 data-t="cv_titel4">Weltmeisterschaft</h3>
+            <dl data-tab="cv_liste4">
               <dt>2002</dt><dd>2. Rang – Formation Planet Dance Martin, Lausanne</dd>
               <dt>2003</dt><dd>2. Rang – Formation absolutTAP, Bern</dd>
               <dt>2006</dt><dd>4. Rang – Formation absolutTAP, Bern</dd>
             </dl>
-            <h3>Fernseh-Auftritte mit Flying Taps, Root</h3>
-            <p>Viva Volksmusik · Hopp dä Bäsä · Tele Tell</p>
+            <h3 data-t="cv_titel5">Fernseh-Auftritte mit Flying Taps, Root</h3>
+            <p data-t="cv_text5">Viva Volksmusik · Hopp dä Bäsä · Tele Tell</p>
           </div>
         </details>
 
         <blockquote class="quote">
           <p data-t="leitung_zitat">«Die Faszination von Tanz, Rhythmus, Musik, Showelementen und die Gemeinschaft mit Gleichgesinnten – der Stepptanz begleitet mich seit meinem 10. Lebensjahr.»</p>
-          <cite>– Nicole Ruckstuhl</cite>
+          <cite data-t="leitung_zitat_name">– Nicole Ruckstuhl</cite>
         </blockquote>
       </div>
     </div>
@@ -239,7 +239,7 @@ if(d.version>hier&&!/[?&]neu=/.test(location.search)){location.replace(location.
     <div class="stage-fx" aria-hidden="true"><b class="beam"></b><b class="beam"></b><b class="beam"></b><b class="beam"></b><b class="beam"></b><span class="pool"></span><div class="traverse"><i></i><i></i><i></i><i></i><i></i></div></div>
     <div class="wrap">
       <div class="gallery-intro reveal">
-        <span class="kicker">Galerie</span>
+        <span class="kicker" data-t="galerie_kicker">Galerie</span>
         <h2 class="sec-title" id="galerie-title" data-t="galerie_titel">Momente<br>auf der Bühne</h2>
         <h3>Stepptanz-Show 2025</h3>
         <p>Am 4. April 2025 fand unsere Stepptanzshow im Loppersaal Hergiswil statt. Die Show war ein voller Erfolg! Das Publikum war begeistert von unserem abwechslungsreichen und unterhaltsamen Tanzprogramm und die Tänzerinnen präsentierten sich mit viel Leidenschaft und Energie.</p>
@@ -279,16 +279,16 @@ if(d.version>hier&&!/[?&]neu=/.test(location.search)){location.replace(location.
 
   <section class="medien" id="medien" aria-labelledby="medien-title">
     <div class="wrap">
-      <span class="kicker reveal">Medien</span>
+      <span class="kicker reveal" data-t="medien_kicker">Medien</span>
       <h2 class="sec-title reveal" id="medien-title" data-t="medien_titel">In den<br>Medien</h2>
 
       <article class="feature reveal">
-        <div class="pic"><img src="bilder/b06.jpg" alt="Training mit dem Team von Tele 1 im Gymnastik-Saal" loading="lazy" width="1200" height="1600"></div>
+        <div class="pic"><img data-bild="tv_bild" src="bilder/b06.jpg" alt="Training mit dem Team von Tele 1 im Gymnastik-Saal" loading="lazy" width="1200" height="1600"></div>
         <div class="body">
           <p class="date" data-t="tv_zeile">Tele 1 · 16. Februar 2025</p>
           <h3 data-t="tv_titel">Unterwegs in Hergiswil</h3>
           <p data-t="tv_text">Damian Betschart und sein Team haben uns im Rahmen der Sendung «Unterwegs in Hergiswil» bei einem Training besucht. Machen Sie sich selber ein Bild, wie gut sich Damian beim Stepptanzen geschlagen hat.</p>
-          <a class="btn btn-primary" href="https://www.tele1.ch/unterwegs/unterwegs-in-hergiswil-159736079" target="_blank" rel="noopener noreferrer">Sendung ansehen</a>
+          <a class="btn btn-primary" href="https://www.tele1.ch/unterwegs/unterwegs-in-hergiswil-159736079" target="_blank" rel="noopener noreferrer" data-t="tv_knopf" data-link="tv_adresse">Sendung ansehen</a>
         </div>
       </article>
 
@@ -319,56 +319,56 @@ if(d.version>hier&&!/[?&]neu=/.test(location.search)){location.replace(location.
     <div class="stage-fx" aria-hidden="true"><b class="beam"></b><b class="beam"></b><b class="beam"></b><b class="beam"></b><b class="beam"></b><span class="pool"></span><div class="traverse"><i></i><i></i><i></i><i></i><i></i></div></div>
     <div class="wrap contact">
       <div class="reveal">
-        <span class="kicker">Kontakt</span>
+        <span class="kicker" data-t="kontakt_kicker">Kontakt</span>
         <h2 class="sec-title" id="kontakt-title" data-t="kontakt_titel">Komm vorbei<br>und schnuppere</h2>
         <p class="lead" data-t="kontakt_text">Ob Kurs, Schnuppern oder eine Show für Ihren Anlass: Wir freuen uns auf Ihre Kontaktaufnahme.</p>
         <ul class="contact-list">
           <li>
-            <a href="tel:+41787408779">
+            <a href="tel:+41787408779" data-link="kontakt_telefon" data-link-art="tel">
               <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></span>
-              <span><span class="lbl">Telefon</span>+41&nbsp;78&nbsp;740&nbsp;87&nbsp;79</span>
+              <span><span class="lbl" data-t="kontakt_telefon_titel">Telefon</span><span data-t="kontakt_telefon">+41 78 740 87 79</span></span>
             </a>
           </li>
           <li>
-            <a href="mailto:toeandheel@gmx.ch">
+            <a href="mailto:toeandheel@gmx.ch" data-link="kontakt_mail" data-link-art="mail">
               <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm1 2.2V17h16V7.2l-8 5.3z"/></svg></span>
-              <span><span class="lbl">E-Mail</span>toeandheel@gmx.ch</span>
+              <span><span class="lbl" data-t="kontakt_mail_titel">E-Mail</span><span data-t="kontakt_mail">toeandheel@gmx.ch</span></span>
             </a>
           </li>
           <li>
-            <a href="https://goo.gl/maps/7X8U7tuj1H1A2qbY9" target="_blank" rel="noopener noreferrer">
+            <a href="https://goo.gl/maps/7X8U7tuj1H1A2qbY9" target="_blank" rel="noopener noreferrer" data-link="ort_adresse">
               <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.500A2.500 2.500 0 1 1 12 6a2.500 2.500 0 0 1 0 5.500z"/></svg></span>
-              <span><span class="lbl">Trainingsort</span>Gymnastik-Saal (Loppersaal), Hergiswil</span>
+              <span><span class="lbl" data-t="kontakt_ort_titel">Trainingsort</span><span data-t="kontakt_ort">Gymnastik-Saal (Loppersaal), Hergiswil</span></span>
             </a>
           </li>
           <li>
-            <a href="https://www.facebook.com/profile.php?id=100092729950741" target="_blank" rel="noopener noreferrer">
+            <a href="https://www.facebook.com/profile.php?id=100092729950741" target="_blank" rel="noopener noreferrer" data-link="kontakt_facebook_adresse">
               <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13.500 22v-8h2.700l.4-3.200h-3.100V8.800c0-.9.300-1.600 1.600-1.600h1.700V4.300c-.3 0-1.300-.1-2.500-.1-2.500 0-4.100 1.500-4.100 4.200v2.400H7.500V14h2.700v8z"/></svg></span>
-              <span><span class="lbl">Facebook</span>Toe &amp; Heel auf Facebook</span>
+              <span><span class="lbl" data-t="kontakt_facebook_titel">Facebook</span><span data-t="kontakt_facebook">Toe &amp; Heel auf Facebook</span></span>
             </a>
           </li>
         </ul>
       </div>
 
       <form class="kform reveal" id="kontakt-form">
-        <label>Name
+        <label><span data-t="formular_name">Name</span>
           <input type="text" name="Name" autocomplete="name" required>
         </label>
-        <label>Telefon oder E-Mail
+        <label><span data-t="formular_erreichbar">Telefon oder E-Mail</span>
           <input type="text" name="Erreichbar unter" autocomplete="email" spellcheck="false" autocapitalize="off" required>
         </label>
-        <label>Anliegen
+        <label><span data-t="formular_anliegen">Anliegen</span>
           <select name="Anliegen" id="anliegen">
             <option value="Schnuppern">Schnuppern</option>
             <option value="Kurs">Kurs</option>
             <option value="Show buchen">Show buchen</option>
           </select>
         </label>
-        <label>Nachricht
+        <label><span data-t="formular_nachricht">Nachricht</span>
           <textarea name="Nachricht" rows="5"></textarea>
         </label>
-        <button class="btn btn-primary" type="submit">Nachricht senden</button>
-        <p class="hint">Beim Senden öffnet sich Ihr E-Mail-Programm mit der fertigen Nachricht.</p>
+        <button class="btn btn-primary" type="submit" data-t="formular_knopf">Nachricht senden</button>
+        <p class="hint" data-t="formular_hinweis">Beim Senden öffnet sich Ihr E-Mail-Programm mit der fertigen Nachricht.</p>
       </form>
     </div>
   </section>
@@ -381,14 +381,14 @@ if(d.version>hier&&!/[?&]neu=/.test(location.search)){location.replace(location.
       <img src="bilder/logo.png" alt="Logo Toe &amp; Heel Hergiswil" loading="lazy" width="132" height="132">
       <div>
         <a class="logo" translate="no" href="#top">Toe <span>&amp;</span> Heel</a>
-        <p style="margin:6px 0 0"><small>Stepptanz in Hergiswil</small><small class="stand">Fassung 33</small></p>
+        <p style="margin:6px 0 0"><small data-t="fuss_zeile">Stepptanz in Hergiswil</small><small class="stand">Fassung 33</small></p>
       </div>
     </div>
     <ul>
-      <li><a href="#angebot">Angebot</a></li>
-      <li><a href="#showgruppe">Showgruppe</a></li>
-      <li><a href="#galerie">Galerie</a></li>
-      <li><a href="#kontakt">Kontakt</a></li>
+      <li><a href="#angebot" data-t="menue_angebot">Angebot</a></li>
+      <li><a href="#showgruppe" data-t="menue_show">Showgruppe</a></li>
+      <li><a href="#galerie" data-t="menue_galerie">Galerie</a></li>
+      <li><a href="#kontakt" data-t="menue_kontakt">Kontakt</a></li>
       <li><a href="impressum.html">Impressum</a></li>
       <li><a href="datenschutz.html">Datenschutz</a></li>
     </ul>
@@ -405,6 +405,6 @@ if(d.version>hier&&!/[?&]neu=/.test(location.search)){location.replace(location.
   </div>
 </dialog>
 
-<script src="script.js?v=38" defer></script>
+<script src="script.js?v=39" defer></script>
 </body>
 </html>

@@ -344,6 +344,37 @@
 
   // Freie Texte: Stellen mit data-t="schlüssel" (ein Text) und data-tl="schlüssel" (Liste, eine Zeile pro Punkt).
   // Zeilenumbruch im Text = neue Zeile, *Wort* = hervorgehoben. Leere Angaben lassen den festen Text stehen.
+  // Tabellen: <ul class="career"> (Stern, fetter Titel, kleiner Zusatz) oder <dl> (Jahr, Text)
+  function tabelleLesen(ort) {
+    if (ort.tagName === 'DL') {
+      return Array.prototype.map.call(ort.querySelectorAll('dt'), function (dt) {
+        var dd = dt.nextElementSibling; return [dt.textContent.trim(), dd && dd.tagName === 'DD' ? dd.textContent.trim() : ''];
+      });
+    }
+    return Array.prototype.map.call(ort.querySelectorAll(':scope > li'), function (li) {
+      var s = li.querySelector('strong'), k = li.querySelector('small');
+      return [s ? s.textContent.trim() : li.textContent.trim(), k ? k.textContent.trim() : ''];
+    });
+  }
+  function tabelleZeichnen(ort, zeilen) {
+    var stern = ort.querySelector('svg.star');
+    ort.textContent = '';
+    zeilen.forEach(function (z, i) {
+      var a, b;
+      if (ort.tagName === 'DL') {
+        a = el('dt', '', z[0]); b = el('dd', '', z[1]);
+        ort.appendChild(a); ort.appendChild(b);
+      } else {
+        var li = document.createElement('li'), box = document.createElement('div');
+        if (stern) li.appendChild(stern.cloneNode(true));
+        a = el('strong', '', z[0]); b = el('small', '', z[1]);
+        box.appendChild(a); box.appendChild(b); li.appendChild(box); ort.appendChild(li);
+        if (ed) li.setAttribute('data-zeile', i);
+      }
+      if (ed) { a.setAttribute('data-zelle', i + '.0'); b.setAttribute('data-zelle', i + '.1'); }
+    });
+  }
+  window.toeTabelleLesen = tabelleLesen;
   function sicher(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
   function texte(t) {
     if (!t) return;
@@ -362,6 +393,32 @@
         var li = muster.cloneNode(true), ziel = li.querySelector('span') || li;
         ziel.textContent = z; ul.appendChild(li);
       });
+    });
+    // Links (data-link="schlüssel"): Adresse aus den Texten; Telefon/E-Mail ergeben sich aus der angezeigten Nummer bzw. Adresse
+    Array.prototype.forEach.call(document.querySelectorAll('[data-link]'), function (a) {
+      var w = t[a.getAttribute('data-link')], art = a.getAttribute('data-link-art');
+      if (!a.hasAttribute('data-ursprung')) a.setAttribute('data-ursprung', a.getAttribute('href') || '');
+      if (typeof w !== 'string' || !w.trim()) { a.href = a.getAttribute('data-ursprung'); return; }
+      w = w.trim();
+      if (art === 'tel') { var nr = w.replace(/[^\d+]/g, ''); if (nr) a.href = 'tel:' + nr; return; }
+      if (art === 'mail') { if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(w)) a.href = 'mailto:' + w; return; }
+      if (/^https?:\/\//i.test(w) || /^medien\/[\w.\-]+$/.test(w)) a.href = w;
+    });
+    // Bilder (data-bild="schlüssel"): Pfad unter bilder/, Beschreibung unter schlüssel_text
+    Array.prototype.forEach.call(document.querySelectorAll('img[data-bild]'), function (img) {
+      var k = img.getAttribute('data-bild'), w = t[k], b = t[k + '_text'];
+      if (!img.hasAttribute('data-ursprung')) { img.setAttribute('data-ursprung', img.getAttribute('src')); img.setAttribute('data-ursprung-text', img.alt); }
+      w = typeof w === 'string' && /^bilder\/[\w.\-]+$/.test(w.trim()) ? w.trim() : img.getAttribute('data-ursprung');
+      if (img.getAttribute('src') !== w) { img.removeAttribute('width'); img.removeAttribute('height'); img.src = w; }
+      img.alt = typeof b === 'string' && b.trim() ? b.trim() : img.getAttribute('data-ursprung-text');
+    });
+    // Tabellen (data-tab="schlüssel"): eine Zeile pro Eintrag, «links | rechts» (Werdegang: Jahr | Text; Erfolge: Titel | Zusatz)
+    Array.prototype.forEach.call(document.querySelectorAll('[data-tab]'), function (ort) {
+      var w = t[ort.getAttribute('data-tab')];
+      if (typeof w !== 'string' || !w.trim()) { if (ed) tabelleZeichnen(ort, tabelleLesen(ort)); return; }
+      tabelleZeichnen(ort, w.split(/\r?\n/).map(function (z) { return z.trim(); }).filter(Boolean).map(function (z) {
+        var i = z.indexOf('|'); return i < 0 ? [z, ''] : [z.slice(0, i).trim(), z.slice(i + 1).trim()];
+      }));
     });
     // Laufband: ein Stichwort pro Zeile, dazwischen Sterne (beide Hälften gleich, damit es nahtlos läuft)
     Array.prototype.forEach.call(document.querySelectorAll('[data-laufband]'), function (band) {
@@ -382,8 +439,74 @@
     });
   }
 
+  // Hintergrundfarbe (texte.hintergrund_farbe, z. B. "#1E3A8A"): Die roten Hintergründe aus buehne.css («Ueberarbeitung 5»)
+  // werden auf den gewählten Farbton umgefärbt. Helle Übergänge bleiben hell, dunkle bleiben dunkel (weisse Schrift bleibt lesbar).
+  // Leer = Farben aus buehne.css. Bei Änderungen an «Ueberarbeitung 5» diese Vorlage mitziehen.
+  var FARB_BASIS = '#B0000C';
+  var FARB_VORLAGE = ':root{--stage:#4E0005;--stage-deep:#300003;--stage-lift:#770008}body{background:#300003}.site-head,nav.main,footer{background:#300003}' +
+    '.hero{background:linear-gradient(180deg,#4E0005 0%,#770008 60%,#820009 100%)}.marquee{background:#820009}' +
+    '.angebot{background:linear-gradient(180deg,#820009 0,#92000A 260px,#B0000C 100%)}' +
+    '.angebot::before{background:radial-gradient(ellipse 46% 56% at -6% 46%,rgba(255,24,39,.50),rgba(255,24,39,.16) 45%,transparent 72%),radial-gradient(ellipse 46% 56% at 106% 58%,rgba(255,124,133,.48),rgba(255,124,133,.15) 45%,transparent 72%)}' +
+    '.showgruppe{background:linear-gradient(180deg,#B0000C 0,#B3000C 240px,#B2000C 70%,#B1000C 100%)}' +
+    '.kursleitung{background:linear-gradient(180deg,#B1000C 0,#E10F1D calc(var(--ueb) * .27),#E14B55 calc(var(--ueb) * .53),#DDB3BC calc(var(--ueb) * .78),#F3DFDB var(--ueb),#FBEEE4 100%)}' +
+    '.galerie{background:linear-gradient(180deg,#FBEEE4 0,#EBCBCF calc(var(--ueb) * .23),#D56E75 calc(var(--ueb) * .49),#D02A35 calc(var(--ueb) * .74),#890009 var(--ueb),#4F0005 100%)}' +
+    '.galerie::after{background:radial-gradient(ellipse 34% 46% at 24% 50%,rgba(255,124,133,.34),transparent 70%),radial-gradient(ellipse 30% 40% at 52% 42%,rgba(255,24,39,.26),transparent 70%),radial-gradient(ellipse 34% 46% at 80% 56%,rgba(120,220,210,.16),transparent 70%)}' +
+    '.medien{background:linear-gradient(180deg,#4F0005 0,#8C0009 calc(var(--ueb) * .26),#D32C37 calc(var(--ueb) * .52),#E48188 calc(var(--ueb) * .76),#F8CCCF var(--ueb),#FAE8E9 100%)}' +
+    '.feature{background:radial-gradient(ellipse 80% 50% at 0% 0%,rgba(255,24,39,.3),transparent 70%),linear-gradient(160deg,#870009 0%,#4E0005 100%)}' +
+    '.kontakt{background:linear-gradient(180deg,#FAE8E9 0,#F4BABE calc(var(--ueb) * .23),#DB6970 calc(var(--ueb) * .49),#CC1E2A calc(var(--ueb) * .74),#7F0008 var(--ueb),#300003 100%)}' +
+    '.kontakt::after{background:radial-gradient(ellipse 44% 38% at 28% 68%,rgba(255,24,39,.30),transparent 72%),radial-gradient(ellipse 38% 34% at 76% 70%,rgba(255,196,150,.22),transparent 72%)}' +
+    '.page{background:radial-gradient(circle 420px at 88% 16%,rgba(255,24,39,.20),transparent 70%),radial-gradient(circle 420px at 6% 62%,rgba(255,93,104,.24),transparent 70%),linear-gradient(180deg,#4E0005 0%,#92000A 42%,#6B0007 82%,#300003 100%)}';
+  function zuHsl(r, g, b) {
+    r /= 255; g /= 255; b /= 255;
+    var max = Math.max(r, g, b), min = Math.min(r, g, b), l = (max + min) / 2, h = 0, s = 0, d;
+    if (max !== min) {
+      d = max - min; s = l > .5 ? d / (2 - max - min) : d / (max + min);
+      h = max === r ? (g - b) / d + (g < b ? 6 : 0) : max === g ? (b - r) / d + 2 : (r - g) / d + 4; h *= 60;
+    }
+    return [h, s, l];
+  }
+  function zuRgb(h, s, l) {
+    h = ((h % 360) + 360) % 360 / 360;
+    if (!s) return [l, l, l].map(function (v) { return Math.round(v * 255); });
+    var q = l < .5 ? l * (1 + s) : l + s - l * s, p = 2 * l - q;
+    function f(x) { x = (x + 1) % 1; return x < 1 / 6 ? p + (q - p) * 6 * x : x < .5 ? q : x < 2 / 3 ? p + (q - p) * (2 / 3 - x) * 6 : p; }
+    return [f(h + 1 / 3), f(h), f(h - 1 / 3)].map(function (v) { return Math.max(0, Math.min(255, Math.round(v * 255))); });
+  }
+  function hexRgb(x) { return [parseInt(x.slice(1, 3), 16), parseInt(x.slice(3, 5), 16), parseInt(x.slice(5, 7), 16)]; }
+  function farbCss(ziel) {
+    var b = zuHsl.apply(null, hexRgb(FARB_BASIS)), z = zuHsl.apply(null, hexRgb(ziel));
+    var dreh = z[0] - b[0], satz = b[1] ? z[1] / b[1] : 1, hell = z[2] / b[2];
+    function um(r, g, bl) {
+      var c = zuHsl(r, g, bl), dh = ((c[0] - b[0] + 540) % 360) - 180;
+      if (c[1] < 0.08 || Math.abs(dh) > 40) return [r, g, bl];           // nur die Rot-Töne umfärben (Türkis/Pfirsich bleiben)
+      var l = c[2] < .6 ? Math.min(.5, c[2] * hell) : c[2];              // Dunkles folgt der Helligkeit, Helles bleibt hell
+      return zuRgb(c[0] + dreh, Math.min(1, c[1] * satz), l);
+    }
+    function hx(n) { return (n < 16 ? '0' : '') + n.toString(16); }
+    return FARB_VORLAGE.replace(/#([0-9A-Fa-f]{6})\b/g, function (m) {
+      var c = um.apply(null, hexRgb(m)); return '#' + hx(c[0]) + hx(c[1]) + hx(c[2]);
+    }).replace(/rgba\((\d+),(\d+),(\d+),([\d.]+)\)/g, function (m, r, g, bl, a) {
+      var c = um(+r, +g, +bl); return 'rgba(' + c.join(',') + ',' + a + ')';
+    });
+  }
+  function hintergrund(w) {
+    var st = document.getElementById('toe-farbe');
+    w = typeof w === 'string' ? w.trim() : '';
+    if (!/^#[0-9A-Fa-f]{6}$/.test(w)) { if (st) st.remove(); return; }
+    if (!st) { st = document.createElement('style'); st.id = 'toe-farbe'; document.head.appendChild(st); }
+    st.textContent = farbCss(w);
+  }
+  window.toeFarbe = hintergrund;
+  // Zuletzt gesehene Farbe sofort setzen, damit beim Laden nicht kurz Rot aufblitzt
+  try { if (!/[?&]bearbeiten/.test(location.search)) hintergrund(localStorage.getItem('toe-farbe') || ''); } catch (e) {}
+
   function alles(d, bearbeiten) {
     ed = !!bearbeiten;
+    try {
+      var fb = (d.texte || {}).hintergrund_farbe || '';
+      hintergrund(fb);
+      if (!ed) localStorage.setItem('toe-farbe', fb);
+    } catch (e) {}
     try { texte(d.texte); } catch (e) {}
     try { kurse(d.kurse); } catch (e) {}
     try { galerie(d.galerie); } catch (e) {}

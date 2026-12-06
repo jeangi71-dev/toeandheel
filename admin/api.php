@@ -113,8 +113,8 @@ function inhaltePruefen(array $d): array {
   }
   if (is_array($d['texte'] ?? null)) {
     foreach ($d['texte'] as $schluessel => $wert) {
-      if (!is_string($schluessel) || !preg_match('/^[a-z][a-z0-9_]{1,40}$/', $schluessel) || count($aus['texte']) >= 80) continue;
-      $aus['texte'][$schluessel] = txt($wert, 2000);
+      if (!is_string($schluessel) || !preg_match('/^[a-z][a-z0-9_]{1,40}$/', $schluessel) || count($aus['texte']) >= 300) continue;
+      $aus['texte'][$schluessel] = txt($wert, 4000);
     }
   }
   return $aus;

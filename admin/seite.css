@@ -41,3 +41,11 @@ body{display:flex;flex-direction:column;font:15px/1.4 system-ui,-apple-system,"S
 .fenster .reihe .links{margin-right:auto}
 .fenster .werkzeuge{display:flex;gap:8px;flex-wrap:wrap}
 .fenster .tipp{margin:0;color:#5f5878;font-size:13.5px}
+.fenster .farbzeile{display:flex;gap:10px;align-items:center;margin-top:6px}
+.fenster .farbwahl{width:96px;height:56px;padding:0;border:2px solid #d3cce4;border-radius:12px;background:none;cursor:pointer}
+.fenster .farbcode{width:120px;font-family:ui-monospace,Consolas,monospace;text-transform:uppercase}
+.fenster .farbfelder{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+.fenster .farbfeld{width:44px;height:44px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1px #d3cce4,0 2px 6px rgba(0,0,0,.25);cursor:pointer;padding:0}
+.fenster .farbfeld:hover{transform:scale(1.08)}
+.fenster.farbe::backdrop{background:transparent}
+.fenster.farbe{margin:auto 16px 16px auto;max-width:400px}

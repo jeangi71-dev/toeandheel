@@ -238,7 +238,10 @@
   }
   function einzeilig(el) {
     var art = el.getAttribute('data-ed');
-    if (art === 't') return !!EINZEILIG[el.getAttribute('data-t')] || el.nodeName === 'A';
+    if (art === 't') {
+      var k = el.getAttribute('data-t');
+      return !!EINZEILIG[k] || el.nodeName === 'A' || !!el.closest('a,label,nav,summary') || /^(menue_|kontakt_|formular_)|_kicker$|_titel\d*$|_name$|_knopf$|_link\d*$|^fuss_zeile$/.test(k);
+    }
     if (art === 'f') return !MEHRZEILIG_FELD[el.getAttribute('data-feld').split('.').pop()];
     return true;
   }
@@ -254,8 +257,126 @@
     } else if (art === 'l') {
       var ul = el.closest('[data-tl]');
       d.texte[ul.getAttribute('data-tl')] = Array.prototype.map.call(ul.querySelectorAll('[data-ed="l"]'), function (x) { return lesen(x).replace(/\n/g, ' ').trim(); }).filter(Boolean).join('\n');
+    } else if (art === 'z') {
+      tabelleSchreiben(el.closest('[data-tab]'));
     }
     geaendert();
+  }
+
+  // ---------- Tabellen (Werdegang, Erfolge): «links | rechts» pro Zeile ----------
+  function zelleText(x) { return lesen(x).replace(/\s*\n\s*/g, ' ').replace(/\|/g, '/').trim(); }
+  function tabelleSchreiben(ort) {
+    var z = ort.querySelectorAll('[data-zelle]'), zeilen = [];
+    for (var i = 0; i + 1 < z.length; i += 2) {
+      var a = zelleText(z[i]), b = zelleText(z[i + 1]);
+      if (a || b) zeilen.push(b ? a + ' | ' + b : a);
+    }
+    d.texte[ort.getAttribute('data-tab')] = zeilen.join('\n');
+  }
+  function zellenVon(ort) { return Array.prototype.slice.call(ort.querySelectorAll('[data-zelle]')); }
+  function zelleBearbeitbar(x, platz) { bearbeitbar(x, 'z'); x.setAttribute('data-leer', platz); }
+  // Neue leere Zeile nach der Zeile von «nach» (oder am Ende); gespeichert wird erst, wenn etwas drinsteht
+  function zeileNeu(ort, nach) {
+    var a, b, zellen = zellenVon(ort);
+    if (!nach && zellen.length) nach = zellen[zellen.length - 1];
+    if (ort.tagName === 'DL') {
+      a = doc.createElement('dt'); b = doc.createElement('dd');
+      var dd = nach ? (nach.tagName === 'DT' ? nach.nextElementSibling : nach) : null;
+      if (dd) { dd.insertAdjacentElement('afterend', b); dd.insertAdjacentElement('afterend', a); } else { ort.appendChild(a); ort.appendChild(b); }
+      zelleBearbeitbar(a, 'Jahr'); zelleBearbeitbar(b, 'Was?');
+    } else {
+      var vorlage = ort.querySelector('li'), li;
+      if (vorlage) { li = vorlage.cloneNode(true); } else { li = doc.createElement('li'); li.innerHTML = '<div><strong></strong><small></small></div>'; }
+      a = li.querySelector('strong'); b = li.querySelector('small'); a.textContent = ''; b.textContent = '';
+      var alt = nach ? nach.closest('li') : null;
+      if (alt) alt.insertAdjacentElement('afterend', li); else ort.appendChild(li);
+      zelleBearbeitbar(a, 'Titel'); zelleBearbeitbar(b, 'Zusatz');
+    }
+    a.setAttribute('data-zelle', 'neu'); b.setAttribute('data-zelle', 'neu');
+    a.focus();
+  }
+  function zeileWeg(ort, zelle) {
+    var zellen = zellenVon(ort), i = zellen.indexOf(zelle), erste = i - (i % 2);
+    if (zellen.length <= 2) return false;
+    merken();
+    if (ort.tagName === 'DL') { zellen[erste].remove(); zellen[erste + 1].remove(); } else zelle.closest('li').remove();
+    tabelleSchreiben(ort); geaendert();
+    var vor = zellen[erste - 1] || zellen[erste + 2]; if (vor) setzeCursorAnsEnde(vor);
+    return true;
+  }
+
+  // ---------- Bilder, Links und Knopf-Texte der festen Stellen ----------
+  function bildFenster(k) {
+    var img = doc.querySelector('img[data-bild="' + k + '"]'), jetzt = d.texte[k] || (img && img.getAttribute('data-ursprung')) || '';
+    merken();
+    oeffneFenster('Foto ändern', [
+      bildVorschau(jetzt),
+      eingabeFeld('Was ist zu sehen?', d.texte[k + '_text'], function (w) { d.texte[k + '_text'] = w; }, { hilfe: 'Für Google und für Menschen, die das Bild nicht sehen können', platz: img ? img.getAttribute('data-ursprung-text') : '' }),
+      h('div', { klasse: 'werkzeuge' }, [knopf('Anderes Foto wählen', '', function () {
+        waehlen('image/*', false, function (x) {
+          hochladen(x[0]).then(function (p) { d.texte[k] = p; geaendert(); bildFenster(k); melden('Foto ersetzt – jetzt noch speichern.'); }, function (e) { melden(fehlerText(e), true); });
+        });
+      })])
+    ], [
+      d.texte[k] ? h('span', { klasse: 'links' }, [knopf('Ursprüngliches Foto', 'weg', function () { d.texte[k] = ''; geaendert(); schliessen(); })]) : null,
+      fertigKnopf()
+    ]);
+  }
+  function linkFenster(k) {
+    var a = doc.querySelector('[data-link="' + k + '"]'), jetzt = d.texte[k] || (a && a.getAttribute('data-ursprung')) || '';
+    merken();
+    var hinweis = h('p', { klasse: 'tipp', text: '' });
+    function pruefen(w) { hinweis.textContent = !w.trim() || /^https?:\/\/\S+$/i.test(w.trim()) ? '' : 'Die Adresse muss mit https:// beginnen.'; }
+    oeffneFenster('Wohin führt der Link?', [
+      eingabeFeld('Adresse', jetzt, function (w) { d.texte[k] = w.trim(); pruefen(w); }, { platz: 'https://…', hilfe: 'Seite im Browser öffnen, Adresse oben kopieren und hier einfügen' }),
+      hinweis,
+      h('div', { klasse: 'werkzeuge' }, [knopf('Link ausprobieren', '', function () {
+        var w = (d.texte[k] || jetzt).trim(); if (/^https?:\/\//i.test(w)) window.open(w, '_blank', 'noopener');
+      })])
+    ], [
+      d.texte[k] ? h('span', { klasse: 'links' }, [knopf('Ursprünglicher Link', 'weg', function () { d.texte[k] = ''; geaendert(); schliessen(); })]) : null,
+      fertigKnopf()
+    ]);
+  }
+  // Hintergrundfarbe: freie Farbauswahl, Vorschau sofort auf der Seite
+  var FARB_VORSCHLAEGE = [['', 'Logo-Rot (ursprünglich)', '#B0000C'], ['#7A0A2A', 'Weinrot'], ['#5B2A86', 'Violett'], ['#1D4E9E', 'Blau'], ['#0F6B75', 'Petrol'], ['#1F7A4A', 'Grün'], ['#B8560C', 'Orange'], ['#3A3A3A', 'Anthrazit']];
+  function farbFenster() {
+    merken();
+    var jetzt = d.texte.hintergrund_farbe || '', wahl = h('input', { type: 'color', value: jetzt || '#B0000C', 'aria-label': 'Farbe frei wählen' });
+    var code = h('input', { type: 'text', value: jetzt || '#B0000C', maxlength: 7, 'aria-label': 'Farbcode' });
+    wahl.className = 'farbwahl'; code.className = 'farbcode';
+    function setze(w, quelle) {
+      d.texte.hintergrund_farbe = w; geaendert();
+      if (win && win.toeFarbe) win.toeFarbe(w);
+      if (quelle !== wahl) wahl.value = w || '#B0000C';
+      if (quelle !== code) code.value = w || '#B0000C';
+    }
+    wahl.addEventListener('input', function () { setze(wahl.value.toUpperCase(), wahl); });
+    code.addEventListener('input', function () { var w = code.value.trim(); if (/^#?[0-9A-Fa-f]{6}$/.test(w)) setze(('#' + w.replace('#', '')).toUpperCase(), code); });
+    var reihe = h('div', { klasse: 'farbfelder' }, FARB_VORSCHLAEGE.map(function (v) {
+      var b = h('button', { type: 'button', klasse: 'farbfeld', title: v[1], 'aria-label': v[1] });
+      b.style.background = v[2] || v[0];
+      b.addEventListener('click', function () { setze(v[0]); });
+      return b;
+    }));
+    oeffneFenster('Hintergrundfarbe der Website', [
+      h('p', { klasse: 'tipp', text: 'Jede Farbe ist möglich: im grossen Feld frei wählen oder einen Vorschlag antippen. Die Seite zeigt die Farbe sofort – erst «Speichern» macht sie öffentlich.' }),
+      h('label', {}, ['Farbe frei wählen', h('div', { klasse: 'farbzeile' }, [wahl, code])]),
+      h('label', {}, ['Vorschläge', reihe])
+    ], [
+      h('span', { klasse: 'links' }, [knopf('Ursprüngliches Rot', 'weg', function () { setze(''); })]),
+      fertigKnopf()
+    ], function () { fenster.classList.remove('farbe'); });
+    fenster.classList.add('farbe');   // ohne Abdunkeln, damit man die Seite in der neuen Farbe sieht
+  }
+  document.getElementById('k-farbe').addEventListener('click', function () { if (d) farbFenster(); });
+
+  function knopfFenster(k) {
+    var el = doc.querySelector('[data-t="' + k + '"]');
+    merken();
+    oeffneFenster('Text auf dem Knopf', [
+      eingabeFeld('Text', d.texte[k] || (el ? el.textContent.trim() : ''), function (w) { d.texte[k] = w.trim(); })
+    ], [fertigKnopf()]);
   }
 
   // Gelb hervorheben (nur bei Texten mit data-t, mehrzeilig)
@@ -321,7 +442,13 @@
     '.ed-plus:hover{background:rgba(255,214,120,.12)}',
     '.ed-albumwerk{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 4px}',
     '.ed-gelb{position:fixed;z-index:99999;border:0;border-radius:10px;padding:9px 14px;background:#E3337E;color:#fff;font:700 14px system-ui,sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.45);cursor:pointer}',
-    'li[data-ed="l"],[data-tl] [data-ed="l"]{display:inline-block}'
+    'li[data-ed="l"],[data-tl] [data-ed="l"]{display:inline-block}',
+    'img[data-bild]{cursor:pointer;outline:3px dashed rgba(255,214,120,.6);outline-offset:-6px;transition:outline-color .15s}img[data-bild]:hover{outline-color:#ffd678;filter:brightness(.92)}',
+    '[data-ed-knopf]{outline:2px dashed rgba(255,214,120,.7);outline-offset:3px;cursor:pointer}',
+    '[data-ed="z"]{display:block;min-height:1.2em}',
+    '.ed-statisch{position:relative;z-index:5;vertical-align:middle;margin:4px 6px;padding:5px 11px;font-size:13px}',
+    '.ed-zeile{display:inline-block;margin:10px 0 4px}',
+    'details.cv>summary{cursor:text}'
   ].join('\n');
 
   function vorbereiten() {
@@ -335,7 +462,10 @@
       var t = e.target; if (!t.closest) return;
       function halt() { e.preventDefault(); e.stopPropagation(); }
       var x;
-      if ((x = t.closest('[data-ed-aktion]'))) { halt(); aktion(x.getAttribute('data-ed-aktion'), x.getAttribute('data-i')); return; }
+      if ((x = t.closest('[data-ed-aktion]'))) { halt(); aktion(x.getAttribute('data-ed-aktion'), x.getAttribute('data-i'), x); return; }
+      if ((x = t.closest('img[data-bild]'))) { halt(); bildFenster(x.getAttribute('data-bild')); return; }
+      if ((x = t.closest('[data-ed-knopf]'))) { halt(); knopfFenster(x.getAttribute('data-t')); return; }
+      if (t.closest('summary') || (t.closest('label') && t.closest('[data-ed]'))) e.preventDefault();
       if ((x = t.closest('[data-foto]'))) { halt(); var p = x.getAttribute('data-foto').split('.'); fotoFenster(+p[0], +p[1]); return; }
       if ((x = t.closest('[data-kursbild]'))) { halt(); kursbildFenster(+x.getAttribute('data-kursbild')); return; }
       if ((x = t.closest('[data-bericht]'))) { halt(); berichtFenster(+x.getAttribute('data-bericht')); return; }
@@ -356,6 +486,12 @@
       var el = e.target.closest && e.target.closest('[data-ed]'); if (!el) return;
       if ((e.ctrlKey || e.metaKey) && /^[biu]$/i.test(e.key)) { e.preventDefault(); return; }
       if (e.key === 'Escape') { el.blur(); return; }
+      if (el.getAttribute('data-ed') === 'z') {
+        var ort = el.closest('[data-tab]'), zs = zellenVon(ort), nr = zs.indexOf(el), paar = nr - (nr % 2);
+        if (e.key === 'Enter') { e.preventDefault(); zeileNeu(ort, el); return; }
+        if (e.key === 'Backspace' && !zelleText(zs[paar]) && !zelleText(zs[paar + 1] || zs[paar])) { if (zeileWeg(ort, el)) e.preventDefault(); }
+        return;
+      }
       if (e.key !== 'Enter') {
         if (e.key === 'Backspace' && el.getAttribute('data-ed') === 'l' && !lesen(el)) {
           var li = el.closest('li'), ul = li && li.parentNode;
@@ -426,11 +562,28 @@
   }
   function zeichnen() {
     if (!win || !win.toeZeichnen) return;
+    Array.prototype.forEach.call(doc.querySelectorAll('.ed-statisch'), function (x) { x.remove(); });
     win.toeZeichnen(d, true);
     Array.prototype.forEach.call(doc.querySelectorAll('[data-t]'), function (el) {
+      if (el.closest('button')) { el.setAttribute('data-ed-knopf', '1'); el.title = 'Klicken = Text ändern'; return; }
       bearbeitbar(el, 't');
       if (!el.hasAttribute('data-leer')) el.setAttribute('data-leer', 'Leer lassen = ursprünglicher Text');
     });
+    // Bilder, Links, Werdegang
+    Array.prototype.forEach.call(doc.querySelectorAll('img[data-bild]'), function (img) { img.title = 'Klicken = Foto ändern'; });
+    Array.prototype.forEach.call(doc.querySelectorAll('[data-link]:not([data-link-art])'), function (a) {
+      var b = dk('🔗 Link', 'link', null, 'ed-statisch', 'Wohin der Link führt ändern'); b.setAttribute('data-schluessel', a.getAttribute('data-link'));
+      a.insertAdjacentElement('afterend', b);
+    });
+    Array.prototype.forEach.call(doc.querySelectorAll('[data-tab]'), function (ort) {
+      Array.prototype.forEach.call(ort.querySelectorAll('[data-zelle]'), function (x) {
+        zelleBearbeitbar(x, /\.0$/.test(x.getAttribute('data-zelle')) ? (ort.tagName === 'DL' ? 'Jahr' : 'Titel') : (ort.tagName === 'DL' ? 'Was?' : 'Zusatz'));
+      });
+      var b = dk('＋ Zeile', 'zeile-neu', null, 'ed-statisch ed-zeile', 'Neue Zeile anhängen · Zeile löschen: beide Felder leeren und nochmals ⌫ drücken');
+      b.setAttribute('data-schluessel', ort.getAttribute('data-tab'));
+      ort.insertAdjacentElement('afterend', b);
+    });
+    Array.prototype.forEach.call(doc.querySelectorAll('details.cv'), function (x) { x.open = true; });
     Array.prototype.forEach.call(doc.querySelectorAll('[data-tl] li'), function (li) { bearbeitbar(li.querySelector('span') || li, 'l'); });
     Array.prototype.forEach.call(doc.querySelectorAll('[data-feld]'), function (el) { bearbeitbar(el, 'f'); });
     // Kurse
@@ -467,7 +620,9 @@
     if (presse) { var pb = dk('＋ Bericht hinzufügen', 'bericht-neu'); pb.className = 'ed-plus'; presse.appendChild(pb); }
   }
 
-  function aktion(name, i) {
+  function aktion(name, i, knopfEl) {
+    if (name === 'link') { linkFenster(knopfEl.getAttribute('data-schluessel')); return; }
+    if (name === 'zeile-neu') { zeileNeu(doc.querySelector('[data-tab="' + knopfEl.getAttribute('data-schluessel') + '"]'), null); return; }
     i = i == null ? null : +i;
     if (name === 'kurs-neu') {
       merken(); d.kurse.push({ gruppe: '', titel: '', stufe: '', tag: '', zeit: '', hinweis: '', bild: '', bildtext: '' }); geaendert(); zeichnen();
