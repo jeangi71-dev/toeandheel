@@ -80,3 +80,4 @@
 - Die Farben entstanden per Farbton-Verschiebung der bisherigen Violett-Töne Richtung Logo-Rot (Farbton ca. 4°, Sättigung etwas gesenkt). Bei weiteren Farbwünschen diesen Block anpassen, nicht die älteren Überarbeitungen.
 - Fassung 36: Auf Wunsch «mehr Rot» gilt jetzt Variante C (Farbton ca. 358°, Sättigung ×1,3, gleich dunkel). Erzeugt mit der Farbton-Verschiebung aus den Violett-Tönen; Block «Ueberarbeitung 5» am Ende von buehne.css.
 - Fassung 37: nochmals «mehr Rot» – jetzt Variante D (Farbton ca. 356°, Sättigung ×1,6, gleich dunkel).
+- Fassung 38: nochmals «mehr Rot» – Variante E (Farbton ca. 356°, Sättigung ×2,2, dunkle Töne 18 % heller; Skript rot-machen im Verlauf der Sitzung).

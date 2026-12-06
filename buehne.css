@@ -1048,21 +1048,21 @@ footer .stand{display:block;margin-top:6px;font-size:12px;opacity:.5}
   transform-origin:50% calc(var(--oy,-140px) + 240px);
 }
 
-/* ===== Ueberarbeitung 5 (06.12.2026): Hintergrund Rot statt Violett – Wunsch von Nicole, Variante D «noch mehr Rot»: klar rot, dunkel.
+/* ===== Ueberarbeitung 5 (06.12.2026): Hintergrund Rot statt Violett – Wunsch von Nicole, Variante E «noch mehr Rot»: kraeftig rot, etwas heller.
    Nur Hintergruende; Scheinwerfer, Fotos, Schrift und Knoepfe unveraendert. ===== */
-:root{--stage:#3B070B;--stage-deep:#250406;--stage-lift:#580D12}
-body{background:#250406}
-.site-head,nav.main,footer{background:#250406}
-.hero{background:linear-gradient(180deg,#3B070B 0%,#62030A 60%,#6A040B 100%)}
-.marquee{background:#6A040B}
-.angebot{background:linear-gradient(180deg,#6A040B 0,#78040C 260px,#8D0811 100%)}
+:root{--stage:#4E0005;--stage-deep:#300003;--stage-lift:#770008}
+body{background:#300003}
+.site-head,nav.main,footer{background:#300003}
+.hero{background:linear-gradient(180deg,#4E0005 0%,#770008 60%,#820009 100%)}
+.marquee{background:#820009}
+.angebot{background:linear-gradient(180deg,#820009 0,#92000A 260px,#B0000C 100%)}
 .angebot::before{background:radial-gradient(ellipse 46% 56% at -6% 46%,rgba(255,24,39,.50),rgba(255,24,39,.16) 45%,transparent 72%),radial-gradient(ellipse 46% 56% at 106% 58%,rgba(255,124,133,.48),rgba(255,124,133,.15) 45%,transparent 72%)}
-.showgruppe{background:linear-gradient(180deg,#8D0811 0,#8F0912 240px,#8B0C15 70%,#861018 100%)}
-.kursleitung{background:linear-gradient(180deg,#861018 0,#A6252D calc(var(--ueb) * .27),#CC6067 calc(var(--ueb) * .53),#DDB3BC calc(var(--ueb) * .78),#F3DFDB var(--ueb),#FBEEE4 100%)}
-.galerie{background:linear-gradient(180deg,#FBEEE4 0,#EBCBCF calc(var(--ueb) * .23),#C77C81 calc(var(--ueb) * .49),#9D373E calc(var(--ueb) * .74),#6A0A10 var(--ueb),#3E0509 100%)}
+.showgruppe{background:linear-gradient(180deg,#B0000C 0,#B3000C 240px,#B2000C 70%,#B1000C 100%)}
+.kursleitung{background:linear-gradient(180deg,#B1000C 0,#E10F1D calc(var(--ueb) * .27),#E14B55 calc(var(--ueb) * .53),#DDB3BC calc(var(--ueb) * .78),#F3DFDB var(--ueb),#FBEEE4 100%)}
+.galerie{background:linear-gradient(180deg,#FBEEE4 0,#EBCBCF calc(var(--ueb) * .23),#D56E75 calc(var(--ueb) * .49),#D02A35 calc(var(--ueb) * .74),#890009 var(--ueb),#4F0005 100%)}
 .galerie::after{background:radial-gradient(ellipse 34% 46% at 24% 50%,rgba(255,124,133,.34),transparent 70%),radial-gradient(ellipse 30% 40% at 52% 42%,rgba(255,24,39,.26),transparent 70%),radial-gradient(ellipse 34% 46% at 80% 56%,rgba(120,220,210,.16),transparent 70%)}
-.medien{background:linear-gradient(180deg,#3E0509 0,#6C0B11 calc(var(--ueb) * .26),#A23940 calc(var(--ueb) * .52),#D78E93 calc(var(--ueb) * .76),#F2D2D4 var(--ueb),#F7EBEB 100%)}
-.feature{background:radial-gradient(ellipse 80% 50% at 0% 0%,rgba(255,24,39,.3),transparent 70%),linear-gradient(160deg,#660C12 0%,#3B070B 100%)}
-.kontakt{background:linear-gradient(180deg,#F7EBEB 0,#ECC2C5 calc(var(--ueb) * .23),#CC787E calc(var(--ueb) * .49),#992E35 calc(var(--ueb) * .74),#63090F var(--ueb),#250406 100%)}
+.medien{background:linear-gradient(180deg,#4F0005 0,#8C0009 calc(var(--ueb) * .26),#D32C37 calc(var(--ueb) * .52),#E48188 calc(var(--ueb) * .76),#F8CCCF var(--ueb),#FAE8E9 100%)}
+.feature{background:radial-gradient(ellipse 80% 50% at 0% 0%,rgba(255,24,39,.3),transparent 70%),linear-gradient(160deg,#870009 0%,#4E0005 100%)}
+.kontakt{background:linear-gradient(180deg,#FAE8E9 0,#F4BABE calc(var(--ueb) * .23),#DB6970 calc(var(--ueb) * .49),#CC1E2A calc(var(--ueb) * .74),#7F0008 var(--ueb),#300003 100%)}
 .kontakt::after{background:radial-gradient(ellipse 44% 38% at 28% 68%,rgba(255,24,39,.30),transparent 72%),radial-gradient(ellipse 38% 34% at 76% 70%,rgba(255,196,150,.22),transparent 72%)}
-.page{background:radial-gradient(circle 420px at 88% 16%,rgba(255,24,39,.20),transparent 70%),radial-gradient(circle 420px at 6% 62%,rgba(255,93,104,.24),transparent 70%),linear-gradient(180deg,#3B070B 0%,#78040C 42%,#55060C 82%,#250406 100%)}
+.page{background:radial-gradient(circle 420px at 88% 16%,rgba(255,24,39,.20),transparent 70%),radial-gradient(circle 420px at 6% 62%,rgba(255,93,104,.24),transparent 70%),linear-gradient(180deg,#4E0005 0%,#92000A 42%,#6B0007 82%,#300003 100%)}
