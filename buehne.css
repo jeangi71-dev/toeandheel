@@ -1483,3 +1483,13 @@ footer .rampe::before{content:'';position:absolute;left:0;right:0;top:-46px;heig
    Lichtkegel, Laufband und Lichtflaechen ragten ca. 33 px ueber den rechten Rand; body overflow-x:hidden reicht am Handy nicht.
    overflow-x:clip schneidet ab, ohne einen eigenen Scrollbereich zu bilden (Kopfleiste bleibt sticky). ===== */
 @supports (overflow:clip){ html,body{overflow-x:clip} }
+
+/* ===== Ueberarbeitung 56 (06.12.2026): Scrollen am Handy beim Laufband zitterte weiter.
+   Dort ueberlagern sich viele Effekte, die das Handy bei jedem Bild neu verrechnen muss: Lichtkegel mit mix-blend-mode:screen,
+   Weichzeichner (blur) und der pulsierende Lichtschein ueber der ganzen Flaeche «Kurse» (licht-atmen, mit Maske und Mischmodus).
+   Am Handy: normale Deckkraft statt Mischmodus, kein blur, Lichtschein steht still. Computer unveraendert. ===== */
+@media (max-width:699px){
+  .hero .stage-fx .beam,.hero .stage-fx::before,.hero-visual::after,.hero-visual .arch::after,.hero-visual .arch::before,.angebot::before{mix-blend-mode:normal}
+  .hero .stage-fx::before,.hero-visual::after{filter:none}
+  .angebot::before{animation:none}
+}
