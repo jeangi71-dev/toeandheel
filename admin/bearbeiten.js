@@ -248,6 +248,8 @@
       ['kurse', 'galerie', 'medien'].forEach(function (k) { if (!Array.isArray(d[k])) d[k] = []; });
       d.galerie.forEach(function (al) { if (!Array.isArray(al.fotos)) al.fotos = []; });
       if (!d.texte || typeof d.texte !== 'object' || Array.isArray(d.texte)) d.texte = {};
+      // Kam die Person von der Seiten-Ansicht (nur zum Anmelden), geht es dorthin zurück
+      if (/[?&]ziel=seite/.test(location.search)) { location.replace("./"); return; }
       offen = false; kopfKnoepfe.hidden = false; leiste.hidden = false; zeichnen();
       if (a.schreibbar === false) melden('Achtung: Der Server erlaubt das Speichern noch nicht (Schreibrecht fehlt). Bitte Jeangi melden.', true);
     });

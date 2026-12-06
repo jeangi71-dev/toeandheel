@@ -256,44 +256,67 @@
   function zeit(t) { return String(t || '').replace(/ Uhr$/, '\u00a0Uhr'); }
   var farben = ['var(--tomato)', 'var(--night)', 'var(--mustard)'];
 
+  // ed = Bearbeitungsansicht (admin/): leere Felder trotzdem zeigen und jede Stelle mit ihrem Platz in den Daten markieren
+  var ed = false;
+  function feld(eltern, art, klasse, wert, ort, leer) {
+    if (!wert && !ed) return null;
+    var e = el(art, klasse, wert);
+    if (ed) { e.setAttribute('data-feld', ort); e.setAttribute('data-leer', leer); }
+    eltern.appendChild(e); return e;
+  }
+
   function kurse(liste) {
     var ort = document.querySelector('#angebot .cards');
-    if (!ort || !liste || !liste.length) return;
+    if (!ort || !liste || (!liste.length && !ed)) return;
     // Kartenfarben der jeweiligen Gestaltung übernehmen (stehen an den fest eingebauten Karten)
     var eigene = Array.prototype.map.call(ort.querySelectorAll('.course'), function (c) { return c.style.getPropertyValue('--c'); }).filter(Boolean);
     if (eigene.length) farben = eigene;
     ort.textContent = '';
     liste.forEach(function (k, i) {
-      var a = el('article', 'course'); a.style.setProperty('--c', farben[i % farben.length]);
-      if (k.bild) { var b = el('div', 'pic'), im = el('img'); im.src = pfad(k.bild); im.alt = k.bildtext || ''; im.loading = 'lazy'; b.appendChild(im); a.appendChild(b); }
+      var a = el('article', 'course'), p = 'kurse.' + i + '.'; a.style.setProperty('--c', farben[i % farben.length]);
+      if (ed) a.setAttribute('data-kurs', i);
+      if (k.bild || ed) {
+        var b = el('div', 'pic'); a.appendChild(b);
+        if (k.bild) { var im = el('img'); im.src = pfad(k.bild); im.alt = k.bildtext || ''; im.loading = 'lazy'; b.appendChild(im); }
+        if (ed) b.setAttribute('data-kursbild', i);
+      }
       var t = el('div', 'body');
-      if (k.gruppe) t.appendChild(el('p', 'who', k.gruppe));
-      t.appendChild(el('h3', '', k.titel));
-      if (k.stufe) t.appendChild(el('span', 'chip', k.stufe));
-      if (k.tag) t.appendChild(el('p', 'when', k.tag));
-      if (k.zeit) t.appendChild(el('p', 'time', zeit(k.zeit)));
-      if (k.hinweis) t.appendChild(el('p', 'note', k.hinweis));
+      feld(t, 'p', 'who', k.gruppe, p + 'gruppe', 'Für wen?');
+      if (ed) feld(t, 'h3', '', k.titel, p + 'titel', 'Name des Kurses'); else t.appendChild(el('h3', '', k.titel));
+      feld(t, 'span', 'chip', k.stufe, p + 'stufe', 'Stufe');
+      feld(t, 'p', 'when', k.tag, p + 'tag', 'Tag');
+      feld(t, 'p', 'time', ed ? k.zeit : zeit(k.zeit), p + 'zeit', 'Zeit');
+      feld(t, 'p', 'note', k.hinweis, p + 'hinweis', 'Hinweis');
       a.appendChild(t); ort.appendChild(a);
     });
   }
 
   function galerie(alben) {
     var ort = document.querySelector('#galerie .wrap');
-    if (!ort || !alben || !alben.length) return;
+    if (!ort || !alben || (!alben.length && !ed)) return;
     var marke = ort.querySelector('.kicker'), titel = ort.querySelector('.sec-title');
     var markeText = marke ? marke.textContent : 'Galerie', titelHtml = titel ? titel.innerHTML : 'Galerie';
     ort.textContent = '';
+    function kopfteil() {
+      var k = el('div', 'gallery-intro');
+      k.appendChild(el('span', 'kicker', markeText));
+      var h = el('h2', 'sec-title'); h.id = 'galerie-title'; h.innerHTML = titelHtml; h.setAttribute('data-t', 'galerie_titel'); k.appendChild(h);
+      return k;
+    }
+    if (!alben.length) ort.appendChild(kopfteil());
     alben.forEach(function (a, i) {
-      var kopf = el('div', 'gallery-intro');
-      if (i === 0) { kopf.appendChild(el('span', 'kicker', markeText)); var h = el('h2', 'sec-title'); h.id = 'galerie-title'; h.innerHTML = titelHtml; kopf.appendChild(h); }
-      if (a.titel) kopf.appendChild(el('h3', '', a.titel));
-      if (a.text) kopf.appendChild(el('p', '', a.text));
-      if (a.nachweis) kopf.appendChild(el('p', 'credit', a.nachweis));
+      var kopf = i === 0 ? kopfteil() : el('div', 'gallery-intro'), p = 'galerie.' + i + '.';
+      if (ed) kopf.setAttribute('data-album', i);
+      feld(kopf, 'h3', '', a.titel, p + 'titel', 'Titel des Albums');
+      feld(kopf, 'p', '', a.text, p + 'text', 'Text zum Album');
+      feld(kopf, 'p', 'credit', a.nachweis, p + 'nachweis', 'Wer hat fotografiert?');
       ort.appendChild(kopf);
       var liste = el('ul', 'gallery'); liste.setAttribute('data-gallery', '');
-      (a.fotos || []).forEach(function (f) {
+      if (ed) liste.setAttribute('data-fotos', i);
+      (a.fotos || []).forEach(function (f, n) {
         if (!f || !f.bild) return;
         var li = el('li'), knopf = el('button'), im = el('img');
+        if (ed) li.setAttribute('data-foto', i + '.' + n);
         knopf.type = 'button'; knopf.setAttribute('data-full', pfad(f.bild));
         im.src = pfad(f.bild); im.alt = f.beschreibung || a.titel || 'Foto'; im.loading = 'lazy'; im.decoding = 'async';
         knopf.appendChild(im); li.appendChild(knopf); liste.appendChild(li);
@@ -306,12 +329,15 @@
     var ort = document.querySelector('#medien .press');
     if (!ort || !liste) return;
     ort.textContent = '';
-    liste.forEach(function (m) {
-      var a = el('a'); a.href = /^https?:/.test(m.adresse || '') ? m.adresse : pfad(m.adresse); a.target = '_blank'; a.rel = 'noopener noreferrer';
-      a.appendChild(el('p', 'outlet', m.medium));
+    liste.forEach(function (m, i) {
+      if (!ed && !m.medium && !m.titel) return;
+      var a = el('a');
+      if (m.adresse) { a.href = /^https?:/.test(m.adresse) ? m.adresse : pfad(m.adresse); a.target = '_blank'; a.rel = 'noopener noreferrer'; }
+      if (ed) a.setAttribute('data-bericht', i);
+      a.appendChild(el('p', 'outlet', m.medium || (ed ? 'Neuer Bericht' : '')));
       if (m.titel) a.appendChild(el('p', 'title', m.titel));
       if (m.datum) a.appendChild(el('p', 'date', m.datum));
-      a.appendChild(el('p', 'go', 'Zum Bericht \u2192'));
+      if (m.adresse || ed) a.appendChild(el('p', 'go', m.adresse ? 'Zum Bericht \u2192' : 'Link fehlt noch'));
       ort.appendChild(a);
     });
   }
@@ -356,13 +382,21 @@
     });
   }
 
+  function alles(d, bearbeiten) {
+    ed = !!bearbeiten;
+    try { texte(d.texte); } catch (e) {}
+    try { kurse(d.kurse); } catch (e) {}
+    try { galerie(d.galerie); } catch (e) {}
+    try { medien(d.medien); } catch (e) {}
+  }
+
+  // In der Bearbeitungsansicht (Seite steckt im Rahmen von admin/) zeichnet admin/seite.js mit seinen eigenen Daten
+  if (window.parent !== window && /[?&]bearbeiten\b/.test(location.search)) {
+    window.toeZeichnen = alles;
+    return;
+  }
   fetch('inhalte.json', { cache: 'no-cache' })
     .then(function (r) { if (!r.ok) throw new Error('nicht geladen'); return r.json(); })
-    .then(function (d) {
-      try { texte(d.texte); } catch (e) {}
-      try { kurse(d.kurse); } catch (e) {}
-      try { galerie(d.galerie); } catch (e) {}
-      try { medien(d.medien); } catch (e) {}
-    })
+    .then(function (d) { alles(d, false); })
     .catch(function () {});
 })();

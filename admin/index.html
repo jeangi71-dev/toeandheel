@@ -6,44 +6,42 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Website bearbeiten – Toe &amp; Heel</title>
 <link rel="icon" href="../bilder/logo-64.png">
-<link rel="stylesheet" href="bearbeiten.css?v=1">
+<link rel="stylesheet" href="seite.css?v=1">
 </head>
 <body>
-<header class="kopf">
-  <img src="../bilder/logo-192.png" alt="" width="44" height="44">
-  <div class="kopf-titel"><strong>Toe &amp; Heel</strong><span>Website bearbeiten</span></div>
-  <nav class="kopf-knoepfe" id="kopf-knoepfe" hidden>
-    <a class="knopf leise" href="../" target="_blank" rel="noopener">Website ansehen</a>
-    <button class="knopf leise" type="button" id="k-passwort">Passwort</button>
-    <button class="knopf leise" type="button" id="k-abmelden">Abmelden</button>
+<header class="leiste">
+  <img src="../bilder/logo-192.png" alt="" width="40" height="40">
+  <div class="titel">
+    <strong>Website bearbeiten</strong>
+    <span id="hinweis">Klicke auf einen Text und schreibe einfach. Klicke auf ein Foto, um es zu ändern.</span>
+  </div>
+  <div class="knoepfe">
+    <button class="knopf" type="button" id="k-zurueck" disabled title="Letzte Änderung zurücknehmen">↶ Rückgängig</button>
+    <span class="stand" id="stand">Alles gespeichert</span>
+    <button class="knopf haupt" type="button" id="k-speichern" disabled>Speichern</button>
+  </div>
+  <nav class="neben">
+    <a href="formular.html">Formular-Ansicht</a>
+    <a href="../" target="_blank" rel="noopener">Website ansehen</a>
+    <button type="button" id="k-abmelden">Abmelden</button>
   </nav>
 </header>
 
-<main id="buehne" class="inhalt" aria-live="polite">
-  <p class="warten">Einen Moment …</p>
+<main class="buehne">
+  <p class="warten" id="warten">Einen Moment …</p>
+  <iframe id="rahmen" title="Startseite zum Bearbeiten" hidden></iframe>
 </main>
-
-<div class="speicherleiste" id="speicherleiste" hidden>
-  <p id="speicher-stand">Alles gespeichert</p>
-  <button class="knopf haupt" type="button" id="k-speichern" disabled>Speichern</button>
-</div>
 
 <div class="meldung" id="meldung" role="status" hidden></div>
 
-<dialog id="pw-fenster" class="fenster">
-  <form method="dialog" id="pw-form">
-    <h2>Passwort ändern</h2>
-    <label>Bisheriges Passwort<input type="password" id="pw-alt" autocomplete="current-password" required></label>
-    <label>Neues Passwort (mindestens 10 Zeichen)<input type="password" id="pw-neu" autocomplete="new-password" minlength="10" required></label>
-    <label>Neues Passwort wiederholen<input type="password" id="pw-neu2" autocomplete="new-password" minlength="10" required></label>
-    <p class="fehler" id="pw-fehler" hidden></p>
-    <div class="reihe">
-      <button class="knopf leise" type="button" id="pw-zu">Abbrechen</button>
-      <button class="knopf haupt" type="submit">Ändern</button>
-    </div>
+<dialog class="fenster" id="fenster">
+  <form method="dialog" id="fenster-form">
+    <h2 id="fenster-titel"></h2>
+    <div id="fenster-inhalt"></div>
+    <div class="reihe" id="fenster-knoepfe"></div>
   </form>
 </dialog>
 
-<script src="bearbeiten.js?v=2"></script>
+<script src="seite.js?v=1"></script>
 </body>
 </html>

@@ -1,0 +1,43 @@
+/* Bearbeitungsansicht: Leiste oben, darunter die echte Startseite im Rahmen */
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{display:flex;flex-direction:column;font:15px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:#1b1440;background:#13233F}
+.leiste{display:flex;align-items:center;gap:14px;padding:10px 16px;background:#fff;box-shadow:0 2px 14px rgba(0,0,0,.35);position:relative;z-index:2;flex-wrap:wrap}
+.leiste img{border-radius:50%}
+.titel{flex:1;min-width:240px;display:flex;flex-direction:column}
+.titel strong{font-size:17px}
+.titel span{color:#5f5878;font-size:13.5px}
+.knoepfe{display:flex;align-items:center;gap:10px}
+.stand{color:#5f5878;font-size:13.5px;min-width:150px;text-align:right}
+.stand.offen{color:#B0225A;font-weight:700}
+.neben{display:flex;gap:14px;align-items:center;font-size:13.5px}
+.neben a,.neben button{color:#5f5878;background:none;border:0;padding:0;font:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.neben a:hover,.neben button:hover{color:#1b1440}
+.knopf{border:0;border-radius:999px;padding:10px 18px;font:700 14.5px system-ui,sans-serif;background:#efeaf7;color:#1b1440;cursor:pointer}
+.knopf:hover:not(:disabled){background:#e2dbf0}
+.knopf:disabled{opacity:.45;cursor:default}
+.knopf.haupt{background:#E3337E;color:#fff}
+.knopf.haupt:hover:not(:disabled){background:#c92a6c}
+.knopf.weg{background:#fde7ec;color:#b01f48}
+.knopf.weg:hover:not(:disabled){background:#fbd3dd}
+.buehne{flex:1;position:relative;min-height:0}
+.buehne iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#13233F}
+.warten{color:#fff;text-align:center;margin-top:20vh;font-size:17px}
+.meldung{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:20;background:#1b1440;color:#fff;padding:12px 20px;border-radius:12px;box-shadow:0 6px 24px rgba(0,0,0,.4);font-weight:600;max-width:90vw}
+.meldung.schlecht{background:#b01f48}
+
+/* Fenster */
+.fenster{border:0;border-radius:18px;padding:0;width:min(560px,94vw);max-height:90vh;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.fenster::backdrop{background:rgba(10,6,30,.6)}
+.fenster form{padding:22px 24px 20px;display:flex;flex-direction:column;gap:12px}
+.fenster h2{margin:0;font-size:20px}
+.fenster label{display:flex;flex-direction:column;gap:5px;font-weight:700;font-size:13.5px;color:#5f5878}
+.fenster label small{font-weight:500}
+.fenster input,.fenster textarea{font:500 15.5px system-ui,sans-serif;color:#1b1440;border:2px solid #d3cce4;border-radius:10px;padding:9px 11px;background:#faf8ff}
+.fenster input:focus,.fenster textarea:focus{outline:none;border-color:#E3337E}
+.fenster .gross{width:100%;max-height:340px;object-fit:contain;background:#0e0a26;border-radius:12px;display:block}
+.fenster .leer{display:grid;place-items:center;height:160px;border:2px dashed #d3cce4;border-radius:12px;color:#5f5878}
+.fenster .reihe{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end;margin-top:4px}
+.fenster .reihe .links{margin-right:auto}
+.fenster .werkzeuge{display:flex;gap:8px;flex-wrap:wrap}
+.fenster .tipp{margin:0;color:#5f5878;font-size:13.5px}
