@@ -1422,3 +1422,7 @@ footer .rampe::before{content:'';position:absolute;left:0;right:0;top:-46px;heig
 .angebot .sternenhimmel{
   -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 40px,#000 94%,transparent 100%);
   mask-image:linear-gradient(180deg,transparent 0,#000 40px,#000 94%,transparent 100%)}
+
+/* ===== Ueberarbeitung 48 (06.12.2026): keine Sterne ueber der Buehne unten (Wunsch: «unten soll es keine Sterne haben»).
+   Kontakt hat weder blinkende Sterne (script.js sterne() ohne .kontakt) noch den festen Sternenhimmel (::before). Sterne gibt es nach oben erst wieder im Roten ueber den Medien. ===== */
+.kontakt::before{display:none}

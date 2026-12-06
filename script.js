@@ -576,7 +576,7 @@
   // jeder mit eigenem Takt – sie blitzen kurz auf und werden wieder schwach, wie echte Sterne. Stil in buehne.css «Ueberarbeitung 8».
   function sterne() {
     var FARBEN = ['255,255,255', '255,255,255', '255,236,200', '255,214,160', '255,200,225'];
-    ['.angebot', '.showgruppe', '.galerie', '.kontakt'].forEach(function (sel) {
+    ['.angebot', '.showgruppe', '.galerie'].forEach(function (sel) {
       var sec = document.querySelector(sel); if (!sec || sec.querySelector(':scope > .sternenhimmel')) return;
       var himmel = document.createElement('div'); himmel.className = 'sternenhimmel'; himmel.setAttribute('aria-hidden', 'true');
       var anzahl = Math.min(130, Math.max(18, Math.round(sec.offsetWidth * sec.offsetHeight / 16000)));
