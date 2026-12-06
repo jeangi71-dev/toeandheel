@@ -337,6 +337,23 @@
         ziel.textContent = z; ul.appendChild(li);
       });
     });
+    // Laufband: ein Stichwort pro Zeile, dazwischen Sterne (beide Hälften gleich, damit es nahtlos läuft)
+    Array.prototype.forEach.call(document.querySelectorAll('[data-laufband]'), function (band) {
+      var w = t[band.getAttribute('data-laufband')];
+      if (typeof w !== 'string') return;
+      var woerter = w.split(/\r?\n/).map(function (z) { return z.trim(); }).filter(Boolean);
+      if (!woerter.length) return;
+      var stern = band.querySelector('svg.star');
+      band.setAttribute('aria-label', 'Musikstile: ' + woerter.join(', '));
+      Array.prototype.forEach.call(band.querySelectorAll('.group > span'), function (sp) {
+        sp.textContent = '';
+        woerter.forEach(function (z) {
+          sp.appendChild(document.createTextNode(z + ' '));
+          if (stern) sp.appendChild(stern.cloneNode(true));
+          sp.appendChild(document.createTextNode(' '));
+        });
+      });
+    });
   }
 
   fetch('inhalte.json', { cache: 'no-cache' })

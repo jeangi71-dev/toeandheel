@@ -55,3 +55,8 @@
 ## Stand 06.12.2026 – Bearbeitungsseite heisst jetzt /admin/
 - Wunsch des Kunden: Der Ordner `bearbeiten/` heisst jetzt `admin/` (im Projekt und auf dem Server; Inhalt, `daten/`, Startcode und Sicherungen unverändert). Adresse für Nicole: https://toeandheel.ch/admin/. Die alte Adresse /bearbeiten/ leitet per `.htaccess` (Abschnitt «HTTPS (Toe & Heel)») auf /admin/ um. Dateinamen im Ordner (bearbeiten.js, bearbeiten.css) bleiben gleich.
 - Hochladen jetzt mit `admin` statt `bearbeiten` im tar-Befehl; `admin/daten/` nie überschreiben.
+
+## Stand 06.12.2026 – Knöpfe und Laufband bearbeitbar (Fassung 33)
+- Wunsch des Kunden: Nicole kann unter Texte → «Ganz oben» auch die Knöpfe ändern: `knopf_schnuppern` (rosa Knopf) und `knopf_show` (gilt für beide «Show buchen»-Knöpfe). Das Laufband unter dem Titel ist `laufband` (ein Stichwort pro Zeile; script.js setzt die Sterne dazwischen und füllt beide Hälften gleich, `data-laufband` in index.html).
+- Weiterhin fest: Menü, Werdegang, Telefon/E-Mail, Impressum, Datenschutz (Empfehlung: so lassen, dort geht leicht etwas kaputt).
+- Nicole hat am 06.12.2026 ihr Passwort festgelegt (zugang.php vorhanden, Startcode gelöscht). Ab jetzt ist inhalte.json auf dem Server die Wahrheit: vor jeder Änderung vom Server holen; neue Schlüssel nur hochladen, wenn die Prüfsumme der Serverdatei unverändert ist (sonst die Schlüssel in die Serverfassung einfügen).

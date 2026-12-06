@@ -14,10 +14,10 @@
 <link rel="apple-touch-icon" href="bilder/logo-192.png">
 <link rel="preload" href="schrift/bebas-neue.woff2" as="font" type="font/woff2" crossorigin>
 <script>document.documentElement.classList.add('js');</script>
-<link rel="stylesheet" href="buehne.css?v=32">
+<link rel="stylesheet" href="buehne.css?v=33">
 <script>
 /* Testphase: zeigt das Gerät eine ältere Fassung als der Server, lädt die Seite einmal frisch nach */
-(function(){var hier=32;try{fetch('version.json?'+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){
+(function(){var hier=33;try{fetch('version.json?'+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){
 if(d.version>hier&&!/[?&]neu=/.test(location.search)){location.replace(location.pathname+'?neu='+d.version+location.hash)}}).catch(function(){})}catch(e){}})();
 </script>
 </head>
@@ -56,8 +56,8 @@ if(d.version>hier&&!/[?&]neu=/.test(location.search)){location.replace(location.
         <h1 id="hero-title" data-t="kopf_titel">Entdecke deine Leidenschaft fürs <span class="hl">Stepptanzen!</span></h1>
         <p class="lead" data-t="kopf_text">Kurse für Kinder ab 9 Jahren und für Erwachsene, dazu die Showgruppe Toe &amp; Heel für deinen nächsten Anlass.</p>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="#kontakt" data-anliegen="schnuppern">Schnupperstunde anfragen</a>
-          <a class="btn btn-ghost" href="#kontakt" data-anliegen="show">Show buchen</a>
+          <a class="btn btn-primary" href="#kontakt" data-anliegen="schnuppern" data-t="knopf_schnuppern">Schnupperstunde anfragen</a>
+          <a class="btn btn-ghost" href="#kontakt" data-anliegen="show" data-t="knopf_show">Show buchen</a>
         </div>
       </div>
       <div class="hero-visual">
@@ -71,7 +71,7 @@ if(d.version>hier&&!/[?&]neu=/.test(location.search)){location.replace(location.
     </div>
   </section>
 
-  <div class="marquee" aria-label="Musikstile: Boogie-Woogie, Charleston, Klassik, Ländler, Irish">
+  <div class="marquee" data-laufband="laufband" aria-label="Musikstile: Boogie-Woogie, Charleston, Klassik, Ländler, Irish">
     <div class="track" aria-hidden="true">
       <div class="group"><span>Boogie-Woogie <svg class="star"><use href="#star"/></svg> Charleston <svg class="star"><use href="#star"/></svg> Klassik <svg class="star"><use href="#star"/></svg> Ländler <svg class="star"><use href="#star"/></svg> Irish <svg class="star"><use href="#star"/></svg></span></div>
       <div class="group"><span>Boogie-Woogie <svg class="star"><use href="#star"/></svg> Charleston <svg class="star"><use href="#star"/></svg> Klassik <svg class="star"><use href="#star"/></svg> Ländler <svg class="star"><use href="#star"/></svg> Irish <svg class="star"><use href="#star"/></svg></span></div>
@@ -166,7 +166,7 @@ if(d.version>hier&&!/[?&]neu=/.test(location.search)){location.replace(location.
           <li><svg class="star" aria-hidden="true"><use href="#star"/></svg><span>Bunte Vielfalt an Outfits</span></li>
           <li><svg class="star" aria-hidden="true"><use href="#star"/></svg><span>Viel Abwechslung: Boogie-Woogie, Charleston, Klassik, Ländler, Irish und vieles mehr</span></li>
         </ul>
-        <a class="btn btn-dark" href="#kontakt" data-anliegen="show">Show buchen</a>
+        <a class="btn btn-dark" href="#kontakt" data-anliegen="show" data-t="knopf_show">Show buchen</a>
       </div>
     </div>
   </section>
@@ -381,7 +381,7 @@ if(d.version>hier&&!/[?&]neu=/.test(location.search)){location.replace(location.
       <img src="bilder/logo.png" alt="Logo Toe &amp; Heel Hergiswil" loading="lazy" width="132" height="132">
       <div>
         <a class="logo" translate="no" href="#top">Toe <span>&amp;</span> Heel</a>
-        <p style="margin:6px 0 0"><small>Stepptanz in Hergiswil</small><small class="stand">Fassung 32</small></p>
+        <p style="margin:6px 0 0"><small>Stepptanz in Hergiswil</small><small class="stand">Fassung 33</small></p>
       </div>
     </div>
     <ul>
@@ -405,6 +405,6 @@ if(d.version>hier&&!/[?&]neu=/.test(location.search)){location.replace(location.
   </div>
 </dialog>
 
-<script src="script.js?v=32" defer></script>
+<script src="script.js?v=33" defer></script>
 </body>
 </html>

@@ -9,7 +9,7 @@
 
   // Welche Texte bearbeitet werden können (Schlüssel = data-t / data-tl in index.html)
   var TEXTE = [
-    ['Ganz oben', [['kopf_zeile', 'Kleine Zeile über dem Titel'], ['kopf_titel', 'Grosser Titel', 'Wörter zwischen zwei Sternchen werden farbig, z. B. *Stepptanzen!*', 2], ['kopf_text', 'Text unter dem Titel', '', 3]]],
+    ['Ganz oben', [['kopf_zeile', 'Kleine Zeile über dem Titel'], ['kopf_titel', 'Grosser Titel', 'Wörter zwischen zwei Sternchen werden farbig, z. B. *Stepptanzen!*', 2], ['kopf_text', 'Text unter dem Titel', '', 3], ['knopf_schnuppern', 'Knopf links (rosa)', 'Führt zum Kontaktformular'], ['knopf_show', 'Knopf «Show buchen»', 'Gilt für beide Knöpfe dieser Art (oben und bei der Showgruppe)'], ['laufband', 'Laufband unter dem Titel', 'Ein Stichwort pro Zeile – die Sterne dazwischen kommen von selbst', 5]]],
     ['Kurse', [['kurse_titel', 'Titel', 'Neue Zeile = Zeilenumbruch im Titel', 2], ['kurse_text', 'Text unter dem Titel', '', 3], ['ferienpass_titel', 'Kasten links: Titel'], ['ferienpass_text', 'Kasten links: Text', '', 2], ['ort_text', 'Trainingsort']]],
     ['Showgruppe', [['show_titel', 'Titel', '', 2], ['show_text', 'Text', '', 3], ['show_anlaesse', 'Anlässe', 'Ein Anlass pro Zeile', 5], ['show_punkte', 'Aufzählung mit Sternen', 'Ein Punkt pro Zeile', 4]]],
     ['Kursleitung', [['leitung_text', 'Text unter dem Namen', '', 3], ['leitung_zitat', 'Zitat', '', 3]]],
