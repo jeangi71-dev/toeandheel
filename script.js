@@ -483,7 +483,16 @@
       return zuRgb(c[0] + dreh, Math.min(1, c[1] * satz), l);
     }
     function hx(n) { return (n < 16 ? '0' : '') + n.toString(16); }
-    return FARB_VORLAGE.replace(/#([0-9A-Fa-f]{6})\b/g, function (m) {
+    // Akzentfarben (Knöpfe, Überschriften-Zeilen, Kursrahmen, Plakette, Hervorhebungen) im gleichen Farbabstand mitdrehen:
+    // Beim Logo-Rot ergibt das genau die heutigen Farben (Pink = Rot −21°, Gold = Rot +42°). Helligkeit bleibt, damit die Schrift lesbar bleibt.
+    var akzentSatz = Math.max(0.4, Math.min(1.2, satz));
+    function akzent(x) {
+      var c = zuHsl.apply(null, hexRgb(x)), n = zuRgb(c[0] + dreh, Math.min(1, c[1] * akzentSatz), c[2]);
+      return '#' + hx(n[0]) + hx(n[1]) + hx(n[2]);
+    }
+    var AKZENTE = { '--magenta': '#E0377F', '--magenta-deep': '#B0225A', '--magenta-shadow': '#6E1236', '--amber': '#E8C583', '--amber-deep': '#A9843F', '--turq': '#B79CFF', '--violet': '#8B6CF0' };
+    var wurzel = ':root{' + Object.keys(AKZENTE).map(function (k) { return k + ':' + akzent(AKZENTE[k]); }).join(';') + '}';
+    return wurzel + FARB_VORLAGE.replace(/#([0-9A-Fa-f]{6})\b/g, function (m) {
       var c = um.apply(null, hexRgb(m)); return '#' + hx(c[0]) + hx(c[1]) + hx(c[2]);
     }).replace(/rgba\((\d+),(\d+),(\d+),([\d.]+)\)/g, function (m, r, g, bl, a) {
       var c = um(+r, +g, +bl); return 'rgba(' + c.join(',') + ',' + a + ')';
