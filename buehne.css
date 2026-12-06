@@ -1426,3 +1426,11 @@ footer .rampe::before{content:'';position:absolute;left:0;right:0;top:-46px;heig
 /* ===== Ueberarbeitung 48 (06.12.2026): keine Sterne ueber der Buehne unten (Wunsch: «unten soll es keine Sterne haben»).
    Kontakt hat weder blinkende Sterne (script.js sterne() ohne .kontakt) noch den festen Sternenhimmel (::before). Sterne gibt es nach oben erst wieder im Roten ueber den Medien. ===== */
 .kontakt::before{display:none}
+
+/* ===== Ueberarbeitung 49 (06.12.2026): Scheinwerfer in warmen Farben statt Pink/Violett/Blau (Wunsch: Variante A «Bernstein»).
+   Bernstein, Koralle, Warmweiss, Gold, Pfirsich; der Kegel im Foto folgt dem vierten (Gold) bzw. am Handy dem mittleren (script.js farben). ===== */
+.hero .beam:nth-of-type(1),.hero .traverse i:nth-child(1){--c:#FFB46B}
+.hero .beam:nth-of-type(2),.hero .traverse i:nth-child(2){--c:#FF8A5C}
+.hero .beam:nth-of-type(3),.hero .traverse i:nth-child(3){--c:#FFE7C2}
+.hero .beam:nth-of-type(4),.hero .traverse i:nth-child(4){--c:#FFC98A}
+.hero .beam:nth-of-type(5),.hero .traverse i:nth-child(5){--c:#FF9E7A}
