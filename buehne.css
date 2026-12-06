@@ -1352,3 +1352,8 @@ html.gescrollt .site-head::after{opacity:1}
 /* 36 (v79): Lampenstange direkt an der Bandkante, kein doppelter Strich */
 .hero .traverse{top:-6px}
 @media (max-width:699px){ .hero .traverse{top:-6px} }
+/* 37 (v80): Stange sichtbarer (helles Metall, 8 px), dunkler Auslauf oben schwaecher */
+.hero .traverse{top:-4px}
+.hero .traverse::before{height:8px;border-radius:4px;background:linear-gradient(180deg,#c9c9d2,#7a7a86 35%,#34343c 75%,#141418);box-shadow:0 1px 0 rgba(255,210,140,.25),0 3px 6px rgba(0,0,0,.6)}
+.site-head::after{background:linear-gradient(180deg,rgba(48,0,3,.45),rgba(48,0,3,.25) 40%,rgba(48,0,3,.08) 72%,rgba(48,0,3,0))}
+@media (max-width:699px){ .hero .traverse{top:-4px} .site-head::after{background:linear-gradient(180deg,rgba(48,0,3,.45),rgba(48,0,3,.25) 40%,rgba(48,0,3,.08) 72%,rgba(48,0,3,0))} }
