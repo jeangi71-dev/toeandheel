@@ -1241,3 +1241,8 @@ body{background:#300003}
 @keyframes tv-an{0%,35%{transform:scale(1,.004);filter:brightness(6)}70%{transform:scale(1,1);filter:brightness(1.6)}100%{transform:none;filter:none}}
 @media (max-width:699px){ .tv-sender{top:12px;right:12px;font-size:13px} .tv-marke{top:12px;left:12px;font-size:11px} .tv-balken{right:34%;bottom:5%;padding:5px 9px 6px 10px} .tv-balken b{font-size:12px} .tv-balken small{font-size:10px;margin-top:1px} .tv-balken::after{height:3px} }
 @media (prefers-reduced-motion:reduce){ .tv-zeilen,.tv-rausch,.feature.in .pic img{animation:none!important} .tv-balken{transition:none} }
+
+/* ===== Ueberarbeitung 21 (06.12.2026): Kurs-Kacheln und Kontaktformular in Champagner statt Weiss (Wunsch: Variante A).
+   Warmer Verlauf Creme -> Gold, feiner goldener Rand; Eingabefelder hell-creme mit goldenem Rand. ===== */
+.angebot .course,form.kform{background:linear-gradient(170deg,#FFF6E4 0%,#F6E3BC 100%);box-shadow:0 0 0 1px rgba(232,197,131,.9),0 24px 44px -24px rgba(0,0,0,.65)}
+.kform input,.kform select,.kform textarea{background:#FFFBF2;border-color:#E2C28A}

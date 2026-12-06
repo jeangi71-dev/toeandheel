@@ -148,3 +148,7 @@
 
 ## Kontaktformular: «Show buchen» vorgewählt (Version 57, 06.12.2026)
 - Im Feld «Anliegen» steht «Show buchen» zuoberst und ist vorgewählt, danach «Schnuppern» und «Kurs». Die Knöpfe «Schnupperstunde anfragen» und «Show buchen» wählen das passende Anliegen weiterhin selbst vor (script.js). Wunsch von Jeangi.
+
+## Kurs-Kacheln und Kontaktformular in Champagner (Version 58, 06.12.2026)
+- Die drei Kurs-Kacheln (Angebot) und das Kontaktformular sind nicht mehr weiss, sondern haben einen warmen Verlauf von Creme zu Gold (#FFF6E4 → #F6E3BC) mit feinem goldenem Rand. Die Eingabefelder sind hell-creme (#FFFBF2) mit goldenem Rand. Stil: buehne.css «Ueberarbeitung 21». Die Farbwahl im Admin ändert diese Töne nicht, weil sie nur Rottöne umfärbt.
+- Gewählt von Jeangi: Variante A «Champagner», statt dunklem Bordeaux oder rotem Glas.
