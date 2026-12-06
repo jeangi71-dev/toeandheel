@@ -599,7 +599,7 @@
     var sec = document.querySelector('.galerie');
     if (!sec || sec.querySelector(':scope > .seitenlicht')) return;
     var HERZ = 'M12 21s-7-4.4-9.5-9C.8 8.6 2.6 4.5 6.5 4.5c2.2 0 3.6 1.3 4.5 2.6.9-1.3 2.3-2.6 4.5-2.6 3.9 0 5.7 4.1 4 7.5C19 16.6 12 21 12 21z';
-    var FARBEN = ['#FFC7D6', '#FFE7C2', '#FFFFFF', '#FF9FBA'];
+    var FARBEN = ['#FFB3C8', '#FFD98F', '#FFFFFF', '#FF8FB0', '#FFE3A6', '#FFC2A6'];   // v65: farbiger – Rosa, sanftes Gold, Weiss, kräftiges Rosa, Champagner, Pfirsich
     // v62 ruhiger: Herzen bleiben im Lichtkegel (meist zur Mitte hin), die meisten klein und zart, nur jedes sechste gross;
     // weiter weg von der Lampe werden sie schwächer.
     var anzahl = innerWidth < 700 ? 20 : 36, z = 7, h = '';
@@ -610,7 +610,7 @@
       var gross = k % 6 === 2, g = Math.round(gross ? 20 + r3 * 8 : 11 + r3 * 7);
       var hell = (1 - .45 * (y - 110) / 640) * (gross ? 1 : .9);
       h += '<i style="left:' + Math.round((r2 + r4 - 1) * y * .36) + 'px;top:' + Math.round(y) + 'px;--d:' + (8 + r1 * 4).toFixed(2) + 's;--v:' + (-k * 1.2 * 26 / anzahl).toFixed(1) + 's">' +
-        '<svg viewBox="0 0 24 24" width="' + g + '" height="' + g + '" style="opacity:' + hell.toFixed(2) + '"><path d="' + HERZ + '" fill="' + FARBEN[k % 4] + '"/></svg></i>';
+        '<svg viewBox="0 0 24 24" width="' + g + '" height="' + g + '" style="opacity:' + hell.toFixed(2) + '"><path d="' + HERZ + '" fill="' + FARBEN[k % 6] + '"/></svg></i>';
     }
     var box = document.createElement('div');
     box.className = 'seitenlicht'; box.setAttribute('aria-hidden', 'true');
