@@ -465,6 +465,23 @@
   }
   try { laufbandFuellen(); } catch (e) {}
   addEventListener('load', function () { try { laufbandFuellen(); } catch (e) {} });
+  // Unter Maus oder Finger läuft das Band langsam weiter (statt anzuhalten); Tempo wird weich angepasst, ohne Sprung.
+  function laufbandTempo(band, ziel) {
+    var tr = band.querySelector('.track'); if (!tr || !tr.getAnimations) return;
+    tr.getAnimations().forEach(function (a) {
+      var von = a.playbackRate, t0 = performance.now();
+      (function schritt(t) {
+        var f = Math.min(1, (t - t0) / 450), r = von + (ziel - von) * (1 - Math.pow(1 - f, 3));
+        if (a.updatePlaybackRate) a.updatePlaybackRate(r); else a.playbackRate = r;
+        if (f < 1) requestAnimationFrame(schritt);
+      })(t0);
+    });
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.marquee'), function (band) {
+    band.addEventListener('pointerenter', function () { laufbandTempo(band, 0.25); });
+    band.addEventListener('pointerleave', function () { laufbandTempo(band, 1); });
+    band.addEventListener('pointercancel', function () { laufbandTempo(band, 1); });
+  });
   var laufbandZeit;
   addEventListener('resize', function () { clearTimeout(laufbandZeit); laufbandZeit = setTimeout(function () { try { laufbandFuellen(); } catch (e) {} }, 200); });
 

@@ -1150,3 +1150,7 @@ body{background:#300003}
 .medien{background:linear-gradient(180deg,#4F0005 0,#8C0009 calc(var(--ueb) * 0.26),#D3402C calc(var(--ueb) * 0.52),#E6A372 calc(var(--ueb) * 0.76),#F1D6AA var(--ueb),#F7EAD0 100%)}
 .kontakt{background:linear-gradient(180deg,#F7EAD0 0,#ECC891 calc(var(--ueb) * 0.23),#DB7350 calc(var(--ueb) * 0.49),#CC2A22 calc(var(--ueb) * 0.74),#7F0008 var(--ueb),#300003 100%)}
 .kursleitung details.cv,.kursleitung .quote,.medien .press a{background:#FFF8EA}
+
+/* ===== Ueberarbeitung 14 (06.12.2026): Laufband haelt unter der Maus nicht mehr an, sondern laeuft langsam weiter (Wunsch).
+   Das Abbremsen macht script.js (laufbandLangsam, Tempo 0.25); «Bewegung reduzieren» haelt es weiterhin ganz an. ===== */
+.marquee:hover .track,.marquee:active .track{animation-play-state:running}

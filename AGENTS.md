@@ -119,3 +119,7 @@
 ## Helle Bereiche in Champagner (Version 49, 06.12.2026)
 - Kursleitung und Medien sowie die Übergänge zu Galerie und Kontakt sind Champagner (#F5E6C8 / #F7EAD0) statt fast weiss. Das Rot läuft über Orange und Gold dorthin. Die Kästen darin (Werdegang, Zitat, Presseberichte) sind #FFF8EA. Gewählt von Jeangi, Variante A aus Champagner, Honiggold und Roségold. buehne.css «Ueberarbeitung 13». Dieselben Verläufe stehen in script.js `FARB_VORLAGE`, sonst überschreibt eine gewählte Hintergrundfarbe sie wieder.
 - Bei einer frei gewählten Hintergrundfarbe bleibt Champagner gleich, weil die Farbwahl nur Rottöne umfärbt. Nur die Zwischentöne im Übergang drehen mit.
+
+## Laufband bremst statt anzuhalten (Version 50, 06.12.2026)
+- Unter Maus oder Finger hält das Laufband nicht mehr an. Es bremst in etwa 0,45 s weich auf ein Viertel des Tempos ab und beschleunigt beim Verlassen wieder: `laufbandTempo` in script.js über `updatePlaybackRate`, buehne.css «Ueberarbeitung 14». Mit «Bewegung reduzieren» steht es weiterhin still.
+- Why: Jeangi störte das Anhalten. Gewählt hat er «langsamer» statt «immer weiter» oder «so lassen».
