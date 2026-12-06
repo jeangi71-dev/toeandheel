@@ -1359,3 +1359,10 @@ html.gescrollt .site-head::after{opacity:1}
 @media (max-width:699px){ .hero .traverse{top:-4px} .site-head::after{background:linear-gradient(180deg,rgba(48,0,3,.45),rgba(48,0,3,.25) 40%,rgba(48,0,3,.08) 72%,rgba(48,0,3,0))} }
 /* 38 (v81): Stange matt schwarz statt Silber */
 .hero .traverse::before{background:linear-gradient(180deg,#3c3c42,#202024 40%,#0d0d10);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 1px 0 rgba(255,210,140,.18),0 3px 6px rgba(0,0,0,.7)}
+/* 39 (v82): Glitzer – Hauptstern plus drei kleine Sterne um den Bogen, funkeln abwechselnd */
+.hero-star{filter:drop-shadow(0 0 5px rgba(255,210,130,.75));animation:hero-glitzer 4.2s ease-in-out infinite;transform-origin:50% 50%}
+.hero-star.glitzer-b{left:94%;top:34%;width:22px;height:22px;animation-duration:3.4s;animation-delay:-1.3s}
+.hero-star.glitzer-c{left:-4%;top:70%;width:16px;height:16px;animation-duration:5s;animation-delay:-2.6s}
+.hero-star.glitzer-d{left:88%;top:4%;width:12px;height:12px;animation-duration:3.8s;animation-delay:-.6s}
+@keyframes hero-glitzer{0%,100%{opacity:.55;transform:scale(.82) rotate(0)}45%{opacity:.7;transform:scale(.9) rotate(0)}55%{opacity:1;transform:scale(1.15) rotate(15deg);filter:drop-shadow(0 0 5px rgba(255,235,180,1)) drop-shadow(0 0 14px rgba(255,190,90,.85))}70%{opacity:.75;transform:scale(.95) rotate(8deg)}}
+@media (prefers-reduced-motion:reduce){ .hero-star{animation:none;opacity:.85} }
