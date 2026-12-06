@@ -1158,3 +1158,17 @@ body{background:#300003}
 /* ===== Ueberarbeitung 15 (06.12.2026): mehr Luft zwischen Scheinwerfern und «Stepptanz · Hergiswil» (Variante B, +44 px).
    Die Zeile klebte seit den groesseren Strahlern (Ueberarbeitung 12) fast an den Torblenden. ===== */
 .hero{padding-top:clamp(108px,14vh,136px)}
+
+/* ===== Ueberarbeitung 16 (06.12.2026): Kegel im Foto so breit wie der Strahl darueber (Wunsch: «gleich gross»).
+   Gleicher Winkel wirkte schmaler, weil die weichen Raender auf dem dunklen Vorhang verschwinden – darum hier 58 statt 46 Grad
+   und kraeftigere Raender; Mitte bleibt senkrecht (151 + 29 = 180 Grad). ===== */
+.hero-visual .arch::after{
+  background:conic-gradient(from 151deg at 50% calc(var(--oy,-140px) + 240px),
+    transparent 0deg,
+    color-mix(in srgb,var(--fc,#FF7AB6) 38%,transparent) 7deg,
+    color-mix(in srgb,var(--fc,#FF7AB6) 58%,rgba(255,240,230,.5)) 14deg,
+    color-mix(in srgb,var(--fc,#FF7AB6) 45%,rgba(255,246,236,.75)) 29deg,
+    color-mix(in srgb,var(--fc,#FF7AB6) 58%,rgba(255,240,230,.5)) 44deg,
+    color-mix(in srgb,var(--fc,#FF7AB6) 38%,transparent) 51deg,
+    transparent 58deg,transparent 360deg);
+  opacity:.72;mix-blend-mode:screen}

@@ -126,3 +126,7 @@
 
 ## Mehr Luft unter den Strahlern (Version 51, 06.12.2026)
 - Der Kopf hat oben `padding-top: clamp(108px, 14vh, 136px)` (vorher 64–92 px), buehne.css «Ueberarbeitung 15». So hängen die Strahler frei über «Stepptanz · Hergiswil». Variante B (+44 px), gewählt von Jeangi. Am Handy (375×812) bleiben die Knöpfe ohne Scrollen sichtbar.
+
+## Kegel im Foto so breit wie der Strahl (Version 52, 06.12.2026)
+- `.hero-visual .arch::after` hat 58 statt 46 Grad (from 151deg, die Mitte bleibt senkrecht), kräftigere Ränder, `opacity:.72` und `mix-blend-mode:screen` wie die Kegel draussen. buehne.css «Ueberarbeitung 16».
+- Why: Bei gleichem Winkel wirkte der Kegel im Foto schmaler, weil die weichen Ränder auf dem dunklen Vorhang verschwanden.
