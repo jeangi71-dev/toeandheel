@@ -159,3 +159,5 @@
 - Farben zufällig: Licht, Rosa, Gold, Flieder, Himmelblau. Grösse: Massstab 0,6–1 je nach Fensterbreite (bewusst kleiner als in der Vorschau, Wunsch).
 - Erst wenn die Galerie im Bild ist (1,2 s danach), danach höchstens alle 25–40 s, nach Verlassen frühestens 15 s später wieder. Nicht bei «Bewegung reduzieren» und nicht in der Bearbeitungsansicht. Eigenes SVG (`.herzfalter`, z-index 40, unter der Kopfleiste) wird nach jedem Flug entfernt.
 - Abgelehnt: Seifenblasen-Herz, Traumherzen quer über die Seite, Falter mit normalen Flügelformen, zu «offizielles» symmetrisches Zusammentreffen.
+
+- Ebenfalls abgelehnt (06.12.2026): Steppspuren beim Scrollen und Scheinwerfer, der die Galerie-Fotos absucht (als Vorschau gezeigt). Applaus-Knopf, lebende Fotos und Vorhang-Überschriften wurden nicht gewählt.
