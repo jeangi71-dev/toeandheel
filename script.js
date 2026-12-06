@@ -680,3 +680,29 @@
   function spaeter() { (window.requestIdleCallback || function (f) { setTimeout(f, 300); })(vorbereiten); }
   if (document.readyState === 'complete') spaeter(); else addEventListener('load', spaeter);
 })();
+
+// Ganze Seite in Ruhepausen vorladen (Wunsch: «wenn die Seite stillsteht, alles schoen vorladen»):
+// nach dem Laden der Seite holt und entpackt das Skript ein Foto nach dem anderen, von oben nach unten,
+// aber nur solange niemand scrollt (Pause, sobald gescrollt wird; weiter nach 0.4 s Ruhe). So muss beim Scrollen nichts mehr geladen werden.
+(function () {
+  var letzterScroll = 0, laeuft = false;
+  addEventListener('scroll', function () { letzterScroll = Date.now(); }, { passive: true });
+  function ruhig(f) {
+    var warte = 400 - (Date.now() - letzterScroll);
+    if (warte > 0) return setTimeout(function () { ruhig(f); }, warte + 50);
+    (window.requestIdleCallback || function (g) { setTimeout(g, 50); })(f, { timeout: 1500 });
+  }
+  function naechstes() {
+    var bilder = Array.prototype.filter.call(document.images, function (im) { return !im._vorgeladen && im.src; });
+    var im = bilder[0];
+    if (!im) { laeuft = false; return; }
+    im._vorgeladen = true;
+    im.loading = 'eager'; im.decoding = 'async';
+    var fertig = function () { ruhig(naechstes); };
+    if (im.decode) im.decode().then(fertig, fertig); else if (im.complete) fertig(); else { im.addEventListener('load', fertig); im.addEventListener('error', fertig); }
+  }
+  function start() { if (laeuft) return; laeuft = true; ruhig(naechstes); }
+  if (document.readyState === 'complete') setTimeout(start, 800); else addEventListener('load', function () { setTimeout(start, 800); });
+  // Galerie und Kurse werden spaeter aus inhalte.json aufgebaut: neue Bilder ebenfalls einreihen
+  setTimeout(start, 4000); setTimeout(start, 9000);
+})();
