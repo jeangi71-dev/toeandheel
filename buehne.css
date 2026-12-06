@@ -1500,3 +1500,23 @@ footer .rampe::before{content:'';position:absolute;left:0;right:0;top:-46px;heig
 .marquee{contain:paint;isolation:isolate}
 .marquee .track{will-change:transform;backface-visibility:hidden;-webkit-backface-visibility:hidden;animation-name:slide3d}
 @keyframes slide3d{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
+
+/* ===== Ueberarbeitung 58 (06.12.2026): Galerie ruckelte am Handy beim Hoch- und Runterscrollen (Grafikprozessor ueberlastet).
+   Dort liefen gleichzeitig 114 Bewegungen, 22 Weichzeichner, 7 Mischmodus-Flaechen und 8 Masken. Am Handy:
+   – Herzen ohne drop-shadow (der Schatten wurde bei jeder Drehung neu berechnet), Strahler-Bild ohne drop-shadow
+   – alle Scheinwerfer-Kegel und Lichtflaechen ohne Mischmodus und ohne blur
+   – grosse Flaechen-Animationen der Bereiche (Nordlicht, Funkeln, Lichtatmen, TV-Zeilen) stehen still.
+   Sterne, Herzen und Scheinwerfer bewegen sich weiter. Computer unveraendert. ===== */
+@media (max-width:699px){
+  .seitenlicht svg,.seitenlicht .lampe{filter:none}
+  .stage-fx::before{filter:none;mix-blend-mode:normal}
+  .stage-fx .beam,.seitenlicht .kegel{mix-blend-mode:normal}
+  section::before,section::after{animation:none}
+  .medien .tv-zeilen{animation:none;mix-blend-mode:normal}
+}
+
+/* 59 (v110): Handy – Galerie-Schimmer und Funkel-Fläche wirklich still (spezifischer als die Galerie-Regeln) */
+@media (max-width:699px){
+  .galerie::before,.galerie::after,.showgruppe::before,.showgruppe::after,.angebot::before,.angebot::after{animation:none}
+  .galerie::after{mix-blend-mode:normal;opacity:.6}
+}
