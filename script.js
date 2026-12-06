@@ -204,7 +204,7 @@
   if (!fx || !bogen) return;
   var kegel = fx.querySelectorAll('.beam'), lampen = fx.querySelectorAll('.traverse i');
   if (kegel.length < 5 || lampen.length < 5) return;
-  var LINSE = 53, farben = ['', '', '#FFE7C2', '#FF7AB6'];
+  var LINSE = 40, farben = ['', '', '#FFE7C2', '#FF7AB6'];
 
   function ausrichten() {
     var f = fx.getBoundingClientRect(), b = bogen.getBoundingClientRect();
@@ -245,6 +245,9 @@
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(ausrichten);
   setTimeout(ausrichten, 600);
   setTimeout(ausrichten, 2000);
+  // das Foto gleitet beim Laden 14 px hoch (rise): danach neu messen, sonst sitzt die Spitze im Foto zu tief
+  var huelle = bogen.closest('.hero-visual');
+  if (huelle) huelle.addEventListener('animationend', function (e) { if (e.target === huelle) ausrichten(); });
 })();
 
 // Inhalte aus inhalte.json: Kurse, Galerie und Medienberichte lassen sich über die Bearbeitungs-Oberfläche ändern.

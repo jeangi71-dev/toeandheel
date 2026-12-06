@@ -1401,3 +1401,17 @@ footer .rampe::before{content:'';position:absolute;left:0;right:0;top:-46px;heig
 /* 45 (v89): Lichtkegel haengt fest an der Lampe – gleicher Drehpunkt wie der Strahler (Aufhaengung oben, y = 5 px im Buehnenbereich),
    Spitze des Kegels in der Linse (y = 40 px). Vorher drehte der Kegel um einen anderen Punkt und begann 7 px unter der Lampe. */
 .hero .stage-fx .beam,.hero .beam{top:40px;height:calc(100% - 40px);transform-origin:50% -35px}
+
+/* ===== Ueberarbeitung 46 (06.12.2026): Kegel im Foto setzt den Strahl darueber genau fort (Wunsch: «fliessender Uebergang»).
+   Seit Block 45 liegt die Linse bei 40 px (script.js LINSE = 40) und der Drehpunkt 35 px darueber. Der Kegel im Foto hat dieselbe Spitze (--oy),
+   denselben Drehpunkt (--oy − 35 px) und denselben Winkel wie der Kegel oben (157 Grad, 46 Grad breit), damit die Raender an der Bogenkante weiterlaufen. ===== */
+.hero-visual .arch::after{
+  transform-origin:50% calc(var(--oy,-140px) + 205px);
+  background:conic-gradient(from 157deg at 50% calc(var(--oy,-140px) + 240px),
+    transparent 0deg,
+    color-mix(in srgb,var(--fc,#FF7AB6) 40%,transparent) 5deg,
+    color-mix(in srgb,var(--fc,#FF7AB6) 62%,rgba(255,240,230,.5)) 11deg,
+    color-mix(in srgb,var(--fc,#FF7AB6) 50%,rgba(255,246,236,.75)) 23deg,
+    color-mix(in srgb,var(--fc,#FF7AB6) 62%,rgba(255,240,230,.5)) 35deg,
+    color-mix(in srgb,var(--fc,#FF7AB6) 40%,transparent) 41deg,
+    transparent 46deg,transparent 360deg)}
