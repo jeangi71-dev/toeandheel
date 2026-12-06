@@ -477,14 +477,15 @@
     '.angebot{background:linear-gradient(180deg,#820009 0,#92000A 260px,#B0000C 100%)}' +
     '.angebot::before{background:radial-gradient(ellipse 46% 56% at -6% 46%,rgba(255,24,39,.50),rgba(255,24,39,.16) 45%,transparent 72%),radial-gradient(ellipse 46% 56% at 106% 58%,rgba(255,124,133,.48),rgba(255,124,133,.15) 45%,transparent 72%)}' +
     '.showgruppe{background:linear-gradient(180deg,#B0000C 0,#B3000C 240px,#B2000C 70%,#B1000C 100%)}' +
-    '.kursleitung{background:linear-gradient(180deg,#B1000C 0,#E10F1D calc(var(--ueb) * .27),#E14B55 calc(var(--ueb) * .53),#DDB3BC calc(var(--ueb) * .78),#F3DFDB var(--ueb),#FBEEE4 100%)}' +
-    '.galerie{background:linear-gradient(180deg,#FBEEE4 0,#EBCBCF calc(var(--ueb) * .23),#D56E75 calc(var(--ueb) * .49),#D02A35 calc(var(--ueb) * .74),#890009 var(--ueb),#4F0005 100%)}' +
+    '.kursleitung{background:linear-gradient(180deg,#B1000C 0,#D5241A calc(var(--ueb) * 0.27),#DE7048 calc(var(--ueb) * 0.53),#E8B985 calc(var(--ueb) * 0.78),#F0D8AE var(--ueb),#F5E6C8 100%)}' +
+    '.galerie{background:linear-gradient(180deg,#F5E6C8 0,#EBCB98 calc(var(--ueb) * 0.23),#D9734D calc(var(--ueb) * 0.49),#CF2A26 calc(var(--ueb) * 0.74),#890009 var(--ueb),#4F0005 100%)}' +
     '.galerie::after{background:radial-gradient(ellipse 34% 46% at 24% 50%,rgba(255,124,133,.34),transparent 70%),radial-gradient(ellipse 30% 40% at 52% 42%,rgba(255,24,39,.26),transparent 70%),radial-gradient(ellipse 34% 46% at 80% 56%,rgba(120,220,210,.16),transparent 70%)}' +
-    '.medien{background:linear-gradient(180deg,#4F0005 0,#8C0009 calc(var(--ueb) * .26),#D32C37 calc(var(--ueb) * .52),#E48188 calc(var(--ueb) * .76),#F8CCCF var(--ueb),#FAE8E9 100%)}' +
+    '.medien{background:linear-gradient(180deg,#4F0005 0,#8C0009 calc(var(--ueb) * 0.26),#D3402C calc(var(--ueb) * 0.52),#E6A372 calc(var(--ueb) * 0.76),#F1D6AA var(--ueb),#F7EAD0 100%)}' +
     '.feature{background:radial-gradient(ellipse 80% 50% at 0% 0%,rgba(255,24,39,.3),transparent 70%),linear-gradient(160deg,#870009 0%,#4E0005 100%)}' +
-    '.kontakt{background:linear-gradient(180deg,#FAE8E9 0,#F4BABE calc(var(--ueb) * .23),#DB6970 calc(var(--ueb) * .49),#CC1E2A calc(var(--ueb) * .74),#7F0008 var(--ueb),#300003 100%)}' +
+    '.kontakt{background:linear-gradient(180deg,#F7EAD0 0,#ECC891 calc(var(--ueb) * 0.23),#DB7350 calc(var(--ueb) * 0.49),#CC2A22 calc(var(--ueb) * 0.74),#7F0008 var(--ueb),#300003 100%)}' +
     '.kontakt::after{background:radial-gradient(ellipse 44% 38% at 28% 68%,rgba(255,24,39,.30),transparent 72%),radial-gradient(ellipse 38% 34% at 76% 70%,rgba(255,196,150,.22),transparent 72%)}' +
-    '.page{background:radial-gradient(circle 420px at 88% 16%,rgba(255,24,39,.20),transparent 70%),radial-gradient(circle 420px at 6% 62%,rgba(255,93,104,.24),transparent 70%),linear-gradient(180deg,#4E0005 0%,#92000A 42%,#6B0007 82%,#300003 100%)}';
+    '.page{background:radial-gradient(circle 420px at 88% 16%,rgba(255,24,39,.20),transparent 70%),radial-gradient(circle 420px at 6% 62%,rgba(255,93,104,.24),transparent 70%),linear-gradient(180deg,#4E0005 0%,#92000A 42%,#6B0007 82%,#300003 100%)}' +
+    '.kursleitung details.cv,.kursleitung .quote,.medien .press a{background:#FFF8EA}';
   function zuHsl(r, g, b) {
     r /= 255; g /= 255; b /= 255;
     var max = Math.max(r, g, b), min = Math.min(r, g, b), l = (max + min) / 2, h = 0, s = 0, d;
