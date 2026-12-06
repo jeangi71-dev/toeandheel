@@ -73,3 +73,8 @@
 - Nicole hat ein eigenes Infomaniak-Konto (Organisation «Toe&Heel Hergiswil»). Dort ist noch nichts bestellt.
 - Das Webhosting in Jean-Claudes Konto ist noch in der Gratis-Testphase und lässt sich deshalb nicht übertragen («Produkte in der Testphase können nicht übertragen werden»). Ein neues Webhosting für toeandheel.ch in Nicoles Konto lehnt der Shop ab, solange Name und Hosting bei Jean-Claude liegen.
 - Entscheid: Jean-Claude bezahlt im Dezember das erste Jahr (automatische Verlängerung, Twint). Nach seinen Ferien im Februar 2027 werden Webhosting und Name toeandheel.ch per «Produktübertragung» an Nicoles Konto übertragen – ohne Umzug der Dateien. scharz-service.ch und dummkopf.ch bleiben bei Jean-Claude.
+- Nachtrag 06.12.2026: Auch Nicoles Zugriff auf Jean-Claudes Infomaniak-Konto (Einladung) entfällt vorerst – alles zur Übergabe passiert im Februar 2027.
+
+## Stand 06.12.2026 – Hintergrund Weinrot (Fassung 35)
+- Wunsch von Nicole: Hintergrund im Rot des Logos statt Violett, aber nicht grell. Gewählt: Variante «B – Weinrot» (dunkel, ruhig). Umgesetzt als Block «Ueberarbeitung 5» am Ende von buehne.css: nur Hintergründe (Abschnitte, Kopf, Fuss, Laufband, Medien-Kasten, Textseiten, --stage-Variablen). Scheinwerfer, Fotos, Schrift, Knöpfe unverändert.
+- Die Farben entstanden per Farbton-Verschiebung der bisherigen Violett-Töne Richtung Logo-Rot (Farbton ca. 4°, Sättigung etwas gesenkt). Bei weiteren Farbwünschen diesen Block anpassen, nicht die älteren Überarbeitungen.

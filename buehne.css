@@ -1047,3 +1047,22 @@ footer .stand{display:block;margin-top:6px;font-size:12px;opacity:.5}
   mask-image:linear-gradient(180deg,#000 0,rgba(0,0,0,.8) 44%,rgba(0,0,0,.3) 60%,transparent 70%);
   transform-origin:50% calc(var(--oy,-140px) + 240px);
 }
+
+/* ===== Ueberarbeitung 5 (06.12.2026): Hintergrund Weinrot statt Violett – Wunsch von Nicole, Ton aus dem Logo-Rot, dunkel und ruhig.
+   Nur Hintergruende; Scheinwerfer, Fotos, Schrift und Knoepfe unveraendert. ===== */
+:root{--stage:#2F1319;--stage-deep:#1D0C0F;--stage-lift:#461F27}
+body{background:#1D0C0F}
+.site-head,nav.main,footer{background:#1D0C0F}
+.hero{background:linear-gradient(180deg,#2F1319 0%,#4B1A25 60%,#521C28 100%)}
+.marquee{background:#521C28}
+.angebot{background:linear-gradient(180deg,#521C28 0,#5C202C 260px,#6E2735 100%)}
+.angebot::before{background:radial-gradient(ellipse 46% 56% at -6% 46%,rgba(211,68,69,.50),rgba(211,68,69,.16) 45%,transparent 72%),radial-gradient(ellipse 46% 56% at 106% 58%,rgba(245,134,162,.48),rgba(245,134,162,.15) 45%,transparent 72%)}
+.showgruppe{background:linear-gradient(180deg,#6E2735 0,#702835 240px,#6D2A33 70%,#6A2C32 100%)}
+.kursleitung{background:linear-gradient(180deg,#6A2C32 0,#884347 calc(var(--ueb) * .27),#B3797A calc(var(--ueb) * .53),#DDB3BC calc(var(--ueb) * .78),#F3DFDB var(--ueb),#FBEEE4 100%)}
+.galerie{background:linear-gradient(180deg,#FBEEE4 0,#EBCBCF calc(var(--ueb) * .23),#B58E90 calc(var(--ueb) * .49),#854F58 calc(var(--ueb) * .74),#53212B var(--ueb),#301319 100%)}
+.galerie::after{background:radial-gradient(ellipse 34% 46% at 24% 50%,rgba(245,134,162,.34),transparent 70%),radial-gradient(ellipse 30% 40% at 52% 42%,rgba(211,68,69,.26),transparent 70%),radial-gradient(ellipse 34% 46% at 80% 56%,rgba(120,220,210,.16),transparent 70%)}
+.medien{background:linear-gradient(180deg,#301319 0,#55222C calc(var(--ueb) * .26),#89525C calc(var(--ueb) * .52),#C69FA5 calc(var(--ueb) * .76),#EADADC var(--ueb),#F4EEEE 100%)}
+.feature{background:radial-gradient(ellipse 80% 50% at 0% 0%,rgba(211,68,69,.3),transparent 70%),linear-gradient(160deg,#51212B 0%,#2F1319 100%)}
+.kontakt{background:linear-gradient(180deg,#F4EEEE 0,#E2CCCF calc(var(--ueb) * .23),#B88C93 calc(var(--ueb) * .49),#804751 calc(var(--ueb) * .74),#4E1E28 var(--ueb),#1D0C0F 100%)}
+.kontakt::after{background:radial-gradient(ellipse 44% 38% at 28% 68%,rgba(211,68,69,.30),transparent 72%),radial-gradient(ellipse 38% 34% at 76% 70%,rgba(255,196,150,.22),transparent 72%)}
+.page{background:radial-gradient(circle 420px at 88% 16%,rgba(211,68,69,.20),transparent 70%),radial-gradient(circle 420px at 6% 62%,rgba(230,118,141,.24),transparent 70%),linear-gradient(180deg,#2F1319 0%,#5C202C 42%,#421922 82%,#1D0C0F 100%)}
