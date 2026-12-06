@@ -99,3 +99,7 @@
 
 ## Stand 06.12.2026 – Galerie-Fotos mit Goldrand (Fassung 44)
 - Wunsch: Galerie-Fotos hatten kaum Schatten. Gewählt Variante «A – Feiner Goldrand»: 1,5 px Goldlinie (--amber) und weicher dunkler Schatten nach unten. CSS «Ueberarbeitung 9» am Ende von buehne.css.
+
+## Scheinwerfer schwenken mit (Version 45, 06.12.2026)
+- Die Scheinwerfer an der Traverse (`.hero .traverse i`) kippen im gleichen Takt wie ihr Lichtkegel (`.hero .beam`). Beide nutzen `@keyframes schwenken` mit `--dauer`/`--verzug` je Nummer und drehen um die Halterung an der Traverse (Strahler `transform-origin:50% 26%`, Kegel `50% -26px`). Der Kegel im Foto dreht um denselben Punkt (`--oy + 214px`). buehne.css «Ueberarbeitung 10». Variante A «Mitschwenken», gewählt von Jeangi; B (auf der Schiene fahren) und C (Lichtshow) wurden verworfen.
+- Why: Bisher bewegte sich nur das Licht, die Strahler standen still, und das wirkte unnatürlich.
