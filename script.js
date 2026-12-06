@@ -204,7 +204,7 @@
   if (!fx || !bogen) return;
   var kegel = fx.querySelectorAll('.beam'), lampen = fx.querySelectorAll('.traverse i');
   if (kegel.length < 5 || lampen.length < 5) return;
-  var LINSE = 40, farben = ['', '', '#FFE7C2', '#FFC98A'];
+  var LINSE = 40, farben = ['', '', '#D9785F', '#D9785F'];
 
   function ausrichten() {
     var f = fx.getBoundingClientRect(), b = bogen.getBoundingClientRect();

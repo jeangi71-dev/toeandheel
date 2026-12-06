@@ -1441,3 +1441,13 @@ footer .rampe::before{content:'';position:absolute;left:0;right:0;top:-46px;heig
 .hero .stage-fx .beam:nth-of-type(3){opacity:.28}
 .hero-visual .arch::after{opacity:.52}
 .hero-visual .arch::before{opacity:.75}
+
+/* ===== Ueberarbeitung 51 (06.12.2026): Scheinwerfer etwas unterschiedlicher, weiter warm (Wunsch: «nicht zu fest, aber ein bisschen»).
+   Orange, Koralle, Warmweiss, Kupfer, Honiggold. Der Scheinwerfer ueber dem Foto (PC: vierter, Handy: mittlerer) ist Kupfer –
+   dunkler, damit das Foto nicht so stark beleuchtet wird; der Kegel im Foto folgt (script.js farben). ===== */
+.hero .beam:nth-of-type(1),.hero .traverse i:nth-child(1){--c:#FFA05A}
+.hero .beam:nth-of-type(2),.hero .traverse i:nth-child(2){--c:#FF6F61}
+.hero .beam:nth-of-type(3),.hero .traverse i:nth-child(3){--c:#FFE2B0}
+.hero .beam:nth-of-type(4),.hero .traverse i:nth-child(4){--c:#D9785F}
+.hero .beam:nth-of-type(5),.hero .traverse i:nth-child(5){--c:#FFC870}
+@media (max-width:699px){ .hero .beam:nth-of-type(3),.hero .traverse i:nth-child(3){--c:#D9785F} }
