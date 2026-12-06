@@ -241,7 +241,9 @@
 
   ausrichten();
   window.addEventListener('load', ausrichten);
-  window.addEventListener('resize', ausrichten);
+  // nur bei echter Breitenaenderung neu messen: am Handy feuert resize auch, wenn beim Scrollen die Adressleiste ein-/ausfaehrt
+  var breite = innerWidth;
+  window.addEventListener('resize', function () { if (innerWidth !== breite) { breite = innerWidth; ausrichten(); } });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(ausrichten);
   setTimeout(ausrichten, 600);
   setTimeout(ausrichten, 2000);
@@ -481,12 +483,14 @@
     });
   }
   Array.prototype.forEach.call(document.querySelectorAll('.marquee'), function (band) {
-    band.addEventListener('pointerenter', function () { laufbandTempo(band, 0.25); });
+    // nur mit der Maus: am Handy beruehrt der Finger das Band beim Scrollen, das Tempo-Umschalten liess es ruckeln
+    band.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') laufbandTempo(band, 0.25); });
     band.addEventListener('pointerleave', function () { laufbandTempo(band, 1); });
     band.addEventListener('pointercancel', function () { laufbandTempo(band, 1); });
   });
   var laufbandZeit;
-  addEventListener('resize', function () { clearTimeout(laufbandZeit); laufbandZeit = setTimeout(function () { try { laufbandFuellen(); } catch (e) {} }, 200); });
+  var laufbandBreite = innerWidth;
+  addEventListener('resize', function () { if (innerWidth === laufbandBreite) return; laufbandBreite = innerWidth; clearTimeout(laufbandZeit); laufbandZeit = setTimeout(function () { try { laufbandFuellen(); } catch (e) {} }, 200); });
 
   // Hintergrundfarbe (texte.hintergrund_farbe, z. B. "#1E3A8A"): Die roten Hintergründe aus buehne.css («Ueberarbeitung 5»)
   // werden auf den gewählten Farbton umgefärbt. Helle Übergänge bleiben hell, dunkle bleiben dunkel (weisse Schrift bleibt lesbar).

@@ -1466,3 +1466,15 @@ footer .rampe::before{content:'';position:absolute;left:0;right:0;top:-46px;heig
 /* ===== Ueberarbeitung 53 (06.12.2026): Strahler ganz rechts kraeftigeres Blau statt Honig (Wunsch: Vorschau 3) – die zwei rechten waren gleichfarbig. ===== */
 .hero .beam:nth-of-type(5),.hero .traverse i:nth-child(5){--c:#7FB2FF}
 .hero .stage-fx .beam:nth-of-type(5){opacity:.6}
+
+/* ===== Ueberarbeitung 54 (06.12.2026): Scrollen am Handy beim Laufband ruckelte; Scheinwerfer am Handy zu grell.
+   script.js misst Scheinwerfer/Laufband nur noch bei echter Breitenaenderung neu (nicht bei ein-/ausfahrender Adressleiste) und
+   bremst das Laufband nur unter der Maus. Sterne ohne will-change (über 200 Einzelebenen belasteten das Scrollen).
+   Handy: Kegel oben und im Foto deutlich schwaecher. ===== */
+.stern{will-change:auto}
+@media (max-width:699px){
+  .hero .stage-fx .beam{opacity:.26}
+  .hero .stage-fx .beam:nth-of-type(3){opacity:.22}
+  .hero .stage-fx .beam:nth-of-type(5){opacity:.34}
+  .hero-visual .arch::after{opacity:.4}
+}
