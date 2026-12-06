@@ -257,6 +257,8 @@
 (function () {
   if (!document.getElementById('galerie') || !window.fetch) return;
   function el(art, klasse, inhalt) { var e = document.createElement(art); if (klasse) e.className = klasse; if (inhalt) e.textContent = inhalt; return e; }
+  // Galerie-Kacheln zeigen die kleine Version (bilder/klein/, 800 px); das grosse Foto oeffnet erst beim Antippen
+  function kleinPfad(p) { return /^bilder\/[^\/]+$/.test(p) ? p.replace(/^bilder\//, 'bilder/klein/') : p; }
   function pfad(w) { return String(w || '').replace(/^\/+/, ''); }           // immer relativ, damit es unter jeder Adresse stimmt
   function zeit(t) { return String(t || '').replace(/ Uhr$/, '\u00a0Uhr'); }
   var farben = ['var(--tomato)', 'var(--night)', 'var(--mustard)'];
@@ -324,7 +326,8 @@
         if (ed) li.setAttribute('data-foto', i + '.' + n);
         formSetzen(li, f.form);
         knopf.type = 'button'; knopf.setAttribute('data-full', pfad(f.bild));
-        im.src = pfad(f.bild); im.alt = f.beschreibung || a.titel || 'Foto'; im.loading = 'lazy'; im.decoding = 'async';
+        im.src = kleinPfad(pfad(f.bild)); im.alt = f.beschreibung || a.titel || 'Foto'; im.loading = 'lazy'; im.decoding = 'async';
+        im.onerror = function () { this.onerror = null; this.src = pfad(f.bild); };   // fehlt die kleine Version: Original
         knopf.appendChild(im); li.appendChild(knopf); liste.appendChild(li);
       });
       ort.appendChild(liste);

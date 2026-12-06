@@ -121,6 +121,7 @@ function inhaltePruefen(array $d): array {
   return $aus;
 }
 
+require_once __DIR__ . '/kleinbild.php';
 function dateiname(string $vorsatz, string $endung): string { return $vorsatz . '-' . date('Ymd-His') . '-' . bin2hex(random_bytes(3)) . '.' . $endung; }
 
 // ---------- Abläufe ----------
@@ -214,6 +215,7 @@ switch ($aktion) {
       if (!move_uploaded_file($d['tmp_name'], $ziel)) fehler('Das Foto konnte nicht gespeichert werden.', 500);
     }
     @chmod($ziel, 0644);
+    kleinbild($ziel, $name);
     antwort(['ok' => true, 'pfad' => 'bilder/' . $name]);
 
   case 'passwort':
