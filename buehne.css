@@ -1131,3 +1131,14 @@ body{background:#300003}
 .showgruppe .sternenhimmel{
   -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 12%,#000 90%,transparent 100%);
   mask-image:linear-gradient(180deg,transparent 0,#000 12%,#000 90%,transparent 100%)}
+
+/* ===== Ueberarbeitung 12 (06.12.2026): echte schwarze Buehnenstrahler statt Haengelampen – Variante C «Stufenlinse mit Klappen».
+   Bild strahler.svg (Klemme, Buegel, Gehaeuse mit Kuehlrippen, Torblenden). Masse bei 54 px Breite: Klemme auf der Traverse,
+   Drehpunkt 27.5 px unter der Oberkante des Strahlers (Seite: 36 px), Linse bei 44.75 px (Seite: 53 px). Kegel beginnen an der Linse
+   und drehen um denselben Punkt; der Kegel im Foto ebenso (script.js LINSE = 53). ===== */
+.hero .traverse{height:72px}
+.hero .traverse i{top:8.5px;width:54px;height:59px;margin-left:-27px;transform-origin:50% 27.5px}
+.hero .traverse i::before{clip-path:none;background:url(strahler.svg?v=47) center/contain no-repeat;filter:drop-shadow(0 6px 8px rgba(0,0,0,.5))}
+.hero .traverse i::after{top:41px;bottom:auto;width:30px;height:9px}
+.hero .stage-fx .beam,.hero .beam{top:53px;height:calc(100% - 53px);transform-origin:50% -17px}
+.hero-visual .arch::after{transform-origin:50% calc(var(--oy,-140px) + 223px)}

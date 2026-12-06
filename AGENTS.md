@@ -107,3 +107,7 @@
 ## Sterne überall gleich (Version 46, 06.12.2026)
 - Sterne in Galerie und Kontakt sind jetzt fast über die ganze Höhe sichtbar. Ausgeblendet werden nur der helle Übergang oben (bis 150–320 px) und ein weicher Rand unten. Showgruppe zeigt sie von 12 bis 90 %. Neue Obergrenze 130 Sterne pro Bereich (ein Stern je 16 000 px²), so sind hohe Bereiche wie die Galerie gleich dicht. buehne.css «Ueberarbeitung 11».
 - Why: Weiter unten sah man die Sterne kaum funkeln. Grund war ein schmaler Maskenstreifen (38–70 %) und die alte Grenze von 70 Sternen.
+
+## Echte Bühnenstrahler (Version 47, 06.12.2026)
+- Die Scheinwerfer im Kopf zeigen `strahler.svg`, Variante C «Stufenlinse mit Klappen»: schwarzes Gehäuse mit Kühlrippen, Bügel, Klemme an der Traverse und Torblenden. Gewählt von Jeangi aus A PAR-Kanne, B Profilscheinwerfer und C. Masse bei 54 px Breite: Drehpunkt 27.5 px, Linse 44.75 px. Die Kegel beginnen bei 53 px und drehen um -17 px. script.js `LINSE = 53`, der Foto-Kegel dreht um `--oy + 223px`. buehne.css «Ueberarbeitung 12». Wer die Grösse ändert, muss diese Zahlen mitrechnen.
+- Why: Die alten Lampen wirkten wie Hängelampen zu Hause, nicht wie Bühnenstrahler.
