@@ -1370,3 +1370,11 @@ html.gescrollt .site-head::after{opacity:1}
 .hero-star.glitzer-b{left:95%;top:22%}
 .hero-star.glitzer-c{left:-5%}
 @media (max-width:699px){ .hero-star.glitzer-c{left:3%;top:16%} }
+/* 41 (v85): Rampenlicht weich – Licht nur nach oben (unten weich ausgeblendet, keine Kante), Lampen leuchten selbst, durchgehender warmer Schein ueber dem Boden */
+footer .rampe span::after{left:-47px;width:140px;bottom:6px;height:120px;
+ background:radial-gradient(38% 100% at 50% 100%,rgba(255,214,150,.4),rgba(255,180,120,.13) 50%,transparent 78%);
+ -webkit-mask-image:linear-gradient(0deg,transparent 0,#000 22px);mask-image:linear-gradient(0deg,transparent 0,#000 22px);filter:blur(2px)}
+footer .rampe span::before{background:radial-gradient(9px 3px at 50% 1px,#fff6df,rgba(255,210,140,.7) 60%,transparent),linear-gradient(180deg,#5b3a28,#2a140b 55%,#120603);
+ box-shadow:inset 0 1px 0 rgba(255,220,180,.35),0 -2px 8px rgba(255,210,140,.45),0 2px 3px rgba(0,0,0,.6)}
+footer .rampe::before{content:'';position:absolute;left:0;right:0;top:-46px;height:72px;pointer-events:none;
+ background:linear-gradient(180deg,rgba(255,200,130,0),rgba(255,200,130,.16) 55%,rgba(255,210,150,.24) 64%,rgba(255,200,130,.08) 80%,rgba(255,200,130,0));filter:blur(4px)}
