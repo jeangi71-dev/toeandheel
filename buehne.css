@@ -1301,3 +1301,19 @@ footer .rampe span::after{content:'';position:absolute;left:-57px;width:160px;bo
 @keyframes rampe-flackern{0%,100%{opacity:.75}45%{opacity:1}60%{opacity:.9}}
 @media (max-width:700px){ footer .rampe span:nth-child(n+6){display:none} }
 @media (prefers-reduced-motion:reduce){ footer .rampe span::after{animation:none;opacity:.9} }
+
+/* ===== Ueberarbeitung 29 (06.12.2026): Decke über den fünf Strahlern (Wunsch: Variante 3 «schlicht dunkel»).
+   Kein gelber Strich mehr unter der Kopfleiste; darunter eine dunkle Bühnendecke mit feinen Seilen,
+   die Strahler hängen an einer dünnen schwarzen Stange etwas tiefer. ===== */
+.site-head{border-bottom:0}
+.hero .stage-fx::before{content:"";display:block;position:absolute;left:0;right:0;top:0;height:70px;pointer-events:none;z-index:0;
+  border:0;border-radius:0;box-shadow:none;opacity:1;transform:none;animation:none;
+  background:
+   linear-gradient(90deg,transparent 0 calc(50% - .5px),rgba(200,190,180,.18) calc(50% - .5px) calc(50% + .5px),transparent 0) 37px 0/112px 100%,
+   linear-gradient(90deg,transparent 0 calc(50% - .5px),rgba(200,190,180,.12) calc(50% - .5px) calc(50% + .5px),transparent 0) 0 0/76px 100%,
+   linear-gradient(180deg,#0c0003,#1c0207 60%,rgba(28,2,7,0))}
+.hero .traverse{top:50px;z-index:2}
+.hero .traverse::before{top:6px;height:6px;border-radius:3px;background:linear-gradient(180deg,#4a4a52,#141418 60%,#050506);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 5px 10px rgba(0,0,0,.55)}
+.hero .traverse i{top:9px}
+@media (max-width:699px){ .hero .stage-fx::before{height:46px} .hero .traverse{top:26px} }
