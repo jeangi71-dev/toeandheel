@@ -1334,3 +1334,6 @@ footer .rampe span::after{content:'';position:absolute;left:-57px;width:160px;bo
 @media (max-width:699px){ .hero .stage-fx::before{height:36px} .hero .traverse{top:0} }
 .hero .traverse{top:10px}
 @media (max-width:699px){ .hero .traverse{top:6px} }
+/* 32 (v75): Kante unter der Kopfleiste laenger und weicher auslaufend */
+.site-head::after{height:46px;background:linear-gradient(180deg,rgba(48,0,3,.92),rgba(48,0,3,.62) 22%,rgba(48,0,3,.34) 48%,rgba(48,0,3,.12) 74%,rgba(48,0,3,0))}
+@media (max-width:699px){ .site-head::after{height:34px} }
