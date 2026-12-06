@@ -1434,3 +1434,10 @@ footer .rampe::before{content:'';position:absolute;left:0;right:0;top:-46px;heig
 .hero .beam:nth-of-type(3),.hero .traverse i:nth-child(3){--c:#FFE7C2}
 .hero .beam:nth-of-type(4),.hero .traverse i:nth-child(4){--c:#FFC98A}
 .hero .beam:nth-of-type(5),.hero .traverse i:nth-child(5){--c:#FF9E7A}
+
+/* ===== Ueberarbeitung 50 (06.12.2026): warme Scheinwerfer etwas gedaempft (Wunsch: «zu grell, ein bisschen zurueckdrehen»).
+   Kegel oben .55 → .40 (Mitte .38 → .28), Kegel im Foto .72 → .52, Lichtfleck am Boden .75. ===== */
+.hero .stage-fx .beam{opacity:.40}
+.hero .stage-fx .beam:nth-of-type(3){opacity:.28}
+.hero-visual .arch::after{opacity:.52}
+.hero-visual .arch::before{opacity:.75}
