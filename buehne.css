@@ -1493,3 +1493,10 @@ footer .rampe::before{content:'';position:absolute;left:0;right:0;top:-46px;heig
   .hero .stage-fx::before,.hero-visual::after{filter:none}
   .angebot::before{animation:none}
 }
+
+/* ===== Ueberarbeitung 57 (06.12.2026): Laufband ruckelte am Handy beim Scrollen.
+   Das Band laeuft langsam (ca. 24 px pro Sekunde); ohne eigene Grafikebene springt die Schrift beim Scrollen von Pixel zu Pixel.
+   Jetzt eigene Ebene (will-change, translate3d), Band vom Rest der Seite abgegrenzt (contain). ===== */
+.marquee{contain:paint;isolation:isolate}
+.marquee .track{will-change:transform;backface-visibility:hidden;-webkit-backface-visibility:hidden;animation-name:slide3d}
+@keyframes slide3d{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
