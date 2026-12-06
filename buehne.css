@@ -1451,3 +1451,14 @@ footer .rampe::before{content:'';position:absolute;left:0;right:0;top:-46px;heig
 .hero .beam:nth-of-type(4),.hero .traverse i:nth-child(4){--c:#D9785F}
 .hero .beam:nth-of-type(5),.hero .traverse i:nth-child(5){--c:#FFC870}
 @media (max-width:699px){ .hero .beam:nth-of-type(3),.hero .traverse i:nth-child(3){--c:#D9785F} }
+
+/* ===== Ueberarbeitung 52 (06.12.2026): Scheinwerfer Variante F «Gold/Champagner mit Flieder» (ersetzt Farben aus Block 51).
+   Gold, Flieder (etwas kraeftiger, sonst verschwindet er im Rot), Warmweiss, gedaempftes Gold ueber dem Foto, Honig.
+   Am Handy steht der mittlere ueber dem Foto: ebenfalls gedaempftes Gold; Kegel im Foto folgt (script.js farben). ===== */
+.hero .beam:nth-of-type(1),.hero .traverse i:nth-child(1){--c:#FFD58A}
+.hero .beam:nth-of-type(2),.hero .traverse i:nth-child(2){--c:#E2C6FF}
+.hero .beam:nth-of-type(3),.hero .traverse i:nth-child(3){--c:#FFE2B0}
+.hero .beam:nth-of-type(4),.hero .traverse i:nth-child(4){--c:#E9C27E}
+.hero .beam:nth-of-type(5),.hero .traverse i:nth-child(5){--c:#FFCB7A}
+.hero .stage-fx .beam:nth-of-type(2){opacity:.55}
+@media (max-width:699px){ .hero .beam:nth-of-type(3),.hero .traverse i:nth-child(3){--c:#E9C27E} }
