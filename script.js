@@ -576,7 +576,7 @@
   // jeder mit eigenem Takt – sie blitzen kurz auf und werden wieder schwach, wie echte Sterne. Stil in buehne.css «Ueberarbeitung 8».
   function sterne() {
     var FARBEN = ['255,255,255', '255,255,255', '255,236,200', '255,214,160', '255,200,225'];
-    ['.showgruppe', '.galerie', '.kontakt'].forEach(function (sel) {
+    ['.angebot', '.showgruppe', '.galerie', '.kontakt'].forEach(function (sel) {
       var sec = document.querySelector(sel); if (!sec || sec.querySelector(':scope > .sternenhimmel')) return;
       var himmel = document.createElement('div'); himmel.className = 'sternenhimmel'; himmel.setAttribute('aria-hidden', 'true');
       var anzahl = Math.min(130, Math.max(18, Math.round(sec.offsetWidth * sec.offsetHeight / 16000)));
@@ -584,7 +584,7 @@
         var s = document.createElement('i'), gross = Math.random() < 0.16;
         s.className = gross ? 'stern glitzer' : 'stern';
         s.style.left = (Math.random() * 100).toFixed(2) + '%';
-        s.style.top = (8 + Math.random() * 84).toFixed(2) + '%';
+        s.style.top = (sel === '.angebot' ? 1 + Math.random() * 92 : 8 + Math.random() * 84).toFixed(2) + '%';   // Kurse: gleich unter dem Laufband beginnen
         s.style.setProperty('--g', (gross ? 3 + Math.random() * 1.5 : 1.4 + Math.random() * 1.6).toFixed(1) + 'px');
         s.style.setProperty('--f', FARBEN[Math.floor(Math.random() * FARBEN.length)]);
         s.style.setProperty('--d', (2.4 + Math.random() * 4.2).toFixed(2) + 's');

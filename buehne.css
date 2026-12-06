@@ -1415,3 +1415,10 @@ footer .rampe::before{content:'';position:absolute;left:0;right:0;top:-46px;heig
     color-mix(in srgb,var(--fc,#FF7AB6) 62%,rgba(255,240,230,.5)) 35deg,
     color-mix(in srgb,var(--fc,#FF7AB6) 40%,transparent) 41deg,
     transparent 46deg,transparent 360deg)}
+
+/* ===== Ueberarbeitung 47 (06.12.2026): Sterne beginnen direkt unter dem Laufband (Wunsch: «wie sonst ueberall»).
+   script.js legt den Sternenhimmel jetzt auch im Bereich Kurse (.angebot) an; oben nur ein kurzer weicher Rand, Inhalt liegt darueber. ===== */
+.angebot > .wrap{position:relative;z-index:1}
+.angebot .sternenhimmel{
+  -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 40px,#000 94%,transparent 100%);
+  mask-image:linear-gradient(180deg,transparent 0,#000 40px,#000 94%,transparent 100%)}
