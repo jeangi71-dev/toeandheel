@@ -1337,3 +1337,6 @@ footer .rampe span::after{content:'';position:absolute;left:-57px;width:160px;bo
 /* 32 (v75): Kante unter der Kopfleiste laenger und weicher auslaufend */
 .site-head::after{height:46px;background:linear-gradient(180deg,rgba(48,0,3,.92),rgba(48,0,3,.62) 22%,rgba(48,0,3,.34) 48%,rgba(48,0,3,.12) 74%,rgba(48,0,3,0))}
 @media (max-width:699px){ .site-head::after{height:34px} }
+/* 33 (v76): goldener Schein in der Mitte unter der Kopfleiste */
+.site-head::after{height:50px;background:radial-gradient(55% 100% at 50% 0,rgba(255,200,110,.5),rgba(255,180,80,.16) 45%,rgba(255,180,80,0) 78%),linear-gradient(180deg,rgba(48,0,3,.85),rgba(48,0,3,.4) 35%,rgba(48,0,3,.12) 70%,rgba(48,0,3,0))}
+@media (max-width:699px){ .site-head::after{height:36px;background:radial-gradient(70% 100% at 50% 0,rgba(255,200,110,.45),rgba(255,180,80,.14) 45%,rgba(255,180,80,0) 78%),linear-gradient(180deg,rgba(48,0,3,.85),rgba(48,0,3,.4) 35%,rgba(48,0,3,.12) 70%,rgba(48,0,3,0))} }

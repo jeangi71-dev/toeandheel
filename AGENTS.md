@@ -182,3 +182,4 @@
 
 - Kopfleiste weich auslaufend (21.11/06.12.2026, v73/v74): .site-head::after 18 px Verlauf statt harter Kante; dunkles Deckenfeld 50 px (Handy 36), Strahler-Stange top 10 px (Handy 6), Hero padding-top clamp(96px,12.5vh,120px). Why: beim Scrollen schnitt die Kante hart ab, Text wirkte nicht mittig.
 - Kante unter Kopfleiste weicher (06.12.2026, v75): .site-head::after 46 px (Handy 34) mit mehrstufigem Verlauf. Why: 18 px wirkten beim Scrollen noch zu hart.
+- Goldschein unter Kopfleiste (06.12.2026, v76, Variante 2): .site-head::after 50 px (Handy 36) = radialer Goldschein in der Mitte + dunkler Verlauf. Keine harte Goldkante mehr. Why: Nutzer vermisste die gelbe Kante, wollte aber nur einen Schein, der beim Scrollen hervorkommt.
