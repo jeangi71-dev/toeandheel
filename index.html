@@ -14,7 +14,7 @@
 <link rel="apple-touch-icon" href="bilder/logo-192.png">
 <link rel="preload" href="schrift/bebas-neue.woff2" as="font" type="font/woff2" crossorigin>
 <script>document.documentElement.classList.add('js');</script>
-<link rel="stylesheet" href="buehne.css?v=104">
+<link rel="stylesheet" href="buehne.css?v=105">
 <script>
 /* Testphase: zeigt das Gerät eine ältere Fassung als der Server, lädt die Seite einmal frisch nach */
 (function(){var hier=33;try{fetch('version.json?'+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){
@@ -31,7 +31,7 @@ if(d.version>hier&&!/[?&]neu=/.test(location.search)){location.replace(location.
 <header class="site-head">
   <input type="checkbox" id="nav-check" class="nav-check" aria-label="Menü öffnen">
   <div class="wrap bar">
-    <a class="logo" translate="no" href="#top"><img class="logo-mark" src="bilder/logo-192.png" alt="" width="56" height="56"><span class="logo-text">Toe <span>&amp;</span> Heel</span></a>
+    <a class="logo" translate="no" href="#top"><img decoding="async" class="logo-mark" src="bilder/logo-192.png" alt="" width="56" height="56"><span class="logo-text">Toe <span>&amp;</span> Heel</span></a>
     <label for="nav-check" class="burger" aria-label="Menü"><i></i><i></i><i></i></label>
     <nav class="main" aria-label="Hauptmenü">
       <ul>
@@ -63,7 +63,7 @@ if(d.version>hier&&!/[?&]neu=/.test(location.search)){location.replace(location.
       <div class="hero-visual">
         <div class="sun" aria-hidden="true"></div>
         <div class="arch">
-          <img data-bild="kopf_bild" src="bilder/b19.jpg" alt="Stepptänzerin von Toe &amp; Heel auf der Bühne" fetchpriority="high" width="1066" height="1600">
+          <img decoding="async" data-bild="kopf_bild" src="bilder/b19.jpg" alt="Stepptänzerin von Toe &amp; Heel auf der Bühne" fetchpriority="high" width="1066" height="1600">
         </div>
         <div class="badge" aria-hidden="true" data-t="kopf_plakette">Ab 9<br>Jahren</div>
       </div>
@@ -85,7 +85,7 @@ if(d.version>hier&&!/[?&]neu=/.test(location.search)){location.replace(location.
 
       <div class="cards">
         <article class="course reveal" style="--c:var(--tomato)">
-          <div class="pic"><img src="bilder/b03.jpg" alt="Kinder der Stepptanzgruppe auf der Bühne" loading="lazy" width="1600" height="1066"></div>
+          <div class="pic"><img decoding="async" src="bilder/b03.jpg" alt="Kinder der Stepptanzgruppe auf der Bühne" loading="lazy" width="1600" height="1066"></div>
           <div class="body">
             <p class="who">Kinder</p>
             <h3>Kinder­stepptanz</h3>
@@ -97,7 +97,7 @@ if(d.version>hier&&!/[?&]neu=/.test(location.search)){location.replace(location.
         </article>
 
         <article class="course reveal" style="--c:var(--night)">
-          <div class="pic"><img src="bilder/b24.jpg" alt="Stepptänzerinnen mit weissen Hüten und Krawatten" loading="lazy" width="1600" height="1066"></div>
+          <div class="pic"><img decoding="async" src="bilder/b24.jpg" alt="Stepptänzerinnen mit weissen Hüten und Krawatten" loading="lazy" width="1600" height="1066"></div>
           <div class="body">
             <p class="who">Erwachsene</p>
             <h3>Amerikanischer Stepptanz</h3>
@@ -109,7 +109,7 @@ if(d.version>hier&&!/[?&]neu=/.test(location.search)){location.replace(location.
         </article>
 
         <article class="course reveal" style="--c:var(--mustard)">
-          <div class="pic"><img src="bilder/b12.jpg" alt="Tänzerin im irischen Tanzkleid" loading="lazy" width="1600" height="1066"></div>
+          <div class="pic"><img decoding="async" src="bilder/b12.jpg" alt="Tänzerin im irischen Tanzkleid" loading="lazy" width="1600" height="1066"></div>
           <div class="body">
             <p class="who">Erwachsene</p>
             <h3>Irischer Stepptanz</h3>
@@ -123,7 +123,7 @@ if(d.version>hier&&!/[?&]neu=/.test(location.search)){location.replace(location.
 
       <div class="info-row">
         <div class="info with-pic reveal">
-          <div class="thumb"><img data-bild="ferienpass_bild" src="bilder/b02.jpg" alt="Kinder beim Ferienpass Nidwalden auf der Bühne" loading="lazy" width="858" height="858"></div>
+          <div class="thumb"><img decoding="async" data-bild="ferienpass_bild" src="bilder/b02.jpg" alt="Kinder beim Ferienpass Nidwalden auf der Bühne" loading="lazy" width="858" height="858"></div>
           <div>
             <h3 data-t="ferienpass_titel">Ferienpass Nidwalden</h3>
             <p data-t="ferienpass_text">Kinderstepptanz ist auch wieder im August-Programm 2027 geplant.</p>
@@ -146,7 +146,7 @@ if(d.version>hier&&!/[?&]neu=/.test(location.search)){location.replace(location.
     <div class="wrap split">
       <div class="reveal">
         <div class="arch">
-          <img data-bild="show_bild" src="bilder/b04.jpg" alt="Stepptänzerin der Showgruppe mit rotem Glitzerhut und Fliege" loading="lazy" width="1116" height="1600">
+          <img decoding="async" data-bild="show_bild" src="bilder/b04.jpg" alt="Stepptänzerin der Showgruppe mit rotem Glitzerhut und Fliege" loading="lazy" width="1116" height="1600">
         </div>
       </div>
       <div class="reveal">
@@ -174,7 +174,7 @@ if(d.version>hier&&!/[?&]neu=/.test(location.search)){location.replace(location.
     <div class="wrap teacher">
       <div class="reveal">
         <div class="arch">
-          <img data-bild="leitung_bild" src="bilder/b10.jpg" alt="Nicole Ruckstuhl beim Stepptanzen" loading="lazy" width="900" height="1600">
+          <img decoding="async" data-bild="leitung_bild" src="bilder/b10.jpg" alt="Nicole Ruckstuhl beim Stepptanzen" loading="lazy" width="900" height="1600">
         </div>
       </div>
       <div class="txt reveal">
@@ -245,22 +245,22 @@ if(d.version>hier&&!/[?&]neu=/.test(location.search)){location.replace(location.
         <p class="credit">Fotos: Martin Ziegler PHOTO</p>
       </div>
       <ul class="gallery" data-gallery>
-        <li><button type="button" data-full="bilder/b25.jpg"><img src="bilder/b25.jpg" alt="Stepptanz-Show 2025: fünf Tänzerinnen in bunten Blusen" loading="lazy" width="1600" height="1066"></button></li>
-        <li><button type="button" data-full="bilder/b14.jpg"><img src="bilder/b14.jpg" alt="Stepptanz-Show 2025: Tänzerinnen in roten Tupfenkleidern" loading="lazy" width="1600" height="1066"></button></li>
-        <li><button type="button" data-full="bilder/b21.jpg"><img src="bilder/b21.jpg" alt="Stepptanz-Show 2025: Tanz mit bunten Regenschirmen" loading="lazy" width="1600" height="1066"></button></li>
-        <li><button type="button" data-full="bilder/b15.jpg"><img src="bilder/b15.jpg" alt="Stepptanz-Show 2025: Duo im Matrosen-Look" loading="lazy" width="1600" height="1066"></button></li>
-        <li><button type="button" data-full="bilder/b24.jpg"><img src="bilder/b24.jpg" alt="Stepptanz-Show 2025: Tänzerinnen mit weissen Hüten" loading="lazy" width="1600" height="1066"></button></li>
-        <li><button type="button" data-full="bilder/b19.jpg"><img src="bilder/b19.jpg" alt="Stepptanz-Show 2025: Solotänzerin in Gold" loading="lazy" width="1066" height="1600"></button></li>
-        <li><button type="button" data-full="bilder/b20.jpg"><img src="bilder/b20.jpg" alt="Stepptanz-Show 2025: Gruppe in roten Blusen" loading="lazy" width="1600" height="1066"></button></li>
-        <li><button type="button" data-full="bilder/b16.jpg"><img src="bilder/b16.jpg" alt="Stepptanz-Show 2025: Kindergruppe in bunten Kostümen" loading="lazy" width="1600" height="1066"></button></li>
-        <li><button type="button" data-full="bilder/b17.jpg"><img src="bilder/b17.jpg" alt="Stepptanz-Show 2025: Tänzerinnen im Charleston-Stil" loading="lazy" width="1600" height="1066"></button></li>
-        <li><button type="button" data-full="bilder/b22.jpg"><img src="bilder/b22.jpg" alt="Stepptanz-Show 2025: Gruppe mit Hüten und Westen" loading="lazy" width="1600" height="1066"></button></li>
-        <li><button type="button" data-full="bilder/b18.jpg"><img src="bilder/b18.jpg" alt="Stepptanz-Show 2025: Kinder in weissen Umhängen" loading="lazy" width="1600" height="1066"></button></li>
-        <li><button type="button" data-full="bilder/b23.jpg"><img src="bilder/b23.jpg" alt="Stepptanz-Show 2025: Kindergruppe in Schwarz" loading="lazy" width="1600" height="1066"></button></li>
-        <li><button type="button" data-full="bilder/b26.jpg"><img src="bilder/b26.jpg" alt="Stepptanz-Show 2025: humorvolle Nummer mit Rollator" loading="lazy" width="1600" height="1066"></button></li>
-        <li><button type="button" data-full="bilder/b27.jpg"><img src="bilder/b27.jpg" alt="Stepptanz-Show 2025: Gruppe in schwarzen Kleidern" loading="lazy" width="1600" height="1066"></button></li>
-        <li><button type="button" data-full="bilder/b07.jpg"><img src="bilder/b07.jpg" alt="Alle Tänzerinnen gemeinsam auf der Bühne" loading="lazy" width="1600" height="1066"></button></li>
-        <li><button type="button" data-full="bilder/b05.jpg"><img src="bilder/b05.jpg" alt="Die Showgruppe in verschiedenen Kostümen" loading="lazy" width="1600" height="1600"></button></li>
+        <li><button type="button" data-full="bilder/b25.jpg"><img decoding="async" src="bilder/b25.jpg" alt="Stepptanz-Show 2025: fünf Tänzerinnen in bunten Blusen" loading="lazy" width="1600" height="1066"></button></li>
+        <li><button type="button" data-full="bilder/b14.jpg"><img decoding="async" src="bilder/b14.jpg" alt="Stepptanz-Show 2025: Tänzerinnen in roten Tupfenkleidern" loading="lazy" width="1600" height="1066"></button></li>
+        <li><button type="button" data-full="bilder/b21.jpg"><img decoding="async" src="bilder/b21.jpg" alt="Stepptanz-Show 2025: Tanz mit bunten Regenschirmen" loading="lazy" width="1600" height="1066"></button></li>
+        <li><button type="button" data-full="bilder/b15.jpg"><img decoding="async" src="bilder/b15.jpg" alt="Stepptanz-Show 2025: Duo im Matrosen-Look" loading="lazy" width="1600" height="1066"></button></li>
+        <li><button type="button" data-full="bilder/b24.jpg"><img decoding="async" src="bilder/b24.jpg" alt="Stepptanz-Show 2025: Tänzerinnen mit weissen Hüten" loading="lazy" width="1600" height="1066"></button></li>
+        <li><button type="button" data-full="bilder/b19.jpg"><img decoding="async" src="bilder/b19.jpg" alt="Stepptanz-Show 2025: Solotänzerin in Gold" loading="lazy" width="1066" height="1600"></button></li>
+        <li><button type="button" data-full="bilder/b20.jpg"><img decoding="async" src="bilder/b20.jpg" alt="Stepptanz-Show 2025: Gruppe in roten Blusen" loading="lazy" width="1600" height="1066"></button></li>
+        <li><button type="button" data-full="bilder/b16.jpg"><img decoding="async" src="bilder/b16.jpg" alt="Stepptanz-Show 2025: Kindergruppe in bunten Kostümen" loading="lazy" width="1600" height="1066"></button></li>
+        <li><button type="button" data-full="bilder/b17.jpg"><img decoding="async" src="bilder/b17.jpg" alt="Stepptanz-Show 2025: Tänzerinnen im Charleston-Stil" loading="lazy" width="1600" height="1066"></button></li>
+        <li><button type="button" data-full="bilder/b22.jpg"><img decoding="async" src="bilder/b22.jpg" alt="Stepptanz-Show 2025: Gruppe mit Hüten und Westen" loading="lazy" width="1600" height="1066"></button></li>
+        <li><button type="button" data-full="bilder/b18.jpg"><img decoding="async" src="bilder/b18.jpg" alt="Stepptanz-Show 2025: Kinder in weissen Umhängen" loading="lazy" width="1600" height="1066"></button></li>
+        <li><button type="button" data-full="bilder/b23.jpg"><img decoding="async" src="bilder/b23.jpg" alt="Stepptanz-Show 2025: Kindergruppe in Schwarz" loading="lazy" width="1600" height="1066"></button></li>
+        <li><button type="button" data-full="bilder/b26.jpg"><img decoding="async" src="bilder/b26.jpg" alt="Stepptanz-Show 2025: humorvolle Nummer mit Rollator" loading="lazy" width="1600" height="1066"></button></li>
+        <li><button type="button" data-full="bilder/b27.jpg"><img decoding="async" src="bilder/b27.jpg" alt="Stepptanz-Show 2025: Gruppe in schwarzen Kleidern" loading="lazy" width="1600" height="1066"></button></li>
+        <li><button type="button" data-full="bilder/b07.jpg"><img decoding="async" src="bilder/b07.jpg" alt="Alle Tänzerinnen gemeinsam auf der Bühne" loading="lazy" width="1600" height="1066"></button></li>
+        <li><button type="button" data-full="bilder/b05.jpg"><img decoding="async" src="bilder/b05.jpg" alt="Die Showgruppe in verschiedenen Kostümen" loading="lazy" width="1600" height="1600"></button></li>
       </ul>
 
       <div class="gallery-intro reveal">
@@ -269,9 +269,9 @@ if(d.version>hier&&!/[?&]neu=/.test(location.search)){location.replace(location.
         <p class="credit">Fotos: Kinder- und Jugendtanzfestival Schweiz – Roberto Conciatori</p>
       </div>
       <ul class="gallery" data-gallery>
-        <li><button type="button" data-full="bilder/b28.jpg"><img src="bilder/b28.jpg" alt="Zwei Mädchen tanzen am Kinder- und Jugendtanzfestival" loading="lazy" width="1600" height="1066"></button></li>
-        <li><button type="button" data-full="bilder/b29.jpg"><img src="bilder/b29.jpg" alt="Schlusspose am Kinder- und Jugendtanzfestival" loading="lazy" width="1600" height="1066"></button></li>
-        <li><button type="button" data-full="bilder/b30.jpg"><img src="bilder/b30.jpg" alt="Auftritt im Stadttheater Sursee" loading="lazy" width="1600" height="900"></button></li>
+        <li><button type="button" data-full="bilder/b28.jpg"><img decoding="async" src="bilder/b28.jpg" alt="Zwei Mädchen tanzen am Kinder- und Jugendtanzfestival" loading="lazy" width="1600" height="1066"></button></li>
+        <li><button type="button" data-full="bilder/b29.jpg"><img decoding="async" src="bilder/b29.jpg" alt="Schlusspose am Kinder- und Jugendtanzfestival" loading="lazy" width="1600" height="1066"></button></li>
+        <li><button type="button" data-full="bilder/b30.jpg"><img decoding="async" src="bilder/b30.jpg" alt="Auftritt im Stadttheater Sursee" loading="lazy" width="1600" height="900"></button></li>
       </ul>
     </div>
   </section>
@@ -282,7 +282,7 @@ if(d.version>hier&&!/[?&]neu=/.test(location.search)){location.replace(location.
       <h2 class="sec-title reveal" id="medien-title" data-t="medien_titel">In den<br>Medien</h2>
 
       <article class="feature reveal">
-        <div class="pic"><img data-bild="tv_bild" src="bilder/b06.jpg" alt="Training mit dem Team von Tele 1 im Gymnastik-Saal" loading="lazy" width="1200" height="1600"></div>
+        <div class="pic"><img decoding="async" data-bild="tv_bild" src="bilder/b06.jpg" alt="Training mit dem Team von Tele 1 im Gymnastik-Saal" loading="lazy" width="1200" height="1600"></div>
         <div class="body">
           <p class="date" data-t="tv_zeile">Tele 1 · 16. Februar 2025</p>
           <h3 data-t="tv_titel">Unterwegs in Hergiswil</h3>
@@ -379,7 +379,7 @@ if(d.version>hier&&!/[?&]neu=/.test(location.search)){location.replace(location.
   <div class="rampe" aria-hidden="true"><span style="--p:0s"></span><span style="--p:-1.37s"></span><span style="--p:-2.74s"></span><span style="--p:-4.11s"></span><span style="--p:-0.48s"></span><span style="--p:-1.85s"></span><span style="--p:-3.22s"></span><span style="--p:-4.59s"></span><span style="--p:-0.96s"></span></div>
   <div class="wrap row">
     <div class="brand">
-      <img src="bilder/logo.png" alt="Logo Toe &amp; Heel Hergiswil" loading="lazy" width="132" height="132">
+      <img decoding="async" src="bilder/logo.png" alt="Logo Toe &amp; Heel Hergiswil" loading="lazy" width="132" height="132">
       <div>
         <a class="logo" translate="no" href="#top">Toe <span>&amp;</span> Heel</a>
         <p style="margin:6px 0 0"><small data-t="fuss_zeile">Stepptanz in Hergiswil</small><small class="stand">Fassung 33</small></p>
@@ -398,7 +398,7 @@ if(d.version>hier&&!/[?&]neu=/.test(location.search)){location.replace(location.
 
 <dialog class="lightbox" id="lightbox" aria-label="Bild in gross">
   <div class="lb-inner">
-    <img id="lb-img" alt="">
+    <img decoding="async" id="lb-img" alt="">
     <button class="lb-btn lb-close" type="button" aria-label="Schliessen">×</button>
     <button class="lb-btn lb-prev" type="button" aria-label="Vorheriges Bild">‹</button>
     <button class="lb-btn lb-next" type="button" aria-label="Nächstes Bild">›</button>
@@ -406,6 +406,6 @@ if(d.version>hier&&!/[?&]neu=/.test(location.search)){location.replace(location.
   </div>
 </dialog>
 
-<script src="script.js?v=104" defer></script>
+<script src="script.js?v=105" defer></script>
 </body>
 </html>

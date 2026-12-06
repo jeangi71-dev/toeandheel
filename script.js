@@ -282,7 +282,7 @@
       if (ed) a.setAttribute('data-kurs', i);
       if (k.bild || ed) {
         var b = el('div', 'pic'); a.appendChild(b); formSetzen(b, k.form);
-        if (k.bild) { var im = el('img'); im.src = pfad(k.bild); im.alt = k.bildtext || ''; im.loading = 'lazy'; b.appendChild(im); }
+        if (k.bild) { var im = el('img'); im.src = pfad(k.bild); im.alt = k.bildtext || ''; im.loading = 'lazy'; im.decoding = 'async'; b.appendChild(im); }
         if (ed) b.setAttribute('data-kursbild', i);
       }
       var t = el('div', 'body');
@@ -665,4 +665,18 @@
   function pruefen() { var jetzt = window.scrollY > 6; if (jetzt !== an) { an = jetzt; html.classList.toggle('gescrollt', jetzt); } }
   window.addEventListener('scroll', pruefen, { passive: true });
   pruefen();
+})();
+
+
+// Bilder gleich unter dem Laufband (Kurse, Ferienpass) vorab laden und entpacken, sobald die Seite ruhig ist:
+// sonst rechnet das Handy die grossen Fotos erst mitten im Scrollen um, und das Scrollen stockt kurz (nur manchmal, je nach Speicher).
+(function () {
+  function vorbereiten() {
+    Array.prototype.forEach.call(document.querySelectorAll('.angebot img'), function (im) {
+      im.loading = 'eager';
+      if (im.decode) im.decode().catch(function () {});
+    });
+  }
+  function spaeter() { (window.requestIdleCallback || function (f) { setTimeout(f, 300); })(vorbereiten); }
+  if (document.readyState === 'complete') spaeter(); else addEventListener('load', spaeter);
 })();
