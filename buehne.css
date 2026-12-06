@@ -1254,3 +1254,8 @@ body{background:#300003}
 /* ===== Ueberarbeitung 23 (06.12.2026): Herzen-Strahl ruhiger – Kegel heller, damit man das Licht sieht;
    Herzen in script.js seitenlicht im Kegel, meist klein, nach unten schwächer. ===== */
 .seitenlicht .kegel{opacity:.44}
+
+/* ===== Ueberarbeitung 24 (06.12.2026): Lichtkegel breiter (70 Grad) mit breitem hellem Kern und weiter nach unten sichtbar,
+   damit auch die unteren Herzen im Licht liegen. ===== */
+.seitenlicht .kegel{background:conic-gradient(from 145deg at 50% 0,transparent 0,rgba(255,214,196,.22) 7deg,rgba(255,232,214,.7) 17deg,rgba(255,246,232,.9) 28deg,rgba(255,246,232,.9) 42deg,rgba(255,232,214,.7) 53deg,rgba(255,214,196,.22) 63deg,transparent 70deg);
+  -webkit-mask-image:linear-gradient(180deg,#000 0,rgba(0,0,0,.85) 45%,rgba(0,0,0,.5) 80%,transparent 100%);mask-image:linear-gradient(180deg,#000 0,rgba(0,0,0,.85) 45%,rgba(0,0,0,.5) 80%,transparent 100%)}

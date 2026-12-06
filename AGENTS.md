@@ -167,3 +167,4 @@
 
 ## Herzen-Strahl ruhiger (v62/v63, 06.12.2026)
 - Wunsch: v61 wirkte unruhig. Jetzt: Kegel heller (opacity .44, «Ueberarbeitung 23»), Herzen bleiben im Kegel und häufen sich zur Mitte (zwei Zufallszahlen addiert, Streuung 0.36), meist klein (11–18 px), nur jedes sechste gross (20–28 px), weiter weg von der Lampe schwächer, etwas langsamer. PC 36, Handy 20 Herzen.
+- v64: Kegel 70 Grad mit breitem hellem Kern und weiter nach unten sichtbar («Ueberarbeitung 24»), weil die unteren Herzen ausserhalb des Lichts lagen.
