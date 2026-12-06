@@ -610,7 +610,7 @@
     }
     var box = document.createElement('div');
     box.className = 'seitenlicht'; box.setAttribute('aria-hidden', 'true');
-    box.innerHTML = '<div class="arm"><div class="kegel"></div>' + h + '<div class="lampe"></div><div class="linse"></div></div>';
+    box.innerHTML = '<div class="rohr"></div><div class="schelle"></div><div class="arm"><div class="kegel"></div>' + h + '<div class="lampe"></div><div class="linse"></div></div>';
     sec.insertBefore(box, sec.firstChild);
   }
   try { seitenlicht(); } catch (e) {}

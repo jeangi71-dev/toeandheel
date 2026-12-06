@@ -134,3 +134,7 @@
 ## Galerie: Seitenlicht mit Herzen (Version 53, 06.12.2026)
 - In «Momente auf der Bühne» hängt rechts ein Scheinwerfer (`strahler.svg`) und strahlt schräg nach links unten (48°). Das Licht ist schwach (opacity .3). Darin schweben 26 kleine Herzen in Rosé, Creme, Weiss und Pink nach unten und wiegen sich, am Handy sind es 12. Der Strahler neigt sich in 22 s langsam um ±9° auf und ab, die Herzen machen die Bewegung mit. Am Handy ist er steiler (22°) und kleiner, damit das Licht nicht quer durch den Text läuft. Aufbau: script.js `seitenlicht()`, Stil: buehne.css «Ueberarbeitung 17». Die Galerie-Inhalte (`.galerie > .wrap`) liegen darüber.
 - Gewählt von Jeangi: zuerst «schräg von rechts», dann Variante 3 «viele kleine Herzen», dazu der Wunsch, dass sich der Strahler langsam auf und ab bewegt.
+
+## Galerie-Strahler am Rohr (Version 54, 06.12.2026)
+- Der Galerie-Strahler hängt jetzt an einem schwarzen Rohr, das von oben aus der Decke kommt und nach oben weich ausblendet. Am Strahler sitzt eine kleine Schelle. Der Strahler ist 1,5-mal so gross und strahlt höher nach links (68° statt 48°). Am Handy steht er bei 30°, ist kleiner (0,7) und sitzt etwas tiefer, damit das Rohr sichtbar bleibt. Rohr und Schelle baut script.js `seitenlicht()` (`.rohr`, `.schelle`), der Stil steht in buehne.css «Ueberarbeitung 18». Die Lage steuern `--sl-x` und `--sl-y`.
+- Why: Jeangi fand, der Strahler hänge «in der Luft». Gewählt hat er Variante B «Rohr von oben» statt Wandarm oder Traverse.

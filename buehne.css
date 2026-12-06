@@ -1192,3 +1192,22 @@ body{background:#300003}
 @keyframes sl-neigen{from{rotate:-9deg}to{rotate:9deg}}
 @media (max-width:699px){ .seitenlicht .arm{top:calc(var(--ueb) - 6px);left:93%;transform:rotate(22deg) scale(.8)} }
 @media (prefers-reduced-motion:reduce){ .seitenlicht .arm,.seitenlicht i,.seitenlicht svg{animation:none!important} .seitenlicht i{opacity:.8} }
+
+/* ===== Ueberarbeitung 18 (06.12.2026): Galerie-Strahler haengt an einem Rohr von der Decke (Wunsch: Variante B),
+   ist 1,5-mal groesser und strahlt hoeher (68 statt 48 Grad). Rohr und Schelle aus script.js (seitenlicht). ===== */
+.seitenlicht{--sl-x:92%;--sl-y:calc(var(--ueb) + 30px)}
+.seitenlicht .arm{left:var(--sl-x);top:var(--sl-y);transform:rotate(68deg)}
+.seitenlicht .lampe{transform:scale(1.5);transform-origin:50% 27.5px}
+.seitenlicht .linse{top:20px;left:-22px;width:44px;height:12px}
+.seitenlicht .kegel{top:24px}
+.seitenlicht .rohr{position:absolute;left:calc(var(--sl-x) - 6px);top:0;width:12px;height:var(--sl-y);
+  background:linear-gradient(90deg,#050507 0%,#2a2a30 35%,#56565e 50%,#1c1c21 65%,#040405 100%);box-shadow:4px 0 10px rgba(0,0,0,.4);
+  -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 45%);mask-image:linear-gradient(180deg,transparent 0,#000 45%)}
+.seitenlicht .schelle{position:absolute;left:calc(var(--sl-x) - 11px);top:calc(var(--sl-y) - 30px);width:22px;height:16px;border-radius:4px;
+  background:linear-gradient(90deg,#050507 0%,#2a2a30 35%,#56565e 50%,#1c1c21 65%,#040405 100%)}
+@media (max-width:699px){
+  .seitenlicht{--sl-x:88%;--sl-y:calc(var(--ueb) + 34px)}
+  .seitenlicht .arm{left:var(--sl-x);top:var(--sl-y);transform:rotate(30deg) scale(.7)}
+  .seitenlicht .rohr{width:9px;left:calc(var(--sl-x) - 4.5px)}
+  .seitenlicht .schelle{top:calc(var(--sl-y) - 22px);width:16px;height:12px;left:calc(var(--sl-x) - 8px)}
+}
