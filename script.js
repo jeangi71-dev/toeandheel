@@ -443,8 +443,30 @@
           sp.appendChild(document.createTextNode(' '));
         });
       });
+      band._basis = null;
+    });
+    laufbandFuellen();
+  }
+
+  // Laufband füllt jede Breite: Jede Hälfte wird so oft wiederholt, bis sie mindestens so breit ist wie der Bildschirm
+  // (sonst bleibt rechts eine Lücke, z. B. stark herausgezoomt). Die Dauer wächst mit, damit das Tempo gleich bleibt.
+  function laufbandFuellen() {
+    Array.prototype.forEach.call(document.querySelectorAll('.marquee'), function (band) {
+      var spans = band.querySelectorAll('.group > span'), track = band.querySelector('.track');
+      if (!spans.length || !track) return;
+      if (!band._basis) band._basis = spans[0].innerHTML;
+      Array.prototype.forEach.call(spans, function (s) { s.innerHTML = band._basis; });
+      var b = spans[0].getBoundingClientRect().width, w = band.getBoundingClientRect().width;
+      if (!b || !w) return;
+      var n = Math.max(1, Math.ceil(w / b));
+      if (n > 1) Array.prototype.forEach.call(spans, function (s) { s.innerHTML = new Array(n + 1).join(band._basis); });
+      track.style.animationDuration = (32 * n) + 's';
     });
   }
+  try { laufbandFuellen(); } catch (e) {}
+  addEventListener('load', function () { try { laufbandFuellen(); } catch (e) {} });
+  var laufbandZeit;
+  addEventListener('resize', function () { clearTimeout(laufbandZeit); laufbandZeit = setTimeout(function () { try { laufbandFuellen(); } catch (e) {} }, 200); });
 
   // Hintergrundfarbe (texte.hintergrund_farbe, z. B. "#1E3A8A"): Die roten Hintergründe aus buehne.css («Ueberarbeitung 5»)
   // werden auf den gewählten Farbton umgefärbt. Helle Übergänge bleiben hell, dunkle bleiben dunkel (weisse Schrift bleibt lesbar).

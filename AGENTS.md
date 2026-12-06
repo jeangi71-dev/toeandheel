@@ -111,3 +111,7 @@
 ## Echte Bühnenstrahler (Version 47, 06.12.2026)
 - Die Scheinwerfer im Kopf zeigen `strahler.svg`, Variante C «Stufenlinse mit Klappen»: schwarzes Gehäuse mit Kühlrippen, Bügel, Klemme an der Traverse und Torblenden. Gewählt von Jeangi aus A PAR-Kanne, B Profilscheinwerfer und C. Masse bei 54 px Breite: Drehpunkt 27.5 px, Linse 44.75 px. Die Kegel beginnen bei 53 px und drehen um -17 px. script.js `LINSE = 53`, der Foto-Kegel dreht um `--oy + 223px`. buehne.css «Ueberarbeitung 12». Wer die Grösse ändert, muss diese Zahlen mitrechnen.
 - Why: Die alten Lampen wirkten wie Hängelampen zu Hause, nicht wie Bühnenstrahler.
+
+## Laufband füllt jede Breite (Version 48, 06.12.2026)
+- `laufbandFuellen()` in script.js wiederholt den Inhalt jeder Laufband-Hälfte, bis sie mindestens so breit ist wie der Bildschirm. Das passiert beim Laden, nach dem Einlesen der Texte und bei jeder Grössenänderung. Die Dauer wird mit der Wiederholungszahl multipliziert (32 s × n), damit das Tempo gleich bleibt.
+- Why: Stark herausgezoomt oder auf sehr breiten Bildschirmen endete das Band mitten im Bild.
