@@ -1555,3 +1555,29 @@ footer .rampe::before{content:'';position:absolute;left:0;right:0;top:-46px;heig
 @keyframes tvst-rausch4{0%,100%{opacity:.07}12%,38%{opacity:.85}60%{opacity:.15}}
 @keyframes tvst-5{0%{clip-path:none;transform:none}8%{clip-path:polygon(0 0,100% 0,100% 30%,0 30%,0 34%,100% 34%,100% 100%,0 100%);transform:translateX(-8px)}16%{clip-path:polygon(0 0,100% 0,100% 58%,0 58%,0 66%,100% 66%,100% 100%,0 100%);transform:translateX(10px)}24%{clip-path:none;transform:translateX(-3px)}32%{transform:none}50%{clip-path:polygon(0 0,100% 0,100% 12%,0 12%,0 20%,100% 20%,100% 100%,0 100%);transform:translateX(7px)}58%{clip-path:polygon(0 0,100% 0,100% 74%,0 74%,0 79%,100% 79%,100% 100%,0 100%);transform:translateX(-6px)}66%,100%{clip-path:none;transform:none}}
 @media (prefers-reduced-motion:reduce){ .feature .pic[class*=stoer] img,.feature .pic[class*=stoer] .tv-fx,.feature .pic[class*=stoer] .tv-streifen{animation:none!important} }
+
+/* 62 (v113): TV-Bild als moderner, fast rahmenloser Flachbildschirm mit warmem Lichtschein dahinter (Variante C).
+   script.js sendebild verpackt Bild + Einblendungen in .tv-geraet > .tv-schirm und setzt .flach.
+   Keine Bildzeilen und kein dunkler Rand mehr (gibt es bei Flachbildschirmen nicht); Einschalten und Stoerungen bleiben. */
+.feature .pic.flach{background:radial-gradient(70% 60% at 50% 50%,#3a0710,#120003)}
+.pic.flach .tv-geraet{position:absolute;left:8%;right:8%;top:50%;aspect-ratio:16/9;transform:translateY(-50%);background:#1a1a1c;border-radius:6px;
+  box-shadow:0 0 0 3px #1a1a1c,0 0 0 4px #4a4a50,0 0 60px 18px rgba(230,160,90,.45),0 0 120px 40px rgba(200,40,60,.35)}
+.pic.flach .tv-schirm{position:absolute;inset:3px;border-radius:3px;overflow:hidden;background:#000}
+.pic.flach .tv-schirm::after{content:'';position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.10),transparent 30%);pointer-events:none}
+.pic.flach .tv-zeilen,.pic.flach .tv-rand{display:none}
+.pic.flach .tv-rausch{opacity:.03}
+.pic.flach .tv-sender{top:10px;right:10px;font-size:13px}
+.pic.flach .tv-marke{top:10px;left:10px;font-size:11px}
+.pic.flach .tv-balken{bottom:9%;right:24%;padding:6px 11px 7px 12px}
+.pic.flach .tv-balken b{font-size:14px}
+.pic.flach .tv-balken small{font-size:11px}
+@media (min-width:900px){ .feature .pic.flach{min-height:420px} }
+@media (max-width:699px){
+  .pic.flach .tv-geraet{left:7%;right:7%;box-shadow:0 0 0 2px #1a1a1c,0 0 0 3px #4a4a50,0 0 34px 10px rgba(230,160,90,.45),0 0 70px 22px rgba(200,40,60,.35)}
+  .pic.flach .tv-schirm{inset:2px}
+  .pic.flach .tv-sender{top:6px;right:6px;font-size:10px;padding:3px 5px}
+  .pic.flach .tv-marke{top:6px;left:6px;font-size:9px;padding:3px 5px}
+  .pic.flach .tv-balken{right:30%;bottom:8%;padding:3px 7px 4px 8px}
+  .pic.flach .tv-balken b{font-size:10px}
+  .pic.flach .tv-balken small{font-size:8px}
+}

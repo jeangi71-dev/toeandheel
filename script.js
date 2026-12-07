@@ -663,6 +663,11 @@
     fx.innerHTML = '<div class="tv-zeilen"></div><div class="tv-rausch"></div><div class="tv-streifen"></div><div class="tv-rand"></div>' +
       '<div class="tv-sender"></div><div class="tv-marke">Sendung</div><div class="tv-balken"><b></b><small></small></div>';
     pic.appendChild(fx);
+    // Moderner Flachbildschirm (buehne.css Block 62): Bild und Einblendungen stecken im Bildschirm .tv-schirm
+    var geraet = document.createElement('div'), schirm = document.createElement('div');
+    geraet.className = 'tv-geraet'; schirm.className = 'tv-schirm';
+    while (pic.firstChild) schirm.appendChild(pic.firstChild);
+    geraet.appendChild(schirm); pic.appendChild(geraet); pic.classList.add('flach');
     // Beim Darueberfahren mit der Maus reihum eine von fuenf Stoerungen (schlechter Empfang), siehe buehne.css Block 61
     var stoerNr = 0;
     pic.addEventListener('mouseenter', function () {
