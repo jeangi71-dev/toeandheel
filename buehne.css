@@ -1593,3 +1593,12 @@ footer .rampe::before{content:'';position:absolute;left:0;right:0;top:-46px;heig
 .pic.flach .tv-balken::after{height:clamp(2px,.6cqw,4px)}
 .pic.flach .tv-sender{top:2cqw;right:2cqw;font-size:clamp(8px,2cqw,13px);padding:.8cqw 1.2cqw}
 .pic.flach .tv-marke{top:2cqw;left:2cqw;font-size:clamp(7px,1.7cqw,11px);padding:.8cqw 1.1cqw}
+/* 65 (v116): Herausgezoomt – ganze Gruppe von den Haenden bis zu den Schuhen (Stepptanz!). Bildschirm 16:10.
+   Das Foto (Hochformat 3:4) zeigt den Bereich 150–590 von 800 px Hoehe; links/rechts eine weichgezeichnete Kopie (.tv-hinter).
+   Bei einem anderen Foto ggf. top/height anpassen. Namensbalken unten unter den Fuessen. */
+.pic.flach .tv-geraet{aspect-ratio:16/10}
+.pic.flach .tv-hinter{position:absolute;inset:-10%;background:#2a2a2a center/cover no-repeat;filter:blur(14px) brightness(.8)}
+.pic.flach .tv-schirm > img{position:absolute;height:181.8%;width:auto;max-width:none;top:-34.1%;left:50%;margin-left:-42.6%;object-fit:fill}
+.pic.flach .tv-balken{bottom:2.5%;padding:.8cqw 3cqw 1cqw 2.2cqw}
+.pic.flach .tv-balken b{font-size:clamp(8px,2.2cqw,14px)}
+.pic.flach .tv-balken small{font-size:clamp(7px,1.5cqw,10px)}
