@@ -5,7 +5,7 @@
   var buehne = document.getElementById('buehne');
   var leiste = document.getElementById('speicherleiste'), stand = document.getElementById('speicher-stand'), kSpeichern = document.getElementById('k-speichern');
   var kopfKnoepfe = document.getElementById('kopf-knoepfe'), meldungFeld = document.getElementById('meldung');
-  var marke = '', d = null, offen = false, reiter = 'kurse', laeuft = 0, meldungZeit;
+  var marke = '', d = null, offen = false, zurSeite = true, reiter = 'kurse', laeuft = 0, meldungZeit;
 
   // Welche Texte bearbeitet werden können (Schlüssel = data-t / data-tl in index.html)
   var TEXTE = [
@@ -249,7 +249,9 @@
       d.galerie.forEach(function (al) { if (!Array.isArray(al.fotos)) al.fotos = []; });
       if (!d.texte || typeof d.texte !== 'object' || Array.isArray(d.texte)) d.texte = {};
       // Kam die Person von der Seiten-Ansicht (nur zum Anmelden), geht es dorthin zurück
-      if (/[?&]ziel=seite/.test(location.search)) { location.replace("./"); return; }
+      // Nach dem Anmelden immer in die Seiten-Ansicht (Standard); die Formular-Ansicht bleibt nur offen,
+      // wenn man schon angemeldet war und sie bewusst geoeffnet hat oder beim Speichern neu anmelden musste.
+      if (zurSeite || /[?&]ziel=seite(&|$)/.test(location.search)) { location.replace("./"); return; }
       offen = false; kopfKnoepfe.hidden = false; leiste.hidden = false; zeichnen();
       if (a.schreibbar === false) melden('Achtung: Der Server erlaubt das Speichern noch nicht (Schreibrecht fehlt). Bitte Jeangi melden.', true);
     });
@@ -262,12 +264,12 @@
       melden('Gespeichert. Die Änderungen sind jetzt auf der Website.');
     }, function (e) {
       zeigeStand(); melden(fehlerText(e), true);
-      if (e.code === 401) zeigeAnmelden();
+      if (e.code === 401) { zurSeite = false; zeigeAnmelden(); }
     });
   });
   document.getElementById('k-abmelden').addEventListener('click', function () {
     if (offen && !confirm('Es gibt Änderungen, die noch nicht gespeichert sind. Trotzdem abmelden?')) return;
-    api('abmelden', {}).then(function () { offen = false; d = null; zeigeAnmelden(); }, function (e) { melden(fehlerText(e), true); });
+    api('abmelden', {}).then(function () { offen = false; d = null; zurSeite = true; zeigeAnmelden(); }, function (e) { melden(fehlerText(e), true); });
   });
 
   // Passwort ändern
@@ -283,6 +285,7 @@
 
   // ---------- Start ----------
   api('stand').then(function (a) {
+    zurSeite = !a.drin;
     if (!a.eingerichtet) zeigeEinrichten(); else if (a.drin) return oeffnen(); else zeigeAnmelden();
   }).catch(function () {
     buehne.textContent = '';
