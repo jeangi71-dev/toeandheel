@@ -1583,3 +1583,13 @@ footer .rampe::before{content:'';position:absolute;left:0;right:0;top:-46px;heig
 }
 /* 63 (v114): Bild im Flachbildschirm weiter oben ausgeschnitten – weniger Boden unten, Kopf und Arme ganz sichtbar */
 .pic.flach .tv-schirm img{object-position:50% 38%}
+/* 64 (v115): Einblendungen im Flachbildschirm wachsen mit der Bildschirmbreite (cqw = Prozent der Fernseherbreite):
+   Namensbalken kleiner und kuerzer, Ausschnitt so, dass alle Koepfe ganz sichtbar sind. */
+.pic.flach .tv-schirm{container-type:inline-size}
+.pic.flach .tv-schirm img{object-position:50% 32%}
+.pic.flach .tv-balken{right:auto;max-width:52%;bottom:6%;padding:1.1cqw 3cqw 1.3cqw 2.2cqw}
+.pic.flach .tv-balken b{font-size:clamp(9px,2.5cqw,15px);white-space:nowrap}
+.pic.flach .tv-balken small{font-size:clamp(7px,1.7cqw,11px);margin-top:.2cqw}
+.pic.flach .tv-balken::after{height:clamp(2px,.6cqw,4px)}
+.pic.flach .tv-sender{top:2cqw;right:2cqw;font-size:clamp(8px,2cqw,13px);padding:.8cqw 1.2cqw}
+.pic.flach .tv-marke{top:2cqw;left:2cqw;font-size:clamp(7px,1.7cqw,11px);padding:.8cqw 1.1cqw}
