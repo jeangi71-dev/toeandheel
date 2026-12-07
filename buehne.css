@@ -1581,3 +1581,5 @@ footer .rampe::before{content:'';position:absolute;left:0;right:0;top:-46px;heig
   .pic.flach .tv-balken b{font-size:10px}
   .pic.flach .tv-balken small{font-size:8px}
 }
+/* 63 (v114): Bild im Flachbildschirm weiter oben ausgeschnitten – weniger Boden unten, Kopf und Arme ganz sichtbar */
+.pic.flach .tv-schirm img{object-position:50% 38%}
