@@ -1526,3 +1526,32 @@ footer .rampe::before{content:'';position:absolute;left:0;right:0;top:-46px;heig
 .kform.gesendet .hint{color:#1E7A45;font-weight:700}
 .kform.fehler .hint{color:#B3261E;font-weight:700}
 .kform button:disabled{opacity:.7;cursor:progress}
+
+/* 61 (v112): TV-Bild – beim Darueberfahren mit der Maus kommt reihum eine von fuenf Stoerungen (script.js sendebild, Klasse stoer1–5).
+   Bild und Einblendungen (Sendung, Sender, Namensbalken) stoeren gemeinsam; die Einschalt-Animation tv-an bleibt unveraendert. */
+.tv-streifen{left:0;right:0;top:-20%;height:18%;opacity:0;background:linear-gradient(180deg,transparent,rgba(255,255,255,.35) 45%,rgba(255,255,255,.55) 50%,rgba(255,255,255,.35) 55%,transparent)}
+.feature.in .pic.stoer1 img{animation:tv-an 1.4s ease-out both,tvst-1 .7s linear}
+.feature.in .pic.stoer1 .tv-fx{animation:tvst-1 .7s linear}
+.feature.in .pic.stoer1 .tv-rausch{animation:tv-rauschen .4s steps(3) infinite,tvst-rausch1 .7s linear}
+.feature.in .pic.stoer2 img{animation:tv-an 1.4s ease-out both,tvst-2 .9s cubic-bezier(.3,.6,.3,1)}
+.feature.in .pic.stoer2 .tv-fx{animation:tvst-2 .9s cubic-bezier(.3,.6,.3,1)}
+.feature.in .pic.stoer2 .tv-streifen{animation:tvst-streifen .9s linear}
+.feature.in .pic.stoer2 .tv-rausch{animation:tv-rauschen .4s steps(3) infinite,tvst-rausch2 .9s linear}
+.feature.in .pic.stoer3 img{animation:tv-an 1.4s ease-out both,tvst-3 .8s steps(1,end)}
+.feature.in .pic.stoer3 .tv-fx{animation:tvst-3 .8s steps(1,end)}
+.feature.in .pic.stoer4 img{animation:tv-an 1.4s ease-out both,tvst-4 .8s ease-out}
+.feature.in .pic.stoer4 .tv-fx{animation:tvst-4b .8s ease-out}
+.feature.in .pic.stoer4 .tv-rausch{animation:tv-rauschen .12s steps(3) infinite,tvst-rausch4 .8s ease-out}
+.feature.in .pic.stoer5 img{animation:tv-an 1.4s ease-out both,tvst-5 .75s steps(1,end)}
+.feature.in .pic.stoer5 .tv-fx{animation:tvst-5 .75s steps(1,end)}
+@keyframes tvst-1{0%{transform:none;filter:none}8%{transform:translateX(-6px) skewX(4deg);filter:brightness(1.4) contrast(1.3)}14%{transform:translateX(5px);filter:brightness(.7)}22%{transform:translateX(-3px) skewX(-3deg);filter:brightness(1.25) saturate(.6)}30%{transform:none;filter:none}52%{transform:translateX(4px) skewX(2deg);filter:brightness(1.3) contrast(1.2)}58%{transform:translateX(-2px);filter:brightness(.85)}66%,100%{transform:none;filter:none}}
+@keyframes tvst-rausch1{0%,100%{opacity:.07}10%,25%{opacity:.4}35%{opacity:.1}52%,60%{opacity:.3}}
+@keyframes tvst-2{0%{transform:none;filter:none}15%{transform:translateY(-14%);filter:brightness(1.3) blur(.6px)}30%{transform:translateY(9%);filter:brightness(.8)}45%{transform:translateY(-4%);filter:brightness(1.15)}60%{transform:translateY(1.5%) translateX(-2px)}75%,100%{transform:none;filter:none}}
+@keyframes tvst-streifen{0%{top:-20%;opacity:1}100%{top:110%;opacity:.6}}
+@keyframes tvst-rausch2{0%,100%{opacity:.07}15%,45%{opacity:.28}}
+@keyframes tvst-3{0%{filter:none;transform:none}10%{filter:drop-shadow(5px 0 0 rgba(255,0,60,.6)) drop-shadow(-5px 0 0 rgba(0,220,255,.55)) brightness(1.15);transform:translateX(2px)}25%{filter:drop-shadow(-3px 0 0 rgba(255,0,60,.55)) drop-shadow(3px 0 0 rgba(0,220,255,.5));transform:translateX(-2px)}40%{filter:none;transform:none}60%{filter:drop-shadow(4px 0 0 rgba(255,0,60,.5)) drop-shadow(-4px 0 0 rgba(0,220,255,.45)) brightness(.9);transform:skewX(1.5deg)}75%,100%{filter:none;transform:none}}
+@keyframes tvst-4{0%{filter:none}15%,35%{filter:brightness(.35) contrast(.6) grayscale(.7)}55%{filter:brightness(1.3)}100%{filter:none}}
+@keyframes tvst-4b{0%,100%{opacity:1}15%,35%{opacity:.35}55%{opacity:1}}
+@keyframes tvst-rausch4{0%,100%{opacity:.07}12%,38%{opacity:.85}60%{opacity:.15}}
+@keyframes tvst-5{0%{clip-path:none;transform:none}8%{clip-path:polygon(0 0,100% 0,100% 30%,0 30%,0 34%,100% 34%,100% 100%,0 100%);transform:translateX(-8px)}16%{clip-path:polygon(0 0,100% 0,100% 58%,0 58%,0 66%,100% 66%,100% 100%,0 100%);transform:translateX(10px)}24%{clip-path:none;transform:translateX(-3px)}32%{transform:none}50%{clip-path:polygon(0 0,100% 0,100% 12%,0 12%,0 20%,100% 20%,100% 100%,0 100%);transform:translateX(7px)}58%{clip-path:polygon(0 0,100% 0,100% 74%,0 74%,0 79%,100% 79%,100% 100%,0 100%);transform:translateX(-6px)}66%,100%{clip-path:none;transform:none}}
+@media (prefers-reduced-motion:reduce){ .feature .pic[class*=stoer] img,.feature .pic[class*=stoer] .tv-fx,.feature .pic[class*=stoer] .tv-streifen{animation:none!important} }

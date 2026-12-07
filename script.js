@@ -660,9 +660,17 @@
     if (!pic || pic.querySelector('.tv-fx')) return;
     var fx = document.createElement('div');
     fx.className = 'tv-fx'; fx.setAttribute('aria-hidden', 'true');
-    fx.innerHTML = '<div class="tv-zeilen"></div><div class="tv-rausch"></div><div class="tv-rand"></div>' +
+    fx.innerHTML = '<div class="tv-zeilen"></div><div class="tv-rausch"></div><div class="tv-streifen"></div><div class="tv-rand"></div>' +
       '<div class="tv-sender"></div><div class="tv-marke">Sendung</div><div class="tv-balken"><b></b><small></small></div>';
     pic.appendChild(fx);
+    // Beim Darueberfahren mit der Maus reihum eine von fuenf Stoerungen (schlechter Empfang), siehe buehne.css Block 61
+    var stoerNr = 0;
+    pic.addEventListener('mouseenter', function () {
+      if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      pic.classList.remove('stoer1', 'stoer2', 'stoer3', 'stoer4', 'stoer5');
+      void pic.offsetWidth;
+      pic.classList.add('stoer' + (stoerNr % 5 + 1)); stoerNr++;
+    });
     function fuellen() {
       var zeile = (f.querySelector('.date') || {}).textContent || '', teile = zeile.split('·');
       fx.querySelector('.tv-sender').textContent = (teile[0] || '').trim();
